@@ -63,7 +63,7 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
 1. The repository needs at least `index.html`, `.nojekyll` and `decks/index.json`. All three are already here.
 2. On GitHub, open the repository's **Settings → Pages**.
 3. Under **Build and deployment**, set **Source** to **Deploy from a branch**. Choose the branch **main** and the folder **/ (root)**, then press **Save**.
-4. After a minute or two the site is live at `https://<owner>.github.io/<repository>/`. For this repository that is **https://1tr0l4u.github.io/seed_card_test/**.
+4. After a minute or two the site is live at `https://<owner>.github.io/<repository>/`. For this repository that is **https://1tr0l4u.github.io/Seed_card_test/**. GitHub shows the exact address at the top of **Settings → Pages** once the site is live.
 
 With a free GitHub account, Pages needs the repository to be **public**. Anything you publish from the app (decks, images, meanings) is then publicly visible in the repository.
 
