@@ -28,7 +28,14 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
   - "jumpers" that leap out of the deck;
   - a breathing moment before you begin.
 - **Draw your way**: from a **fan**, a **ribbon**, a **scatter**, the **top of the deck**, or **three piles**. Or press *Draw for me*.
-- **Turn the cards over** one by one or all at once.
+- **Turn the cards over** one by one or all at once. A card you have turned can be held in 3D straight away, before the others are turned.
+- **Listen.** The sounds are soft and made in the app:
+  - paper and cloth for the cards;
+  - a light wooden tick under your finger;
+  - a small bell as each card turns over, rising note by note, so a spread becomes a little tune;
+  - a singing bowl for the breath before you begin, and again when the reading opens.
+
+  The speaker button at the top turns them off, and Settings sets the volume.
 
 **Look closer**
 - **The 3D card viewer.** Click any card on the table to hold it: drag to turn it in space and see its back.
@@ -38,7 +45,7 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
   - correspondences;
   - the position the card fell in.
 
-  You can turn the pages or jump to the contents.
+  You can turn the pages or jump to the contents. Opened from a reading, the book has a small **Next card** button at the top. It takes you through the cards of your spread in the order they were laid, and the card in your hands follows when you close the book.
 
 **Reflect and keep**
 - **Reflect with AI** (optional). A gentle companion reflects on your spread with you. It speaks in possibilities, never predictions, and you can ask it follow-up questions.
