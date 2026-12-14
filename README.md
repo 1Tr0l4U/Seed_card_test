@@ -56,6 +56,32 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
   - Artists can add art to any seed. A seed can hold several artworks, and you choose which one is shown.
   - The garden is a deck like any other, so you can read with it.
 
+**On a phone**
+
+Everything works by touch, upright or sideways.
+
+| On the table | With your finger |
+|---|---|
+| Shuffle | Tap **Shuffle**, or hold it down for as long as feels right |
+| Choose from the fan or ribbon | Swipe it sideways to see more cards |
+| Take a card | Tap once to lift it, tap again to take it |
+
+| Holding a card | With your finger |
+|---|---|
+| Turn it in space | Drag it |
+| Look closer | Pinch to zoom |
+| See its back | Double-tap it |
+
+| In the book | With your finger |
+|---|---|
+| Turn the page | Swipe sideways |
+
+Turned sideways, a phone gets its own layout:
+- the reading sits beside the cards;
+- the book shows one wide page.
+
+Each card's painting is kept as a picture the first time it is shown. After that it opens quickly, and the 3D card and the book turn smoothly, on a phone too.
+
 ---
 
 ## Put it on GitHub Pages

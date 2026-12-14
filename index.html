@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&amp;display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;family=Water+Brush&amp;display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&amp;family=Water+Brush&amp;display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    SEED ORACLE — styles
@@ -58,26 +58,26 @@ a{color:var(--gold-3)}
 .nav{display:flex;gap:2px;margin:0 auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.06)}
 .nav a{font-family:var(--font-ui);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:8px 15px;border-radius:999px;display:flex;align-items:center;gap:8px;transition:color .3s,background .3s}
 .nav a svg{width:16px;height:16px;flex:0 0 auto}
-.nav a:hover{color:var(--ink)}
+@media (hover:hover){.nav a:hover{color:var(--ink)}}
 .nav a.active{color:#1b1428;background:linear-gradient(180deg,var(--gold-3),var(--gold))}
 .top-actions{display:flex;gap:6px;flex:0 0 auto}
 .icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:transparent;border:1px solid rgba(255,255,255,.08);color:var(--ink-2);cursor:pointer;transition:.25s;flex:0 0 auto}
-.icon-btn:hover{color:var(--gold-3);border-color:var(--line);background:rgba(255,255,255,.04)}
+@media (hover:hover){.icon-btn:hover{color:var(--gold-3);border-color:var(--line);background:rgba(255,255,255,.04)}}
 .icon-btn svg{width:18px;height:18px}
 .icon-btn.off{opacity:.55}
 
 /* ---------- Buttons & form ---------- */
 .btn{font-family:var(--font-ui);font-size:13.5px;letter-spacing:.08em;border-radius:999px;padding:11px 20px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .2s var(--ease),background .3s,border-color .3s,box-shadow .3s,color .3s;white-space:nowrap;text-decoration:none;user-select:none;-webkit-user-select:none}
-.btn:hover{border-color:rgba(226,194,125,.55);background:rgba(226,194,125,.08)}
+@media (hover:hover){.btn:hover{border-color:rgba(226,194,125,.55);background:rgba(226,194,125,.08)}}
 .btn:active{transform:scale(.97)}
 .btn.primary{background:linear-gradient(180deg,#f4dc9f,#d1a75a);color:#1b1428;border-color:transparent;box-shadow:0 8px 30px rgba(226,194,125,.22),inset 0 1px 0 rgba(255,255,255,.55);font-weight:500}
-.btn.primary:hover{box-shadow:0 10px 40px rgba(226,194,125,.38),inset 0 1px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,#f7e3ad,#d8b064)}
+@media (hover:hover){.btn.primary:hover{box-shadow:0 10px 40px rgba(226,194,125,.38),inset 0 1px 0 rgba(255,255,255,.55);background:linear-gradient(180deg,#f7e3ad,#d8b064)}}
 .btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
-.btn.ghost:hover{color:var(--ink);background:rgba(255,255,255,.05)}
+@media (hover:hover){.btn.ghost:hover{color:var(--ink);background:rgba(255,255,255,.05)}}
 .btn.small{padding:7px 13px;font-size:12px}
 .btn.big{padding:15px 28px;font-size:15px}
 .btn.danger{border-color:rgba(232,140,160,.35);color:#f3bccb}
-.btn.danger:hover{background:rgba(232,140,160,.1);border-color:rgba(232,140,160,.6)}
+@media (hover:hover){.btn.danger:hover{background:rgba(232,140,160,.1);border-color:rgba(232,140,160,.6)}}
 .btn:disabled,.btn.disabled{opacity:.42;pointer-events:none}
 .btn svg{width:16px;height:16px;flex:0 0 auto}
 .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
@@ -104,10 +104,10 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.06)}
 .seg button{border:0;background:transparent;color:var(--muted);font-family:var(--font-ui);font-size:12px;letter-spacing:.08em;padding:7px 12px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.25s;white-space:nowrap}
 .seg button svg{width:15px;height:15px}
-.seg button:hover{color:var(--ink)}
+@media (hover:hover){.seg button:hover{color:var(--ink)}}
 .seg button.on{background:rgba(226,194,125,.17);color:var(--gold-3)}
 .chip{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:12px;letter-spacing:.06em;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:var(--ink-2);cursor:pointer;transition:.25s}
-.chip:hover{border-color:var(--line);color:var(--ink)}
+@media (hover:hover){.chip:hover{border-color:var(--line);color:var(--ink)}}
 .chip.on{border-color:var(--gold);color:var(--gold-3);background:rgba(226,194,125,.1)}
 .badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--font-ui);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.12);color:var(--muted)}
 .badge.gold{border-color:var(--line);color:var(--gold)}
@@ -152,7 +152,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .home-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .home-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,230px));gap:14px;margin-top:30px}
 .tile{padding:18px 18px 16px;border-radius:18px;border:1px solid rgba(255,255,255,.06);background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));text-align:left;cursor:pointer;transition:.35s var(--ease);color:var(--ink);display:block;text-decoration:none}
-.tile:hover{border-color:var(--line);background:rgba(226,194,125,.055);transform:translateY(-3px)}
+@media (hover:hover){.tile:hover{border-color:var(--line);background:rgba(226,194,125,.055);transform:translateY(-3px)}}
 .tile .t-ico{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(226,194,125,.1);color:var(--gold);margin-bottom:10px}
 .tile .t-ico svg{width:18px;height:18px}
 .tile h3{font-family:var(--font-display);font-weight:500;font-size:21px;margin-bottom:4px}
@@ -175,23 +175,23 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .step-lead{text-align:center;color:var(--ink-2);font-size:18px;margin:0 auto 26px;font-style:italic;font-family:var(--font-display);max-width:640px;line-height:1.4}
 .deck-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
 .deck-tile{border-radius:20px;padding:14px 14px 16px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.022);cursor:pointer;transition:.35s var(--ease);text-align:center;position:relative}
-.deck-tile:hover{border-color:var(--line);transform:translateY(-3px)}
+@media (hover:hover){.deck-tile:hover{border-color:var(--line);transform:translateY(-3px)}}
 .deck-tile.sel{border-color:var(--gold);background:rgba(226,194,125,.075);box-shadow:0 0 0 1px rgba(226,194,125,.25),0 14px 40px rgba(226,194,125,.08)}
 .deck-stack{position:relative;height:190px;display:grid;place-items:center;margin-bottom:8px}
 .deck-stack .ds{position:absolute;width:96px;border-radius:8px;overflow:hidden;box-shadow:0 10px 22px rgba(0,0,0,.5);transition:transform .6s var(--ease)}
 .deck-stack .ds:nth-child(1){transform:rotate(-9deg) translateX(-14px)}
 .deck-stack .ds:nth-child(2){transform:rotate(-2deg)}
 .deck-stack .ds:nth-child(3){transform:rotate(7deg) translateX(14px)}
-.deck-tile:hover .ds:nth-child(1),.deck-tile.sel .ds:nth-child(1){transform:rotate(-16deg) translateX(-30px) translateY(4px)}
-.deck-tile:hover .ds:nth-child(3),.deck-tile.sel .ds:nth-child(3){transform:rotate(14deg) translateX(30px) translateY(4px)}
+.deck-tile.sel .ds:nth-child(1){transform:rotate(-16deg) translateX(-30px) translateY(4px)}@media (hover:hover){.deck-tile:hover .ds:nth-child(1){transform:rotate(-16deg) translateX(-30px) translateY(4px)}}
+.deck-tile.sel .ds:nth-child(3){transform:rotate(14deg) translateX(30px) translateY(4px)}@media (hover:hover){.deck-tile:hover .ds:nth-child(3){transform:rotate(14deg) translateX(30px) translateY(4px)}}
 .deck-tile h3{font-family:var(--font-display);font-weight:500;font-size:20px;line-height:1.15}
 .deck-tile .dmeta{font-family:var(--font-ui);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
 .deck-tile .dlink{margin-top:8px;font-size:14px;color:var(--gold);font-style:italic;font-family:var(--font-display);background:none;border:0;cursor:pointer}
-.deck-tile .dlink:hover{text-decoration:underline}
+@media (hover:hover){.deck-tile .dlink:hover{text-decoration:underline}}
 .cat-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-8px 0 20px}
 .spread-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .spread-tile{border-radius:18px;padding:14px 16px 16px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.022);cursor:pointer;transition:.35s var(--ease);display:flex;flex-direction:column;gap:6px;text-align:left;color:var(--ink)}
-.spread-tile:hover{border-color:var(--line);transform:translateY(-2px)}
+@media (hover:hover){.spread-tile:hover{border-color:var(--line);transform:translateY(-2px)}}
 .spread-tile.sel{border-color:var(--gold);background:rgba(226,194,125,.075);box-shadow:0 0 0 1px rgba(226,194,125,.25)}
 .spread-tile .mini{height:92px;display:grid;place-items:center;margin-bottom:4px}
 .spread-tile .mini svg{max-width:100%;max-height:92px}
@@ -257,7 +257,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .read-phase .tcard.revealed.rev-mark::after{opacity:1}
 .deck-count{position:absolute;font-family:var(--font-ui);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);transform:translate(-50%,0);pointer-events:none;white-space:nowrap}
 .pile-hit{position:absolute;border-radius:14px;cursor:pointer}
-.pile-hit:hover{background:rgba(226,194,125,.05)}
+@media (hover:hover){.pile-hit:hover{background:rgba(226,194,125,.05)}}
 
 /* ---------- Faces ---------- */
 .face{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:#0e0b18;container-type:inline-size}
@@ -294,7 +294,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .panel .p-intent{font-family:var(--font-display);font-style:italic;font-size:18px;color:var(--ink-2);margin-top:10px;line-height:1.35;padding-left:12px;border-left:2px solid var(--line)}
 .r-list{list-style:none;margin:16px 0 8px;display:flex;flex-direction:column;gap:6px}
 .r-item{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:10px;border-radius:14px;cursor:pointer;transition:.25s;border:1px solid transparent}
-.r-item:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.06)}
+@media (hover:hover){.r-item:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.06)}}
 .r-item .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-caps);font-size:13px;color:var(--gold);border:1px solid var(--line);margin-top:2px}
 .r-item .pl{font-family:var(--font-ui);font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
 .r-item .cn{font-family:var(--font-display);font-size:21px;color:var(--gold-3);line-height:1.15;margin-top:2px}
@@ -408,7 +408,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .bp .folio{position:absolute;bottom:calc(var(--pw) * .035);left:0;right:0;text-align:center;font-family:var(--font-display);font-style:italic;font-size:calc(var(--pw) * .032);color:#9b7a52}
 .bp .toc{columns:2;column-gap:calc(var(--pw) * .05);font-size:.82em;margin-top:calc(var(--pw) * .02)}
 .bp .toc a{display:block;color:#5a3f2c;text-decoration:none;padding:1px 0;cursor:pointer;break-inside:avoid}
-.bp .toc a:hover{color:#8b5f2e;text-decoration:underline}
+@media (hover:hover){.bp .toc a:hover{color:#8b5f2e;text-decoration:underline}}
 .bp .md p{margin:0 0 calc(var(--pw) * .02)}
 .bp .md ul{margin:0 0 calc(var(--pw) * .02) 1.2em}
 .bp .md h3,.bp .md h4,.bp .md h5{font-family:var(--font-caps);font-weight:500;color:#8b5f2e;letter-spacing:.1em;font-size:.8em;text-transform:uppercase;margin:1em 0 .3em}
@@ -448,7 +448,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 .studio-side{border-right:1px solid rgba(255,255,255,.06);padding:18px 14px 40px;background:rgba(255,255,255,.012)}
 .studio-side h4{font-family:var(--font-ui);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin:18px 8px 8px}
 .deck-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;cursor:pointer;transition:.2s;border:1px solid transparent}
-.deck-item:hover{background:rgba(255,255,255,.04)}
+@media (hover:hover){.deck-item:hover{background:rgba(255,255,255,.04)}}
 .deck-item.on{background:rgba(226,194,125,.08);border-color:var(--line)}
 .deck-item .mini-back{width:30px;aspect-ratio:.6;border-radius:4px;overflow:hidden;position:relative;flex:0 0 auto;box-shadow:0 3px 8px rgba(0,0,0,.4)}
 .deck-item .di-name{font-family:var(--font-display);font-size:17px;line-height:1.15}
@@ -474,14 +474,14 @@ details.settings[open] summary::before{transform:rotate(90deg)}
 .card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:16px}
 .ctile{position:relative;display:flex;flex-direction:column;gap:7px;cursor:pointer;user-select:none;-webkit-user-select:none}
 .ctile .cface{position:relative;width:100%;aspect-ratio:var(--ar);border-radius:9px;overflow:hidden;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:transform .3s var(--ease),box-shadow .3s;background:#17122a}
-.ctile:hover .cface{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+@media (hover:hover){.ctile:hover .cface{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.5),0 0 0 1px var(--line)}}
 .ctile.over .cface{box-shadow:0 0 0 2px var(--gold),0 0 30px rgba(226,194,125,.35)}
 .ctile.dragging{opacity:.35}
 .ctile .ct-name{font-family:var(--font-display);font-size:16px;line-height:1.15;text-align:center;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ctile .ct-tools{position:absolute;top:6px;right:6px;display:flex;gap:4px;opacity:0;transition:.2s;z-index:3}
-.ctile:hover .ct-tools{opacity:1}
+@media (hover:hover){.ctile:hover .ct-tools{opacity:1}}
 .ctile .ct-tools button{width:28px;height:28px;border-radius:50%;border:0;background:rgba(15,12,28,.85);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.ctile .ct-tools button:hover{background:var(--gold);color:#1b1428}
+@media (hover:hover){.ctile .ct-tools button:hover{background:var(--gold);color:#1b1428}}
 .ctile .ct-tools svg{width:14px;height:14px}
 .ctile .ct-flag{position:absolute;left:6px;bottom:6px;z-index:3}
 .empty-drop{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px;text-align:center;color:var(--muted);font-size:13px;font-family:var(--font-ui);letter-spacing:.06em;border:1.5px dashed rgba(226,194,125,.25);border-radius:9px}
@@ -494,7 +494,7 @@ details.settings[open] summary::before{transform:rotate(90deg)}
 .studio-empty ol{text-align:left;display:inline-block;margin:16px 0 24px;color:var(--ink-2);font-size:18px;line-height:1.8}
 .tmpl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-top:8px}
 .tmpl{border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px;cursor:pointer;transition:.25s;text-align:left;background:rgba(255,255,255,.02)}
-.tmpl:hover{border-color:var(--line);background:rgba(226,194,125,.05)}
+@media (hover:hover){.tmpl:hover{border-color:var(--line);background:rgba(226,194,125,.05)}}
 .tmpl h4{font-family:var(--font-display);font-weight:500;font-size:20px;margin-bottom:4px}
 .tmpl p{font-size:14.5px;color:var(--muted);line-height:1.35}
 /* card editor */
@@ -521,7 +521,7 @@ details.settings[open] summary::before{transform:rotate(90deg)}
 .garden-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:20px}
 .seed-tile{cursor:pointer;display:flex;flex-direction:column;gap:8px}
 .seed-tile .cface{position:relative;aspect-ratio:var(--ar);border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.45);transition:transform .35s var(--ease),box-shadow .35s}
-.seed-tile:hover .cface{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 18px 36px rgba(0,0,0,.55),0 0 0 1px var(--line)}
+@media (hover:hover){.seed-tile:hover .cface{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 18px 36px rgba(0,0,0,.55),0 0 0 1px var(--line)}}
 .seed-tile .st-title{font-family:var(--font-display);font-size:18px;line-height:1.15;text-align:center}
 .seed-tile .st-by{font-family:var(--font-ui);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);text-align:center}
 .seed-detail{display:grid;grid-template-columns:minmax(200px,300px) 1fr;gap:26px}
@@ -535,7 +535,7 @@ details.settings[open] summary::before{transform:rotate(90deg)}
 /* ---------- Journal ---------- */
 .j-list{display:flex;flex-direction:column;gap:12px;max-width:860px;margin:0 auto}
 .j-item{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 18px;border-radius:18px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.022);cursor:pointer;transition:.3s}
-.j-item:hover{border-color:var(--line);background:rgba(226,194,125,.045)}
+@media (hover:hover){.j-item:hover{border-color:var(--line);background:rgba(226,194,125,.045)}}
 .j-item .j-date{font-family:var(--font-ui);font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--faint)}
 .j-item .j-title{font-family:var(--font-display);font-size:22px;margin-top:3px}
 .j-item .j-intent{font-family:var(--font-display);font-style:italic;color:var(--ink-2);margin-top:4px;font-size:17px}
@@ -559,7 +559,7 @@ details.settings[open] summary::before{transform:rotate(90deg)}
   .editor,.seed-detail{grid-template-columns:1fr}
   .studio-main{padding:14px 14px 100px}
 }
-@media (max-width:720px){
+@media (max-width:720px),(max-height:500px) and (orientation:landscape){
   :root{--top:58px}
   .topbar{padding:0 10px;gap:6px}
   .brand-name{display:none}
@@ -621,7 +621,7 @@ details.settings[open] summary::before{transform:rotate(90deg)}
 .back-opt>svg{width:22px;height:22px}
 .md p{margin:0 0 12px}.md>p:last-child{margin-bottom:0}
 .dock-hint{display:none}
-@media (max-width:720px){
+@media (max-width:720px),(max-height:500px) and (orientation:landscape){
   .dock .dock-inner .hint{display:none}
   .dock-hint{display:block;position:absolute;left:0;right:0;bottom:calc(100% + 4px);text-align:center;padding:0 18px;font-family:var(--font-display);font-style:italic;font-size:15.5px;color:var(--ink-2);text-shadow:0 1px 10px rgba(5,3,12,.95),0 0 2px rgba(5,3,12,.9);pointer-events:none}
   .dock-hint:empty{display:none}
@@ -637,7 +637,7 @@ details.settings[open] summary::before{transform:rotate(90deg)}
   .studio-side,.studio-main{min-width:0}
 }
 .dock-row{display:contents}
-@media (max-width:720px){
+@media (max-width:720px),(max-height:500px) and (orientation:landscape){
   .dock-inner.rows{flex-direction:column;border-radius:24px;gap:6px;padding:8px}
   .dock-inner.rows .dock-row{display:flex;gap:8px;align-items:center;justify-content:center}
 }
@@ -697,33 +697,33 @@ details.settings[open] summary::before{transform:rotate(90deg)}
 .nav a{position:relative;isolation:isolate;font-family:var(--font-hand);font-size:25px;line-height:1;letter-spacing:.01em;text-transform:none;color:#ddd3ea;padding:9px 14px 10px;border-radius:0}
 .nav a::before{content:'';position:absolute;inset:-3px -5px -2px;z-index:-1;background:var(--i-gold-nav) center/100% 100% no-repeat;opacity:0;transform:scale(.92) rotate(-1deg);transition:opacity .35s,transform .45s var(--ease)}
 .nav a svg{width:19px;height:19px}
-.nav a:hover{color:#fff6e4}
+@media (hover:hover){.nav a:hover{color:#fff6e4}}
 .nav a.active{color:#1b1535;background:none}
 .nav a.active::before{opacity:1;transform:none}
 .icon-btn{width:44px;height:44px;border:0;border-radius:50%;background:var(--i-circle) center/100% 100% no-repeat;color:#e6dccb}
-.icon-btn:hover{border:0;color:var(--gold-3);background:var(--i-circle-gold) center/100% 100% no-repeat,var(--i-lav-dot) center/82% 82% no-repeat}
+@media (hover:hover){.icon-btn:hover{border:0;color:var(--gold-3);background:var(--i-circle-gold) center/100% 100% no-repeat,var(--i-lav-dot) center/82% 82% no-repeat}}
 .icon-btn svg{width:19px;height:19px}
 
 /* ---------- buttons: a gold wash to press, an inked outline for the rest ---------- */
 .btn{position:relative;isolation:isolate;font-family:var(--font-hand);font-size:21.5px;line-height:1;letter-spacing:.01em;border:0;border-radius:999px;padding:11px 22px 12px;background:transparent;color:var(--ink)}
 .btn::before{content:'';position:absolute;inset:-2px -3px;z-index:-1;background:var(--i-ink) center/100% 100% no-repeat;pointer-events:none;transition:filter .3s,transform .3s var(--ease)}
-.btn:hover{border-color:transparent;background:rgba(139,124,208,.08)}
-.btn:hover::before{background-image:var(--i-ink-gold)}
+@media (hover:hover){.btn:hover{border-color:transparent;background:rgba(139,124,208,.08)}}
+@media (hover:hover){.btn:hover::before{background-image:var(--i-ink-gold)}}
 .btn svg{width:17px;height:17px}
 .btn.primary{color:#1b1535;background:transparent;box-shadow:none;font-weight:400}
 .btn.primary::before{inset:-6px -9px -7px;background-image:var(--i-gold)}
-.btn.primary:hover{background:transparent;box-shadow:none}
-.btn.primary:hover::before{background-image:var(--i-gold);filter:brightness(1.07) saturate(1.05);transform:scale(1.02) rotate(-.4deg)}
+@media (hover:hover){.btn.primary:hover{background:transparent;box-shadow:none}}
+@media (hover:hover){.btn.primary:hover::before{background-image:var(--i-gold);filter:brightness(1.07) saturate(1.05);transform:scale(1.02) rotate(-.4deg)}}
 .btn.ghost{color:var(--muted);background:transparent}
 .btn.ghost::before{background-image:none;inset:-4px -6px}
-.btn.ghost:hover{color:var(--ink);background:transparent}
-.btn.ghost:hover::before{background-image:var(--i-lav)}
+@media (hover:hover){.btn.ghost:hover{color:var(--ink);background:transparent}}
+@media (hover:hover){.btn.ghost:hover::before{background-image:var(--i-lav)}}
 .btn.small{font-size:19px;padding:7px 15px 8px}
 .btn.big{font-size:25px;padding:14px 30px 15px}
 .btn.danger{color:#f3c3cf;border-color:transparent}
 .btn.danger::before{background-image:var(--i-ink-rose)}
-.btn.danger:hover{background:rgba(232,140,160,.08)}
-.btn.danger:hover::before{background-image:var(--i-ink-rose)}
+@media (hover:hover){.btn.danger:hover{background:rgba(232,140,160,.08)}}
+@media (hover:hover){.btn.danger:hover::before{background-image:var(--i-ink-rose)}}
 .hold-btn{overflow:visible}
 .hold-btn .fill{border-radius:999px;background:rgba(226,185,100,.22)}
 .hold-btn.holding{box-shadow:none}
@@ -751,8 +751,8 @@ input[type=range]::-moz-range-thumb{background:#e2b964}
 .seg button.on::before{opacity:1}
 .chip{position:relative;isolation:isolate;font-family:var(--font-hand);font-size:19.5px;line-height:1;letter-spacing:.01em;border:0;border-radius:999px;padding:7px 22px 8px;background:transparent;color:var(--ink-2)}
 .chip::before{content:'';position:absolute;inset:-1px -4px;z-index:-1;background:var(--i-ink) center/100% 100% no-repeat;opacity:.62;pointer-events:none}
-.chip:hover{color:var(--ink)}
-.chip:hover::before{opacity:1}
+@media (hover:hover){.chip:hover{color:var(--ink)}}
+@media (hover:hover){.chip:hover::before{opacity:1}}
 .chip.on{color:var(--gold-3);background:none}
 .chip.on::before{opacity:1;background-image:var(--i-ink-gold),var(--i-lav)}
 .badge{font-family:var(--font-hand);font-size:17.5px;line-height:1;letter-spacing:.01em;text-transform:none;border:0;padding:4px 10px 5px;background:rgba(139,124,208,.17);color:var(--ink-2)}
@@ -774,7 +774,7 @@ input[type=range]::-moz-range-thumb{background:#e2b964}
 .home .sub{color:#ddd3e8}
 .blessing{font-family:var(--font-caps);font-weight:600;letter-spacing:.42em;font-size:13.5px;color:var(--gold)}
 .tile,.deck-tile,.spread-tile,.j-item,.tmpl,.garden-how>div{border:1px solid transparent;border-image:var(--i-frame) 44 / 15px stretch;border-radius:11px;background:var(--i-grain),rgba(26,21,58,.5)}
-.tile:hover,.deck-tile:hover,.spread-tile:hover,.j-item:hover,.tmpl:hover{border-image-source:var(--i-frame-gold);background:var(--i-grain),rgba(52,40,98,.5)}
+@media (hover:hover){.tile:hover,.deck-tile:hover,.spread-tile:hover,.j-item:hover,.tmpl:hover{border-image-source:var(--i-frame-gold);background:var(--i-grain),rgba(52,40,98,.5)}}
 .deck-tile.sel,.spread-tile.sel{border-image-source:var(--i-frame-strong);background:var(--i-grain),rgba(226,185,100,.09);box-shadow:0 14px 40px rgba(226,185,100,.07)}
 .tile .t-ico{background:var(--i-lav-dot) center/100% 100% no-repeat;color:var(--gold-3);width:40px;height:40px}
 .tile .t-ico svg{width:20px;height:20px}
@@ -821,7 +821,7 @@ input[type=range]::-moz-range-thumb{background:#e2b964}
 .tcard .pos-badge{font-family:var(--font-caps);font-weight:600;font-size:17px;color:#1b1535;background:var(--i-gold-dot) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 3px 5px rgba(5,4,18,.45))}
 .tcard.rev-mark::after{background:rgba(27,22,58,.92);border-color:rgba(232,174,187,.5)}
 .deck-count{font-family:var(--font-hand);font-size:18px;letter-spacing:.01em;text-transform:none;color:var(--faint)}
-.pile-hit:hover{background:rgba(139,124,208,.08)}
+@media (hover:hover){.pile-hit:hover{background:rgba(139,124,208,.08)}}
 
 /* ---------- card faces: printed captions on painted cards ---------- */
 .face .f-num{font-family:var(--font-caps);font-weight:600;font-size:6.6cqw;letter-spacing:.24em;color:#f3e6c4;text-shadow:0 1px 5px rgba(10,8,30,.75)}
@@ -841,7 +841,7 @@ input[type=range]::-moz-range-thumb{background:#e2b964}
 .panel .p-meta{font-family:var(--font-hand);font-size:18.5px;letter-spacing:.01em;text-transform:none;color:var(--faint);margin-top:5px}
 .panel .p-intent,.modal .p-intent{border-left:0;padding-left:16px;background:var(--i-vline) left top/6px 100% no-repeat}
 .r-item{border-radius:12px}
-.r-item:hover{background:rgba(139,124,208,.1);border-color:transparent}
+@media (hover:hover){.r-item:hover{background:rgba(139,124,208,.1);border-color:transparent}}
 .r-item .n{border:0;width:32px;height:32px;margin-top:0;background:var(--i-circle-gold) center/100% 100% no-repeat;font-family:var(--font-caps);font-weight:600;font-size:15px}
 .r-item .pl{font-family:var(--font-hand);font-size:18.5px;letter-spacing:.01em;text-transform:none;color:var(--muted)}
 .r-item .kw{color:#b9afd5}
@@ -891,7 +891,7 @@ input[type=range]::-moz-range-thumb{background:#e2b964}
 /* ---------- studio ---------- */
 .studio-side{border-right:0;background:var(--i-vline) right top/8px 100% no-repeat,rgba(20,16,46,.34)}
 .studio-side h4{font-family:var(--font-hand);font-size:19px;letter-spacing:.01em;text-transform:none;color:var(--faint)}
-.deck-item:hover{background:rgba(139,124,208,.09)}
+@media (hover:hover){.deck-item:hover{background:rgba(139,124,208,.09)}}
 .deck-item.on{background:rgba(139,124,208,.16);border-color:rgba(226,185,100,.3)}
 .deck-item .di-meta{font-family:var(--font-hand);font-size:17px;letter-spacing:.01em;text-transform:none;color:var(--faint)}
 .save-state{font-family:var(--font-hand);font-size:18px;letter-spacing:.01em;text-transform:none;color:var(--faint)}
@@ -920,7 +920,7 @@ details.settings summary{font-family:var(--font-hand);font-size:21px;letter-spac
   .panel-grab{background:rgba(233,223,203,.28)}
   .studio-side{background:var(--i-hline) left bottom/100% 8px no-repeat,rgba(20,16,46,.34);border-bottom:0}
 }
-@media (max-width:720px){
+@media (max-width:720px),(max-height:500px) and (orientation:landscape){
   .nav a{padding:8px 10px 9px}
   .icon-btn{width:42px;height:42px}
   .btn{padding:10px 18px 11px}
@@ -936,6 +936,99 @@ details.settings summary{font-family:var(--font-hand);font-size:21px;letter-spac
   .step-dot b{width:26px;height:26px;font-size:16.5px}
   .step-line{width:14px;flex:0 0 auto}
   .chip{font-size:18px;padding:6px 18px 7px}
+}
+/* ===================================================================== phones and touch screens */
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* no double-tap zoom when tapping quickly (drawing, turning cards); pinch to zoom still works */
+*{touch-action:manipulation}
+/* the reading table never scrolls: every swipe on it belongs to the cards */
+.table{touch-action:none}
+/* long presses on the table, the dock and the 3D card should not select text or open the iOS callout */
+.table,.dock,.v3d-stage,.setup-nav,.topbar{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hold-btn{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* the book: a sideways swipe turns the page, an up-and-down one scrolls it */
+.book-stage,.book .page .pc{touch-action:pan-y pinch-zoom}
+/* the sheet is almost opaque: blurring what is behind it only cost frames */
+.panel{backdrop-filter:none;-webkit-backdrop-filter:none}
+/* iOS: 100vh is taller than the screen while the toolbars show, which cut off the foot of tall dialogs */
+.modal-card{max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px)}
+/* 3D card: the sheen is one wide layer that slides, instead of a gradient repainted every frame */
+.v3d-sheen{inset:0 auto 0 0;width:280%;border-radius:0;mix-blend-mode:normal;will-change:transform,opacity;background:linear-gradient(112deg,transparent 22%,rgba(255,244,214,.06) 36%,rgba(255,246,222,.42) 48%,rgba(255,255,255,.12) 53%,transparent 66%)}
+/* paintings arrive as bitmaps: the paper colour shows for the moment before */
+img.art[data-art]{background-size:cover}
+
+/* the notch, the rounded corners and the home bar */
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px);--sar:env(safe-area-inset-right,0px);--top:calc(64px + var(--sat))}
+.topbar{padding-top:var(--sat);padding-left:calc(18px + var(--sal));padding-right:calc(18px + var(--sar))}
+.view{left:var(--sal);right:var(--sar)}
+.dock{padding-bottom:calc(8px + var(--sab))}
+.table{bottom:calc(96px + var(--sab))}
+.setup-nav{padding-bottom:calc(22px + var(--sab))}
+.panel{padding-bottom:calc(30px + var(--sab))}
+.v3d-actions{bottom:calc(22px + var(--sab))}
+.book-ui{bottom:calc(20px + var(--sab))}
+.modal{padding:calc(18px + var(--sat)) calc(18px + var(--sar)) calc(18px + var(--sab)) calc(18px + var(--sal))}
+#toasts{top:calc(76px + var(--sat))}
+@media (max-width:720px),(max-height:500px) and (orientation:landscape){
+  :root{--top:calc(58px + var(--sat))}
+  .topbar{padding-left:calc(10px + var(--sal));padding-right:calc(10px + var(--sar))}
+  .dock{bottom:calc(6px + var(--sab));padding-bottom:0}
+  .table{bottom:calc(108px + var(--sab))}
+  /* the step buttons sit on a solid strip, so the list never shows through behind them */
+  .setup-nav{padding-top:26px;background:linear-gradient(0deg,rgba(17,14,38,.98),rgba(17,14,38,.93) 62%,rgba(17,14,38,0))}
+  .deck-tile .dlink{padding:9px 14px;margin:0 auto -8px}
+}
+/* blur behind dialogs costs a phone dearly for very little: a deeper wash instead */
+@media (hover:none),(pointer:coarse),(max-width:720px){
+  .ov-back{backdrop-filter:none;-webkit-backdrop-filter:none;background:radial-gradient(ellipse at center,rgba(32,26,70,.9),rgba(10,8,26,.98))}
+}
+/* phones held sideways get the phone layout (the phone media queries are widened in the build), made flatter */
+@media (max-height:500px) and (orientation:landscape){
+  :root{--top:calc(50px + var(--sat))}
+  /* home: the card on the left, the name and the two ways in beside it */
+  .home{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"card bless" "card title" "card sub" "card act" "tiles tiles" "foot foot";column-gap:30px;row-gap:4px;align-items:center;align-content:start;justify-items:center;min-height:0;padding:18px 24px 40px}
+  .hero-card-wrap{grid-area:card;width:112px;margin:0 0 0 10px}
+  .home .blessing{grid-area:bless;margin:0}
+  .home h1{grid-area:title;font-size:60px}
+  .home .sub{grid-area:sub;font-size:17px;max-width:460px}
+  .home-actions{grid-area:act;margin-top:6px}
+  .home-tiles{grid-area:tiles;grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;margin-top:26px}
+  .home-foot{grid-area:foot;margin-top:16px}
+  /* choosing a deck, a spread, an intention */
+  .steps{margin:0 0 4px}
+  .step-title{font-size:28px;margin-bottom:2px}
+  .step-panel>.ornament{display:none}
+  .step-lead{font-size:16px;margin-bottom:12px}
+  .setup{padding-bottom:84px}
+  .setup-nav{padding-top:12px;padding-bottom:calc(8px + var(--sab))}
+  /* the table: one line of question, one row of controls, the words above them clear of the cards */
+  .table{bottom:calc(86px + var(--sab))}
+  .table-head .intent{font-size:17px;-webkit-line-clamp:1}
+  .table-head .meta{font-size:16px;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dock-inner,.dock-inner.rows{flex-direction:row;gap:10px;padding:7px 16px}
+  .dock-hint{font-size:18px}
+  /* the reading beside the cards, not over them */
+  .panel{left:auto;top:0;bottom:0;width:min(390px,50vw);height:auto!important;border-radius:0;border-top:0;transform:translateX(102%);padding-top:14px;background:var(--i-vline) left top/8px 100% no-repeat,var(--i-grain),linear-gradient(180deg,rgba(31,25,66,.95),rgba(20,16,45,.97));box-shadow:-20px 0 50px rgba(5,4,18,.35)}
+  .panel.open{transform:none}
+  .panel-grab{display:none}
+  .table.with-panel,.dock.with-panel{right:min(390px,50vw)}
+  /* the 3D card: its name to the left, the buttons low */
+  .v3d-info{left:16px;right:auto;top:10px;text-align:left;padding:0;max-width:calc(50% - 110px)}
+  .v3d-info .vi-name{font-size:24px}
+  .v3d-info .vi-kw{font-size:16px}
+  .v3d-actions{bottom:calc(10px + var(--sab))}
+  .book-ui{bottom:calc(6px + var(--sab))}
+}
+.slot-label.tight{font-size:14.5px}
+.slot-label.tight b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (pointer:coarse){ .bp .toc a{padding:6px 0} }
+/* scrolling a list or a sheet past its end stays inside it: no pull-to-refresh reloading the app mid-reading, no bouncing page */
+html,body{overscroll-behavior:none}
+.view,.panel,.modal-card,.book .page .pc{overscroll-behavior:contain}
+/* the book on a touch screen: the words fade without the blur, which a phone redraws on every frame */
+@media (hover:none),(pointer:coarse){
+  .book .page .pc{transition:opacity .55s}
+  .book .page .pc.ink{filter:none}
 }
 </style>
 </head>
@@ -1116,15 +1209,20 @@ const Img = {
   },
 };
 
+/* Phones and tablets: lighter effects where a desktop can afford more, and words for fingers rather than a mouse. */
+const TOUCH = matchMedia('(hover: none)').matches;
+const isLand = () => innerHeight <= 500 && innerWidth > innerHeight; /* a phone held sideways: short and wide */
+const LITE = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 520;
 /* Swap in IndexedDB images wherever they appear in the page. */
 function hydrateOne(el) {
   if (el.dataset.idb) { const ref = el.dataset.idb; delete el.dataset.idb; Img.url(ref).then(u => { if (u) el.src = u; else el.dispatchEvent(new Event('error')); }); }
-  if (el.dataset.idbBg) { const ref = el.dataset.idbBg; delete el.dataset.idbBg; Img.url(ref).then(u => { if (u) el.style.backgroundImage = `url("${u}")`; }); }
+  if (el.dataset.art && !el.dataset.idbBg) Art.faces.watch(el);
+  if (el.dataset.idbBg) { const ref = el.dataset.idbBg; delete el.dataset.idbBg; delete el.dataset.art; Img.url(ref).then(u => { if (u) el.style.backgroundImage = `url("${u}")`; }); }
 }
 function hydrate(root) {
   if (!root || root.nodeType !== 1) return;
-  if (root.matches('[data-idb],[data-idb-bg]')) hydrateOne(root);
-  root.querySelectorAll('[data-idb],[data-idb-bg]').forEach(hydrateOne);
+  if (root.matches('[data-idb],[data-idb-bg],[data-art]')) hydrateOne(root);
+  root.querySelectorAll('[data-idb],[data-idb-bg],[data-art]').forEach(hydrateOne);
 }
 new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) hydrate(n); }).observe(document.body, { childList: true, subtree: true });
 /* Fallback chain for images: data-fb="url1|url2|gh:path" */
@@ -1225,7 +1323,7 @@ const Modal = {
 /* ---------- Files ---------- */
 function downloadBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
 function pickFiles({ accept = 'image/*', multiple = true } = {}) {
-  return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = multiple; i.style.display = 'none'; document.body.append(i); i.onchange = () => { res(Array.from(i.files || [])); i.remove(); }; i.click(); setTimeout(() => { if (!i.files || !i.files.length) { } }, 0); });
+  return new Promise(res => { const i = document.createElement('input'); i.type = 'file'; i.accept = accept; i.multiple = multiple; i.style.display = 'none'; document.body.append(i); i.onchange = () => { res(Array.from(i.files || [])); i.remove(); }; i.addEventListener('cancel', () => { res([]); i.remove(); }); i.click(); setTimeout(() => { if (!i.files || !i.files.length) { } }, 0); });
 }
 async function copyText(text) {
   try { await navigator.clipboard.writeText(text); return true; }
@@ -1694,7 +1792,12 @@ const Art = (() => {
     + `<filter id="wcBloom" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="${s + 7}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="9" result="b"/><feComponentTransfer in="b" result="c"><feFuncA type="linear" slope="1.5" intercept="-.15"/></feComponentTransfer><feMorphology in="c" operator="dilate" radius="4" result="dl"/><feComposite in="dl" in2="c" operator="out" result="ring"/><feColorMatrix in="ring" type="matrix" values="0 0 0 0 .05  0 0 0 0 .04  0 0 0 0 .13  0 0 0 .55 0" result="rd"/><feGaussianBlur in="rd" stdDeviation="1.5" result="rs"/><feMerge><feMergeNode in="c"/><feMergeNode in="rs"/></feMerge></filter>`
     + `<filter id="wcGold" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="${s + 2}" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation=".8" result="b"/><feMorphology in="b" operator="erode" radius="2.5" result="er"/><feComposite in="b" in2="er" operator="out" result="rim"/><feColorMatrix in="rim" type="matrix" values=".55 0 0 0 0  0 .42 0 0 0  0 0 .25 0 0  0 0 0 .9 0" result="rd"/><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="3" seed="${s + 4}" result="m"/><feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.9 1.32" result="ma"/><feComposite in="b" in2="ma" operator="in" result="body"/><feMerge><feMergeNode in="body"/><feMergeNode in="rd"/></feMerge></filter>`
     + `<filter id="wcGrain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="${s + 9}" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .08  0 0 0 0 .06  0 0 0 0 .16  -.9 0 0 0 .44" result="dk"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .9  .7 0 0 0 -.38" result="lt"/><feMerge><feMergeNode in="dk"/><feMergeNode in="lt"/></feMerge></filter>`;
-  const toURL = svg => { try { return URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); } catch (e) { return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); } };
+  const PARTS = new Map(); let LAST = null; /* svgWrap leaves the two layers of each painting here (see faces below) */
+  const toURL = svg => {
+    let u; try { u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })); } catch (e) { u = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); }
+    if (LAST && LAST.full === svg) PARTS.set(u, { soft: LAST.soft, crisp: LAST.crisp, H: LAST.H, bg: LAST.bg, key: hashStr(LAST.soft).toString(36) + hashStr(LAST.crisp).toString(36) + svg.length.toString(36) });
+    LAST = null; return u;
+  };
   const GS = 'stroke="url(#gd)" fill="none" stroke-linecap="round" stroke-linejoin="round"';
   const st = (o = {}) => o.fill ? `fill="${o.fill === true ? 'url(#gd)' : o.fill}" stroke="none"` : `${GS} stroke-width="${o.w || 2}"`;
   const ex = o => (o.op != null && o.op !== 1 ? ` opacity="${o.op}"` : '') + (o.dash ? ` stroke-dasharray="${o.dash}"` : '');
@@ -1779,19 +1882,31 @@ const Art = (() => {
     }
     return s;
   }
-  /* Faces get a cream paper mat with the wash painted inside it; backs are painted edge to edge. */
+  /* Faces get a cream paper mat with the wash painted inside it; backs are painted edge to edge.
+     Next to the whole painting the wrapper leaves two layers for the bitmap painter (Art.faces): a soft one
+     (paper, washes, bloom, grain) that can be painted small and enlarged, and a crisp one (the gold drawing) that cannot. */
   const svgWrap = (H, c1, c2, inner, glow, o = {}) => {
     const s = o.seed || 3, mat = o.mat || 0, m = 30, edge = mix(c2, c1, .3);
     const bloom = o.bloom ? `<g opacity="${o.bloom[3] || .3}" filter="url(#wcBloom)"><circle cx="${f(o.bloom[0])}" cy="${f(o.bloom[1])}" r="${f(o.bloom[2])}" fill="${mix(c1, '#ffffff', .4)}"/></g>` : '';
     const grain = `<rect width="${W}" height="${H}" filter="url(#wcGrain)" opacity="${mat ? .7 : .55}"/>`;
     const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${defs(H, c1, edge, glow)}<defs>${wcDefs(s)}`;
-    if (!mat) return `${head}</defs><rect width="${W}" height="${H}" fill="${edge}"/><rect width="${W}" height="${H}" fill="url(#bg)"/><rect width="${W}" height="${H}" fill="${c2}" opacity=".55" filter="url(#wcMot)"/>${bloom}${inner}${grain}</svg>`;
-    const wh = H - m - mat;
-    return `${head}<clipPath id="wcClip"><rect x="${m + 10}" y="${m + 10}" width="${W - 2 * m - 20}" height="${wh - 20}" rx="10"/></clipPath>`
-      + `<radialGradient id="pv" cx="50%" cy="46%" r="75%"><stop offset=".55" stop-color="#d8c6a0" stop-opacity="0"/><stop offset="1" stop-color="#c9b38a" stop-opacity=".55"/></radialGradient></defs>`
-      + `<rect width="${W}" height="${H}" fill="#f3e9d6"/><rect width="${W}" height="${H}" fill="url(#pv)"/>`
-      + `<g filter="url(#wcEdge)"><rect x="${m}" y="${m}" width="${W - 2 * m}" height="${wh}" fill="url(#bg)"/><rect x="${m}" y="${m}" width="${W - 2 * m}" height="${wh}" fill="${c2}" opacity=".6" filter="url(#wcMot)"/></g>`
-      + `<g clip-path="url(#wcClip)">${bloom}${inner}</g>${grain}</svg>`;
+    let full, soft, crisp;
+    if (!mat) {
+      const wash = `<rect width="${W}" height="${H}" fill="${edge}"/><rect width="${W}" height="${H}" fill="url(#bg)"/><rect width="${W}" height="${H}" fill="${c2}" opacity=".55" filter="url(#wcMot)"/>`;
+      full = `${head}</defs>${wash}${bloom}${inner}${grain}</svg>`;
+      soft = `${head}</defs>${wash}${bloom}${grain}</svg>`; crisp = `${head}</defs>${inner}</svg>`;
+    } else {
+      const wh = H - m - mat;
+      const clip = `<clipPath id="wcClip"><rect x="${m + 10}" y="${m + 10}" width="${W - 2 * m - 20}" height="${wh - 20}" rx="10"/></clipPath>`;
+      const pv = `<radialGradient id="pv" cx="50%" cy="46%" r="75%"><stop offset=".55" stop-color="#d8c6a0" stop-opacity="0"/><stop offset="1" stop-color="#c9b38a" stop-opacity=".55"/></radialGradient>`;
+      const paper = `<rect width="${W}" height="${H}" fill="#f3e9d6"/><rect width="${W}" height="${H}" fill="url(#pv)"/>`
+        + `<g filter="url(#wcEdge)"><rect x="${m}" y="${m}" width="${W - 2 * m}" height="${wh}" fill="url(#bg)"/><rect x="${m}" y="${m}" width="${W - 2 * m}" height="${wh}" fill="${c2}" opacity=".6" filter="url(#wcMot)"/></g>`;
+      full = `${head}${clip}${pv}</defs>${paper}<g clip-path="url(#wcClip)">${bloom}${inner}</g>${grain}</svg>`;
+      soft = `${head}${clip}${pv}</defs>${paper}${bloom ? `<g clip-path="url(#wcClip)">${bloom}</g>` : ''}${grain}</svg>`;
+      crisp = `${head}${clip}</defs><g clip-path="url(#wcClip)">${inner}</g></svg>`;
+    }
+    LAST = { full, soft, crisp, H, bg: mat ? '#ece0c8' : edge };
+    return full;
   };
 
   /* ---------- Major Arcana emblems (cx=300, cy=500, card height 1029) ---------- */
@@ -1969,7 +2084,122 @@ const Art = (() => {
     }));
     rcache.set(k, p); p.catch(() => rcache.delete(k)); return p;
   }
-  return { tarot, oracle, seed, blank, back, backStyles, emblem, BACKS, raster };
+  /* ---------- painted cards as bitmaps ----------
+     The watercolour filters are far too heavy to repaint at every size, turn and zoom: on a phone a card in 3D or the
+     book falls to a few frames a second. So each painting is made once per size into a JPEG, in two layers (paper,
+     washes and grain painted at a reduced size, then the gold drawing crisp on top), and kept for the session and in
+     Cache Storage for later visits. Elements carry data-art="<painting url>"; the page swaps the bitmaps in. */
+  const FW = [240, 420, 640, 900, 1280], ready = new Map(), jobs = new Map(), queue = [];
+  let store = null, pumping = false, holdTill = 0, io = null;
+  const storeP = window.caches && window.isSecureContext ? caches.open('seed-oracle-cards').then(c => (store = c), () => null) : Promise.resolve(null);
+  const fit = px => Math.min(FW.find(s => s >= px * .9) || FW[FW.length - 1], LITE ? 900 : 1280); /* a phone's zoom stops at 900: a bigger bitmap costs it a long pause */
+  const later = ms => new Promise(r => setTimeout(r, ms));
+  async function layer(svg, w, h) {
+    const u = URL.createObjectURL(new Blob([svg.replace('<svg ', `<svg width="${w}" height="${h}" `)], { type: 'image/svg+xml' }));
+    try {
+      const im = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('layer')); i.src = u; });
+      const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+      /* a big picture is painted in strips, with a pause between them, so a card turning or zooming keeps moving meanwhile */
+      const n = Math.max(1, Math.ceil(w * h / 150000));
+      for (let k = 0; k < n; k++) {
+        const y0 = Math.round(k * h / n), y1 = Math.round((k + 1) * h / n);
+        g.drawImage(im, 0, y0, w, y1 - y0, 0, y0, w, y1 - y0);
+        if (k < n - 1) await later(0);
+      }
+      return c;
+    } finally { URL.revokeObjectURL(u); }
+  }
+  /* the soft layer is the costly one, so one is painted per card (and per tier) and shared by every size */
+  const softW = w => w > 640 && !LITE ? 540 : 360; /* a phone zoomed in keeps the smaller one: the drawing stays sharp, the washes are soft anyway */
+  const stored = key => storeP.then(() => store ? store.match(key).then(r => r ? r.blob() : null, () => null) : null);
+  const keep = (key, blob) => { if (store) store.put(key, new Response(blob, { headers: { 'Content-Type': 'image/jpeg' } })).catch(() => { }); };
+  const jpeg = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q)).then(b => { c.width = c.height = 0; /* give the canvas memory back at once: iOS keeps a strict budget */ if (!b) throw new Error('no bitmap'); return b; });
+  function soft(url, sw) {
+    const P = PARTS.get(url), id = url + '|s' + sw; let job = jobs.get(id); if (job) return job;
+    job = (async () => {
+      const key = `/cards-v2/${P.key}-s${sw}.jpg`; let blob = await stored(key);
+      if (!blob) { blob = await jpeg(await layer(P.soft, sw, Math.round(sw * P.H / W)), .93); keep(key, blob); }
+      return blob;
+    })();
+    jobs.set(id, job); job.catch(() => jobs.delete(id)); return job;
+  }
+  function bitmap(url, w) {
+    const P = PARTS.get(url); if (!P) return Promise.reject(new Error('not a painting'));
+    const id = url + '|' + w; let job = jobs.get(id); if (job) return job;
+    job = (async () => {
+      const key = `/cards-v2/${P.key}-${w}.jpg`, h = Math.round(w * P.H / W);
+      let blob = await stored(key);
+      if (!blob) {
+        const su = URL.createObjectURL(await soft(url, softW(w)));
+        try {
+          const back = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('soft')); i.src = su; });
+          await later(0);
+          const crisp = await layer(P.crisp, w, h), c = document.createElement('canvas'); c.width = w; c.height = h;
+          const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(back, 0, 0, w, h); g.drawImage(crisp, 0, 0);
+          crisp.width = crisp.height = 0; blob = await jpeg(c, .9); keep(key, blob);
+        } finally { URL.revokeObjectURL(su); }
+      }
+      const out = URL.createObjectURL(blob); let m = ready.get(url); if (!m) ready.set(url, m = new Map()); m.set(w, out); return out;
+    })();
+    jobs.set(id, job); job.catch(() => jobs.delete(id)); return job;
+  }
+  /* the best bitmap already made for a size: the smallest one big enough, else the biggest there is */
+  function best(url, w) {
+    const m = ready.get(url); if (!m) return null; let up = 0, down = 0;
+    for (const k of m.keys()) { if (k >= w && (!up || k < up)) up = k; if (k < w && k > down) down = k; }
+    const k = up || down; return k ? { w: k, src: m.get(k) } : null;
+  }
+  const need = el => fit((el.offsetWidth || el.getBoundingClientRect().width) * (+el.dataset.zoom || 1) * Math.min(2, window.devicePixelRatio || 1));
+  function put(el, src, w) { el.dataset.artW = w; if (el.tagName === 'IMG') el.src = src; else el.style.backgroundImage = `url("${src}")`; }
+  function want(el) {
+    const url = el.dataset.art; if (!url || !el.isConnected || el.dataset.artW === '9999') return;
+    const w = need(el), have = +el.dataset.artW || 0, b = best(url, w);
+    if (b && (!have || Math.abs(Math.log(b.w / w)) < Math.abs(Math.log(have / w)))) put(el, b.src, b.w);
+    const now = +el.dataset.artW || 0;
+    if (now >= w && now <= w * 1.6) return;
+    if (!queue.some(j => j.el === el && j.w === w)) queue.push({ el, url, w });
+    pump();
+  }
+  async function pump() {
+    if (pumping) return; pumping = true;
+    try {
+      while (queue.length) {
+        while (performance.now() < holdTill || document.hidden) await later(120);
+        queue.sort((a, b) => (a.el ? 0 : 1) - (b.el ? 0 : 1) || a.w - b.w); /* what is on screen first, smallest first */
+        const j = queue.shift();
+        if (!j.el) { await bitmap(j.url, j.w).catch(() => { }); await later(12); continue; } /* made ahead of need */
+        if (!j.el.isConnected || j.el.dataset.art !== j.url || +j.el.dataset.artW === j.w) continue;
+        try { const src = await bitmap(j.url, j.w); if (j.el.isConnected && j.el.dataset.art === j.url) put(j.el, src, j.w); }
+        catch (e) { if (j.el.dataset.art === j.url && !j.el.dataset.artW) put(j.el, j.url, 9999); /* paint the picture itself after all */ }
+        await later(12);
+      }
+    } finally { pumping = false; }
+  }
+  function watch(el) {
+    if (!('IntersectionObserver' in window)) return want(el);
+    if (!io) io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); want(e.target); } }), { rootMargin: '320px' });
+    io.observe(el);
+  }
+  /* markup for a painting: the smallest bitmap already made (or the paper colour) now, the right size soon after */
+  function attrs(url, bg) {
+    const P = PARTS.get(url); if (!P) return bg ? `style="background-image:url('${url}')"` : `src="${url}"`;
+    const m = ready.get(url); let k = 0; if (m) for (const x of m.keys()) if (!k || x < k) k = x;
+    const src = k ? m.get(k) : '', wk = k ? ` data-art-w="${k}"` : '';
+    return bg ? `style="background-color:${P.bg}${src ? `;background-image:url('${src}')` : ''}" data-art="${url}"${wk}`
+      : `src="${src || BLANK_IMG}" data-art="${url}"${wk} decoding="async" style="background:${P.bg}"`;
+  }
+  /* a touch or drag in progress comes first: painting waits until the hand is still */
+  addEventListener('pointerdown', () => { holdTill = performance.now() + 450; }, { capture: true, passive: true });
+  addEventListener('pointermove', e => { if (e.buttons || e.pointerType !== 'mouse') holdTill = performance.now() + 300; }, { capture: true, passive: true });
+  addEventListener('wheel', () => { holdTill = performance.now() + 300; }, { capture: true, passive: true });
+  /* keep the stored bitmaps to a sensible number */
+  setTimeout(() => storeP.then(c => c && c.keys().then(ks => { if (ks.length > 700) ks.slice(0, ks.length - 500).forEach(k => c.delete(k)); })).catch(() => { }), 9000);
+  /* make a bitmap ahead of need, when the page is quiet (the cards of a reading, before they are opened in 3D) */
+  function warm(url, px) { if (!PARTS.has(url)) return; const w = fit(px); if (best(url, w) && best(url, w).w >= w) return; if (!queue.some(j => !j.el && j.url === url && j.w === w)) queue.push({ el: null, url, w }); pump(); }
+  /* an animation about to play (a page turning) comes first too */
+  const hold = ms => { holdTill = Math.max(holdTill, performance.now() + ms); };
+  const faces = { has: url => PARTS.has(url), attrs, watch, want, warm, bitmap, fit, hold };
+  return { tarot, oracle, seed, blank, back, backStyles, emblem, BACKS, raster, faces };
 })();
 
 /* =====================================================================
@@ -2009,6 +2239,8 @@ const Sound = (() => {
     gn.gain.setValueAtTime(.0001, t0); gn.gain.exponentialRampToValueAtTime(g, t0 + attack); gn.gain.exponentialRampToValueAtTime(.0001, t0 + dur);
     o.connect(gn); gn.connect(master); o.start(t0); o.stop(t0 + dur + .1);
   }
+  const wake = () => { const c = ac(); if (!c || wake.done) return; try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); wake.done = c.state === 'running'; } catch (e) { } };
+  ['pointerdown', 'touchend', 'keydown'].forEach(t => addEventListener(t, wake, { capture: true, passive: true }));
   return {
     setVolume(v) { S.volume = v; if (master) master.gain.value = v; saveSettings(); },
     flip() { burst({ dur: .1, f: 3200, q: .7, g: .2 }); burst({ t: .04, dur: .07, f: 1500, q: 1, g: .1 }); },
@@ -2029,9 +2261,9 @@ const Ambient = (() => {
   let W = 0, H = 0, parts = [], req = 0;
   const mk = any => ({ x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: Math.random() * 1.5 + .35, vy: -(Math.random() * .11 + .025), vx: (Math.random() - .5) * .05, ph: Math.random() * 6.28, sp: Math.random() * .018 + .004, c: Math.random() < .22 ? '207,215,255' : '246,226,170' });
   function resize() {
-    const dpr = Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+    const dpr = LITE ? 1 : Math.min(2, window.devicePixelRatio || 1); W = innerWidth; H = innerHeight;
     cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    parts = Array.from({ length: Math.round(clamp(W * H / 26000, 16, 56)) }, () => mk(true));
+    parts = Array.from({ length: Math.round(LITE ? clamp(W * H / 30000, 12, 26) : clamp(W * H / 26000, 16, 56)) }, () => mk(true));
     if (!req) drawStatic();
   }
   function drawP(p) {
@@ -2040,11 +2272,17 @@ const Ambient = (() => {
     g.fillStyle = `rgba(${p.c},${a.toFixed(3)})`; g.beginPath(); g.arc(p.x, p.y, p.r, 0, 6.283); g.fill();
   }
   function drawStatic() { g.clearRect(0, 0, W, H); if (S.particles) parts.forEach(drawP); }
+  let tick = 0, rest = 0;
+  const covered = () => { try { return Viewer.isOpen || Book.isOpen || !!Modal.top(); } catch (e) { return false; } };
   function frame() {
     if (document.hidden || !S.particles || reducedMotion()) { req = 0; drawStatic(); return; }
-    g.clearRect(0, 0, W, H);
-    for (const p of parts) { p.x += p.vx; p.y += p.vy; p.ph += p.sp; if (p.y < -12) Object.assign(p, mk(false)); drawP(p); }
+    /* while a card, the book or a dialog covers the sky the motes rest, and the page has less to repaint */
+    if (covered()) { req = 0; clearTimeout(rest); rest = setTimeout(start, 500); return; }
     req = requestAnimationFrame(frame);
+    if (LITE && (tick++ & 1)) return; /* phones: half the frames, twice the step */
+    const k = LITE ? 2 : 1;
+    g.clearRect(0, 0, W, H);
+    for (const p of parts) { p.x += p.vx * k; p.y += p.vy * k; p.ph += p.sp * k; if (p.y < -12) Object.assign(p, mk(false)); drawP(p); }
   }
   const start = () => { if (!req && S.particles && !reducedMotion()) req = requestAnimationFrame(frame); else drawStatic(); };
   addEventListener('resize', debounce(resize, 150));
@@ -2293,10 +2531,10 @@ function faceHTML(deck, card, o = {}) {
     const fb = deck.art === 'rws' ? Art.tarot(card) : (deck.type === 'seed' ? Art.seed(card, deck.aspect) : null);
     img = `<img class="art" alt="" draggable="false" ${imgAttrs(deck, im, fb)} style="${frameStyle(im)}">`;
     if (deck.art === 'rws') titled = false; else cls += ' user';
-  } else if (deck.art === 'tarot' || deck.art === 'rws') img = `<img class="art" alt="" draggable="false" src="${Art.tarot(card)}">`;
-  else if (deck.art === 'oracle') img = `<img class="art" alt="" draggable="false" src="${Art.oracle(card, deck.aspect)}">`;
-  else if (deck.type === 'seed') { img = `<img class="art" alt="" draggable="false" src="${Art.seed(card, deck.aspect)}">`; titled = o.title !== false; }
-  else { img = `<img class="art" alt="" draggable="false" src="${Art.blank(card, deck.aspect)}">`; cls += ' user'; titled = o.title !== false; }
+  } else if (deck.art === 'tarot' || deck.art === 'rws') img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(Art.tarot(card))}>`;
+  else if (deck.art === 'oracle') img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(Art.oracle(card, deck.aspect))}>`;
+  else if (deck.type === 'seed') { img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(Art.seed(card, deck.aspect))}>`; titled = o.title !== false; }
+  else { img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(Art.blank(card, deck.aspect))}>`; cls += ' user'; titled = o.title !== false; }
   let over = '';
   if (titled) {
     if ((deck.art === 'tarot' || deck.art === 'rws') && card.numeral && !im) over += `<div class="f-num">${esc(card.numeral)}</div>`;
@@ -2306,12 +2544,21 @@ function faceHTML(deck, card, o = {}) {
   const frame = deck.border && deck.border !== 'none' ? `<div class="frame frame-${esc(deck.border)}"></div>` : '';
   return `<div class="${cls}">${img}${frame}${over}</div>`;
 }
+/* the painting a card face shows, when it is one of ours (not a picture someone added) */
+function paintedURL(deck, card, artIdx) {
+  if (!card || cardImage(deck, card, artIdx)) return null;
+  if (deck.art === 'tarot' || deck.art === 'rws') return Art.tarot(card);
+  if (deck.art === 'oracle') return Art.oracle(card, deck.aspect);
+  if (deck.type === 'seed') return Art.seed(card, deck.aspect);
+  return Art.blank(card, deck.aspect);
+}
 function backURLSync(deck) { const b = deck.back || {}; if (b.image && b.image.src && !b.image.local) return resolveSrc(deck, b.image.src)[0]; return Art.back(b.style || 'celestial', deck.aspect); }
-async function backURL(deck, px) { const b = deck.back || {}; if (b.image && b.image.local) { const u = await Img.url(b.image.local); if (u) return u; } const u = backURLSync(deck); return px && !(b.image && b.image.src) ? Art.raster(u, px, px / (deck.aspect || .583)).catch(() => u) : u; }
+async function backURL(deck, px) { const b = deck.back || {}; if (b.image && b.image.local) { const u = await Img.url(b.image.local); if (u) return u; } const u = backURLSync(deck); return px && !(b.image && b.image.src) ? (Art.faces.has(u) ? Art.faces.bitmap(u, Art.faces.fit(px)) : Art.raster(u, px, px / (deck.aspect || .583))).catch(() => u) : u; }
 function backHTML(deck) {
   const b = deck.back || {};
-  if (b.image && b.image.local) return `<div class="back" style="background-image:url('${Art.back(b.style || 'celestial', deck.aspect)}')" data-idb-bg="${esc(b.image.local)}"></div>`;
-  return `<div class="back" style="background-image:url('${esc(backURLSync(deck))}')"></div>`;
+  if (b.image && b.image.local) return `<div class="back" ${Art.faces.attrs(Art.back(b.style || 'celestial', deck.aspect), true)} data-idb-bg="${esc(b.image.local)}"></div>`;
+  const u = backURLSync(deck);
+  return Art.faces.has(u) ? `<div class="back" ${Art.faces.attrs(u, true)}></div>` : `<div class="back" style="background-image:url('${esc(u)}')"></div>`;
 }
 const cardRadius = (deck, w) => Math.round(w * (deck.radius ?? .05) * 10) / 10 + 'px';
 const cardNameFull = (c, rev) => esc(c.name) + (rev ? ' <small>reversed</small>' : '');
@@ -2571,10 +2818,14 @@ const Reading = {
 
   /* geometry */
   regions() {
-    const view = $('#view-table'), t = $('#table'), mobile = innerWidth <= 980, R = this.R;
-    let W = view.clientWidth - (Panel.isOpen && !mobile ? 390 : 0), H = t.clientHeight;
+    const view = $('#view-table'), t = $('#table'), mobile = innerWidth <= 980 && !isLand(), R = this.R;
+    let W = view.clientWidth - (Panel.isOpen && !mobile ? ($('#panel').offsetWidth || 390) : 0), H = t.clientHeight;
     if (Panel.isOpen && mobile) H = Math.max(170, view.clientHeight * .42 - 6);
     const th = $('#table .table-head'), head = Math.round(Math.max(50, (th && th.offsetHeight ? th.offsetTop + th.offsetHeight : 46) + 16)); /* clear the title, the meta line and the number badges */
+    if (isLand()) { /* short and wide: the places for the cards on the left, the deck on the right */
+      const sw = Math.round(W * .36);
+      return { W, H, head, read: { x: 48, y: head, w: W - 62, h: H - head - 10 }, slots: { x: 14, y: head, w: sw - 14, h: H - head - 8 }, form: { x: sw, y: head, w: W - sw - 10, h: H - head - 2 } }; /* the read layout clears the rest of the deck, bottom left */
+    }
     return { W, H, head, read: { x: 14, y: head, w: W - 28, h: H - head - 10 }, slots: { x: 14, y: head, w: W - 28, h: (H - head) * .44 }, form: { x: 0, y: head + (H - head) * .48, w: W, h: (H - head) * .52 } };
   },
   allPositions() { return this.R.positions.concat(this.R.extras.map(e => e.pos)); },
@@ -2602,15 +2853,27 @@ const Reading = {
     const s2 = Math.sin(A / 2), c2 = Math.cos(A / 2), hgt = k * (1 - c2) + (1 + c2) / 2 + a * s2 / 2;
     let hf = Math.min(box.w * .94 / (2 * (k + .5) * s2 + a), box.h * .92 / hgt, 250);
     hf = Math.max(hf, Math.min(112, box.h * .52));
-    const R0 = k * hf, top = box.y + Math.max(4, (box.h - hf * hgt) / 2);
-    const span = 2 * (R0 + hf / 2) * s2 + hf * a;
+    let R0 = k * hf, top = box.y + Math.max(4, (box.h - hf * hgt) / 2), span = 2 * (R0 + hf / 2) * s2 + hf * a;
+    if (isLand()) { /* short and wide: a flatter arc that stays in its own space, so the cards never slide over the places */
+      hf = Math.min(box.h * .56, 96); const fits = [];
+      for (let d = 120; d >= 26; d -= 4) {
+        const A1 = d * Math.PI / 180, s = Math.sin(A1 / 2), c = Math.cos(A1 / 2);
+        const k1 = Math.min((box.w * .95 / hf - a) / (2 * s) - .5, (box.h * .96 / hf - (1 + c) / 2 - a * s / 2) / (1 - c));
+        if (k1 > .9) fits.push({ A: A1, k: k1, s, c });
+      }
+      const most = Math.max(0, ...fits.map(f => f.k * f.A)), f = fits.find(f => f.k * f.A >= most * .97);
+      if (f) {
+        const r = f.k * hf, h1 = f.k * (1 - f.c) + (1 + f.c) / 2 + a * f.s / 2, t = box.y + Math.max(2, (box.h - hf * h1) / 2);
+        return { kind: 'fan', hf, wf: hf * a, R: r, A: f.A, n, maxOff: 0, pivot: { x: box.x + box.w / 2, y: t + hf / 2 + r } };
+      }
+    }
     const maxOff = span > box.w ? A / 2 * .9 : 0;
     return { kind: 'fan', hf, wf: hf * a, R: R0, A, n, maxOff, pivot: { x: box.x + box.w / 2, y: top + hf / 2 + R0 } };
   },
   fanPoint(F, i, off = 0, lift = 0) { const t = F.n > 1 ? i / (F.n - 1) : .5, th = -F.A / 2 + t * F.A + off, r = F.R + lift; return { x: F.pivot.x + r * Math.sin(th), y: F.pivot.y - r * Math.cos(th), r: th * 180 / Math.PI, s: F.hf / this.BH }; },
   formRibbon(n, box) {
     const hf = Math.min(box.h * .66, 230), wf = hf * this.R.deck.aspect;
-    let dx = n > 1 ? (box.w * .92 - wf) / (n - 1) : 0; dx = Math.min(dx, wf * .55); dx = Math.max(dx, 9);
+    let dx = n > 1 ? (box.w * .92 - wf) / (n - 1) : 0; dx = Math.min(dx, wf * .55); dx = Math.max(dx, isLand() ? 2 : 9);
     const total = dx * (n - 1) + wf, x0 = box.x + box.w / 2 - total / 2 + wf / 2;
     const maxOff = Math.max(0, (total - box.w) / 2 + 24);
     return { kind: 'ribbon', hf, wf, dx, x0, y: box.y + box.h / 2, n, maxOff };
@@ -2694,6 +2957,7 @@ const Reading = {
       const i = +el.dataset.i, p = L.pts[i], pos = all[i]; if (!p) return;
       let x = p.x, y = p.y + L.h / 2 + 5;
       if (pos.lab === 'l') { x = p.x - L.w / 2 - 12; y = p.y - 8; } else if (pos.lab === 'r') { x = p.x + L.w / 2 + 12; y = p.y - 8; }
+      else { const lw = Math.round(clamp(L.w * (R.spread.gx || 1.22) - 2, 56, 150)); el.style.width = lw + 'px'; el.style.marginLeft = -lw / 2 + 'px'; el.classList.toggle('tight', lw < 124); }
       el.style.transition = dur ? `transform ${dur}ms var(--ease), opacity .6s` : 'none';
       el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
       el.style.opacity = mode === 'read' && (i < R.positions.length || filled.has(i)) ? 1 : 0;
@@ -2951,6 +3215,12 @@ const Reading = {
     this.dockRead();
     if (!quiet) Sound.bowl();
     this.saveLast();
+    this.warmViewer();
+  },
+  warmViewer() {
+    const R = this.R; if (!R) return; const px = Viewer.cardW(R.deck.aspect || .6) * Math.min(2, window.devicePixelRatio || 1);
+    this.slotted().forEach(c => { const u = paintedURL(R.deck, c.card, c.artIdx); if (u) Art.faces.warm(u, px); });
+    const b = R.deck.back || {}; if (!b.image) Art.faces.warm(backURLSync(R.deck), px); /* turned over in 3D, the back shows too */
   },
   async clarify() {
     const R = this.R; if (!R || R.phase !== 'read' || this.busy) return;
@@ -3097,9 +3367,10 @@ const Reading = {
       else if (a === 'panel') Panel.toggle(); else if (a === 'new') this.newReading();
     });
     dock.addEventListener('pointerdown', e => { const b = e.target.closest('[data-act="shuffle"]'); if (b && e.button === 0) { b.setPointerCapture && b.setPointerCapture(e.pointerId); this.holdShuffle(true); } });
+    dock.addEventListener('contextmenu', e => { if (e.target.closest('[data-act="shuffle"]')) e.preventDefault(); });
     const stop = e => { if (e.target.closest && e.target.closest('[data-act="shuffle"]')) this.holdShuffle(false); };
     dock.addEventListener('pointerup', stop); dock.addEventListener('pointercancel', stop); dock.addEventListener('lostpointercapture', stop);
-    addEventListener('resize', debounce(() => { if (this.R && this.R.built && currentView === 'table') this.relayout(350); }, 160));
+    addEventListener('resize', debounce(() => { if (this.R && this.R.built && currentView === 'table') { if (Panel.isOpen) Panel.mode(); this.relayout(350); } }, 160));
     addEventListener('keydown', e => {
       const R = this.R; if (!R || currentView !== 'table' || Viewer.isOpen || Book.isOpen || Modal.top() || /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
       if (R.phase === 'shuffle' && (e.key === 's' || e.key === 'S')) this.doShuffle(this.shufMethod);
@@ -3115,12 +3386,12 @@ const Reading = {
 /* ---------- Reading panel ---------- */
 const Panel = {
   isOpen: false,
-  open() {
-    this.isOpen = true; this.render();
-    const p = $('#panel'), mobile = innerWidth <= 980;
+  open() { this.isOpen = true; this.render(); this.mode(); Reading.relayout(700); },
+  /* a sheet from the bottom on an upright phone or a tablet; beside the cards on a computer or a phone on its side */
+  mode() {
+    const p = $('#panel'), mobile = innerWidth <= 980 && !isLand(); if (!p) return;
     p.classList.add('open'); p.style.height = mobile ? '58%' : '';
     $('#table').classList.toggle('with-panel', !mobile); $('#dock').classList.toggle('with-panel', !mobile);
-    Reading.relayout(700);
   },
   close(silent) {
     this.isOpen = false; const p = $('#panel'); if (!p) return;
@@ -3173,6 +3444,18 @@ Views.table = {
 /* =====================================================================
    VIEWER — hold a card in your hands (3D), and the GUIDEBOOK (3D book)
    ===================================================================== */
+/* a phone turned while the 3D card or the book is open: lay them out again for the new shape */
+const relayOpen = debounce(() => {
+  if (Book.isOpen && Book.vw && Math.abs(innerWidth - Book.vw) > 40) {
+    if (Book.busy) return relayOpen();
+    const c = Book.idx >= 0 && Book.deck.cards[Book.idx]; Book.close(true); Book.quick = true; Book.open(Book.deck, c ? c.id : null, Book.ctx);
+  }
+  if (Viewer.isOpen) {
+    const c = $('#vCard'), n = Viewer.size(), st = Viewer.st, ty = st.ty;
+    if (!c || Math.abs(c.offsetHeight - n.h) > 8) { Viewer.renderCard(false); st.ry = st.ty = Math.round(ty / 180) * 180; }
+  }
+}, 220);
+addEventListener('resize', relayOpen);
 const Viewer = {
   isOpen: false, list: [], i: 0, raf: 0,
   st: { rx: 0, ry: 0, vx: 0, vy: 0, tx: 0, ty: 0, z: 1, drag: false, idle: 0, acc: 0, last: 0 },
@@ -3184,7 +3467,7 @@ const Viewer = {
       <div class="v3d-info" id="vInfo"></div>
       <div class="v3d-stage" id="vStage"><div class="v3d-pos" id="vPos"></div></div>
       ${multi ? `<button class="icon-btn v3d-nav prev" data-v="prev" aria-label="Previous card">${ICON.prev}</button><button class="icon-btn v3d-nav next" data-v="next" aria-label="Next card">${ICON.next}</button>` : ''}
-      <div class="v3d-tip">Drag to turn · double-tap to flip · scroll or pinch to zoom</div>
+      <div class="v3d-tip">${TOUCH ? 'Drag to turn · double-tap to flip · pinch to zoom' : 'Drag to turn · double-tap to flip · scroll or pinch to zoom'}</div>
       <div class="v3d-actions">
         <button class="btn" data-v="flip">${ICON.flip} Turn over</button>
         <button class="btn primary" data-v="book">${ICON.book} Read in the book</button>
@@ -3206,13 +3489,17 @@ const Viewer = {
     if (silent) done(); else setTimeout(done, 420);
   },
   size() {
-    const it = this.list[this.i], a = it.deck.aspect || .6, side = innerWidth <= 720 ? 36 : 150;
-    const h = Math.max(200, Math.min(innerHeight - (innerWidth <= 720 ? 250 : 240), (innerWidth - side) / a, 720));
+    const it = this.list[this.i], a = it.deck.aspect || .6, h = this.cardH(a);
     return { w: h * a, h };
   },
+  cardH(a = .6) {
+    if (innerHeight <= 500 && innerWidth > innerHeight) return Math.max(140, innerHeight - 116); /* a phone on its side */
+    const side = innerWidth <= 720 ? 36 : 150; return Math.max(200, Math.min(innerHeight - (innerWidth <= 720 ? 250 : 240), (innerWidth - side) / a, 720));
+  },
+  cardW(a = .6) { return a * this.cardH(a); },
   renderCard(first) {
     const it = this.list[this.i], d = it.deck, { w, h } = this.size(), t = Math.max(2, w * .012), cr = cardRadius(d, w);
-    const slices = Array.from({ length: 7 }, (_, k) => `<div class="v3d-slice" style="transform:translateZ(${(-t / 2 + k * t / 6).toFixed(2)}px)"></div>`).join('');
+    const ns = LITE ? 3 : 7, slices = Array.from({ length: ns }, (_, k) => `<div class="v3d-slice" style="transform:translateZ(${(-t / 2 + k * t / (ns - 1)).toFixed(2)}px)"></div>`).join('');
     $('#vPos').innerHTML = `<div class="v3d-card" id="vCard" style="width:${w}px;height:${h}px;--cr:${cr};--t:${t}px">${slices}
       <div class="v3d-face v3d-back">${backHTML(d)}<div class="v3d-sheen"></div></div>
       <div class="v3d-face v3d-front${it.rev ? ' rev' : ''}">${faceHTML(d, it.card, { artIdx: it.artIdx })}<div class="v3d-sheen"></div></div>
@@ -3237,10 +3524,13 @@ const Viewer = {
     Sound.slide();
   },
   flip() { const s = this.st; s.ty = Math.round(s.ry / 180) * 180 + 180; s.idle = 0; Sound.flip(); },
+  /* zoomed in: once the fingers rest, a sharper bitmap for the side that is showing */
+  sharpen() { clearTimeout(this.shT); this.shT = setTimeout(() => { const back = Math.abs(((this.st.ry % 360) + 360) % 360 - 180) < 90, el = $(`#vCard ${back ? '.v3d-back' : '.v3d-front'} [data-art]`); if (el && this.st.z > 1.15) { el.dataset.zoom = this.st.z.toFixed(2); Art.faces.want(el); } }, 260); },
   reset() { const s = this.st; s.ty = Math.round(s.ry / 360) * 360; s.tx = 0; s.z = 1; s.idle = 0; },
   book() { const it = this.list[this.i], ctx = new Map(); this.list.forEach(x => { if (x.pos && !ctx.has(x.card.id)) ctx.set(x.card.id, { pos: x.pos, rev: x.rev, intent: x.intent, artIdx: x.artIdx }); }); Book.open(it.deck, it.card.id, ctx); },
   loop(now) {
     if (!this.isOpen) return;
+    if (Book.isOpen) { this.st.last = now; this.raf = requestAnimationFrame(t => this.loop(t)); return; }
     const s = this.st, dt = Math.min(100, now - s.last); s.last = now; s.acc += dt;
     while (s.acc >= 16.67) {
       s.acc -= 16.67;
@@ -3252,7 +3542,7 @@ const Viewer = {
     if (card) {
       card.style.transform = `scale(${s.z.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
       const rad = ry * Math.PI / 180, sx = 50 + Math.sin(rad) * 55 + rx * .6, op = clamp(.16 + Math.abs(Math.sin(rad)) * 1.3 + Math.abs(rx) / 70, 0, .95);
-      card.querySelectorAll('.v3d-sheen').forEach(sh => { sh.style.background = `linear-gradient(112deg, transparent 22%, rgba(255,244,214,.06) 36%, rgba(255,246,222,.42) 48%, rgba(255,255,255,.12) 53%, transparent 66%) ${sx.toFixed(1)}% 0 / 280% 100% no-repeat`; sh.style.opacity = op.toFixed(2); });
+      card.querySelectorAll('.v3d-sheen').forEach(sh => { sh.style.transform = `translateX(${(-sx * 1.8 / 2.8).toFixed(2)}%)`; sh.style.opacity = op.toFixed(2); });
       const sh = card.nextElementSibling; if (sh) sh.style.transform = `rotateX(80deg) scaleX(${(.55 + .45 * Math.abs(Math.cos(rad))).toFixed(3)})`;
     }
     this.raf = requestAnimationFrame(t => this.loop(t));
@@ -3277,7 +3567,7 @@ const Viewer = {
     });
     const up = e => {
       if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId);
-      if (pinch) { if (pts.size < 2) pinch = null; return; }
+      if (pinch) { if (pts.size < 2) { pinch = null; this.sharpen(); } return; }
       if (!start) return; const st = start; start = null; s.drag = false; stage.classList.remove('dragging'); s.idle = 0;
       s.ty = Math.round((s.ry + s.vy * 9) / 180) * 180; s.tx = 0; s.vy = clamp(s.vy, -40, 40); s.vx = clamp(s.vx, -30, 30);
       if (!st.moved && e.type === 'pointerup') {
@@ -3288,7 +3578,7 @@ const Viewer = {
       }
     };
     stage.addEventListener('pointerup', up); stage.addEventListener('pointercancel', up);
-    stage.addEventListener('wheel', e => { e.preventDefault(); s.z = clamp(s.z * Math.exp(-e.deltaY * .0015), .6, 2.4); s.idle = 0; }, { passive: false });
+    stage.addEventListener('wheel', e => { e.preventDefault(); s.z = clamp(s.z * Math.exp(-e.deltaY * .0015), .6, 2.4); s.idle = 0; this.sharpen(); }, { passive: false });
     ov.onclick = e => {
       const b = e.target.closest('[data-v]'); if (!b) return; const a = b.dataset.v;
       if (a === 'close') this.close(); else if (a === 'prev') this.go(-1); else if (a === 'next') this.go(1);
@@ -3313,9 +3603,12 @@ const Book = {
     if (!deck) return;
     this.deck = deck; this.ctx = ctx instanceof Map ? ctx : new Map();
     const target = cardId ? deck.cards.findIndex(c => c.id === cardId) : -1;
-    this.two = innerWidth >= 760;
-    const pw = this.pw = Math.floor(this.two ? Math.min((innerWidth - 90) / 2, (innerHeight - 150) * .7, 480) : Math.min(innerWidth - 36, (innerHeight - 140) * .7, 520));
-    const ph = this.ph = Math.floor(pw / .7);
+    /* a phone on its side: one wide page, so the words stay large enough to read */
+    const land = innerHeight <= 500 && innerWidth > innerHeight, pa = land ? 1.3 : .7;
+    this.two = innerWidth >= 760 && !land;
+    const pw = this.pw = Math.floor(land ? Math.min(innerWidth - 150, (innerHeight - 92) * pa, 560) : this.two ? Math.min((innerWidth - 90) / 2, (innerHeight - 150) * .7, 480) : Math.min(innerWidth - 36, (innerHeight - 140) * .7, 520));
+    const ph = this.ph = Math.floor(pw / pa);
+    this.vw = innerWidth;
     const ov = $('#bookOv'); this.isOpen = true; this.busy = true; this.opened = false; this.idx = target;
     ov.innerHTML = `<div class="ov-back"></div>
       <div class="book-stage" id="bStage"><div class="book${this.two ? '' : ' single'}" id="book" style="--pw:${pw}px;width:${pw * 2}px;height:${ph}px;position:absolute;left:50%;top:50%;margin:${-Math.round(ph / 2) - 24}px 0 0 ${-pw}px;transform:${this.bookT(false)};opacity:0">
@@ -3344,7 +3637,7 @@ const Book = {
   },
   bookT(open) { const off = (!open || !this.two) ? -this.pw / 2 : 0; return `translateX(${off}px) rotateX(${open ? 4 : 12}deg) scale(${open ? 1 : .94})`; },
   async openSeq(target) {
-    const calm = reducedMotion();
+    const calm = reducedMotion() || this.quick; this.quick = false;
     await sleep(calm ? 120 : 520); if (!this.isOpen) return;
     const book = $('#book'), cover = $('#bCover');
     book.classList.add('open'); book.style.transform = this.bookT(true);
@@ -3353,7 +3646,12 @@ const Book = {
     await sleep(calm ? 200 : 620); if (!this.isOpen) return;
     if (target >= 0 && !calm) await this.riffle(Math.min(7, 2 + Math.ceil((target + 1) / 10)), 1);
     if (!this.isOpen) return;
-    this.ink(true); this.opened = true; this.busy = false;
+    this.ink(true); this.opened = true; this.busy = false; this.warmNear();
+  },
+  warmNear() {
+    const d = this.deck; if (!d || !this.isOpen) return;
+    const px = this.pw * .5 * Math.min(2, window.devicePixelRatio || 1);
+    [1, -1].forEach(k => { const c = d.cards[this.idx + k], u = c && paintedURL(d, c); if (u) Art.faces.warm(u, px); });
   },
   pages(i) {
     const d = this.deck;
@@ -3388,9 +3686,9 @@ const Book = {
   async turn(dir) {
     if (this.busy || !this.opened) return;
     const n = this.deck.cards.length, to = this.idx + dir; if (to < -1 || to > n - 1) return;
-    this.busy = true;
+    this.busy = true; Art.faces.hold(this.two ? 1000 : 700);
     if (!this.two || reducedMotion()) {
-      this.ink(false); Sound.page(); await sleep(280); this.idx = to; this.fill(to); this.ui(); this.busy = false; return;
+      this.ink(false); Sound.page(); await sleep(280); this.idx = to; this.fill(to); this.ui(); this.busy = false; this.warmNear(); return;
     }
     const [oL, oR] = this.pages(this.idx), [nL, nR] = this.pages(to);
     const lf = dir > 0 ? this.leaf(oR, nL, 4) : this.leaf(nR, oL, 4);
@@ -3399,15 +3697,15 @@ const Book = {
     await nextFrame();
     lf.style.transition = 'transform .9s var(--ease)'; lf.style.transform = this.rot(dir > 0 ? -180 : 0, 4); Sound.page();
     await sleep(920);
-    this.idx = to; this.fill(to, false); lf.remove(); this.ui(); this.busy = false;
+    this.idx = to; this.fill(to, false); lf.remove(); this.ui(); this.busy = false; this.warmNear();
   },
   async jump(to) {
     if (this.busy || !this.opened || to === this.idx) return;
     if (Math.abs(to - this.idx) === 1) return this.turn(to - this.idx);
-    this.busy = true; const dir = to > this.idx ? 1 : -1;
+    this.busy = true; const dir = to > this.idx ? 1 : -1; Art.faces.hold(1500);
     this.ink(false); await sleep(220);
     if (this.two && !reducedMotion()) await this.riffle(Math.min(6, 2 + Math.floor(Math.abs(to - this.idx) / 8)), dir); else Sound.page();
-    this.idx = to; this.fill(to); this.ui(); this.busy = false;
+    this.idx = to; this.fill(to); this.ui(); this.busy = false; this.warmNear();
   },
   ui() {
     const n = this.deck.cards.length, pg = $('#bPg'); if (!pg) return;
@@ -3433,8 +3731,9 @@ const Book = {
     stage.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') sw = { x: e.clientX, y: e.clientY, t: performance.now() }; });
     stage.addEventListener('pointerup', e => {
       if (!sw) return; const dx = e.clientX - sw.x, dy = e.clientY - sw.y, dt = performance.now() - sw.t; sw = null;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && dt < 700) this.turn(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && dt < 1400) this.turn(dx < 0 ? 1 : -1);
     });
+    stage.addEventListener('pointercancel', () => { sw = null; });
   },
   key(e) {
     if (!this.isOpen || Modal.top()) return false;
@@ -3620,7 +3919,7 @@ const Studio = {
         </div>
       </div>
       ${ed ? this.settingsHTML(d, wasOpen) : (d.description ? `<div class="md serif-i" style="color:var(--ink-2);font-size:18px;max-width:780px;margin:4px 0 18px">${md(d.description)}</div>` : '')}
-      ${ed ? `<div class="dropbar" id="stDrop">${ICON.upload}<span class="serif-i" id="stDropText">Drop images here to add cards${d.type === 'tarot' ? ' — tarot files are matched by name' : ''}</span><button class="btn small" data-a="pick">Choose images</button><button class="btn small ghost" data-a="addcard">${ICON.plus} Blank card</button></div>` : ''}
+      ${ed ? `<div class="dropbar" id="stDrop">${ICON.upload}<span class="serif-i" id="stDropText">${TOUCH ? 'Add pictures to make cards' : 'Drop images here to add cards'}${d.type === 'tarot' ? ' — tarot files are matched by name' : ''}</span><button class="btn small" data-a="pick">Choose images</button><button class="btn small ghost" data-a="addcard">${ICON.plus} Blank card</button></div>` : ''}
       <div class="card-grid" id="stGrid"></div>`;
     this.renderGrid(); this.paint();
   },
@@ -3640,7 +3939,7 @@ const Studio = {
   },
   backsHTML(d) {
     const custom = d.back && d.back.image;
-    return Art.backStyles().map(b => `<button class="back-opt${!custom && d.back.style === b.id ? ' on' : ''}" data-back="${b.id}" title="${esc(b.name)}" style="aspect-ratio:${d.aspect}"><div class="back" style="background-image:url('${Art.back(b.id, d.aspect)}')"></div></button>`).join('')
+    return Art.backStyles().map(b => `<button class="back-opt${!custom && d.back.style === b.id ? ' on' : ''}" data-back="${b.id}" title="${esc(b.name)}" style="aspect-ratio:${d.aspect}"><div class="back" ${Art.faces.attrs(Art.back(b.id, d.aspect), true)}></div></button>`).join('')
       + `<button class="back-opt${custom ? ' on' : ''}" data-back="upload" title="${custom ? 'Replace your own back image' : 'Use your own image'}" style="aspect-ratio:${d.aspect};display:grid;place-items:center;color:var(--gold)">${custom ? backHTML(d) : ICON.upload}</button>`;
   },
   renderGrid() {
@@ -3652,7 +3951,7 @@ const Studio = {
   tileHTML(d, c, i, ed) {
     const needsArt = ed && !cardImage(d, c) && !d.art && d.type !== 'seed';
     return `<div class="ctile" data-i="${i}"${ed ? ' draggable="true"' : ''} tabindex="0" role="button" aria-label="${esc(c.name)}">
-      <div class="cface" style="--ar:${d.aspect};border-radius:${cardRadius(d, 132)}">${faceHTML(d, c)}${needsArt ? `<div class="empty-drop"><b>Drop art here</b>or click</div>` : ''}
+      <div class="cface" style="--ar:${d.aspect};border-radius:${cardRadius(d, 132)}">${faceHTML(d, c)}${needsArt ? `<div class="empty-drop">${TOUCH ? '<b>Add art</b>tap here' : '<b>Drop art here</b>or click'}</div>` : ''}
         <div class="ct-tools"><button data-t="view" title="Hold it in 3D" aria-label="View in 3D">${ICON.eye}</button>${ed ? `<button data-t="del" title="Delete this card" aria-label="Delete card">${ICON.trash}</button>` : ''}</div>
       </div><div class="ct-name">${esc(c.name)}</div></div>`;
   },
@@ -3781,7 +4080,7 @@ const Studio = {
       if (k % 6 === 5) this.renderGrid();
     }
     this.touch(d); if (!had && d.cards.length) this.renderMain(); else this.renderGrid(); this.renderSide();
-    say(`Drop images here to add cards${d.type === 'tarot' ? ' — tarot files are matched by name' : ''}`);
+    say(`${TOUCH ? 'Add pictures to make cards' : 'Drop images here to add cards'}${d.type === 'tarot' ? ' — tarot files are matched by name' : ''}`);
     const parts = []; if (added) parts.push(`${added} new card${added > 1 ? 's' : ''}`); if (matched) parts.push(`${matched} matched to tarot cards by name`); if (failed) parts.push(`${failed} could not be read`);
     toast(parts.join(' · ') || 'Nothing added.', failed && !added && !matched ? 'err' : 'ok', 4200); Sound.soft();
   },
@@ -3837,13 +4136,13 @@ const Studio = {
       m.body.innerHTML = `<div style="margin:-6px 0 14px;padding-right:46px"><div class="caps">${esc(d.name)} · card ${idx + 1} of ${d.cards.length}</div><h3 style="font-family:var(--font-display);font-weight:500;font-size:30px;line-height:1.1" id="edTitle">${esc(c.name || 'Untitled')}</h3></div>
       <div class="editor">
         <div class="fe">
-          <div class="fe-frame" id="feFrame" style="--ar:${d.aspect};border-radius:${cardRadius(d, 340)}">${im ? `<img id="feImg" alt="" draggable="false" ${imgAttrs(d, im, null)}>` : `<div class="fe-empty">${ICON.upload}<b class="serif-i" style="font-size:19px;color:var(--ink-2);font-weight:400">Drop an image here</b>or click to choose a file</div>`}<div class="guide" style="border-radius:inherit"></div></div>
+          <div class="fe-frame" id="feFrame" style="--ar:${d.aspect};border-radius:${cardRadius(d, 340)}">${im ? `<img id="feImg" alt="" draggable="false" ${imgAttrs(d, im, null)}>` : `<div class="fe-empty">${ICON.upload}<b class="serif-i" style="font-size:19px;color:var(--ink-2);font-weight:400">${TOUCH ? 'Add an image' : 'Drop an image here'}</b>${TOUCH ? 'tap to choose a picture' : 'or click to choose a file'}</div>`}<div class="guide" style="border-radius:inherit"></div></div>
           ${im ? `<div class="fe-controls">
             <label class="rl"><span>Zoom</span><input type="range" id="feZoom" min=".3" max="4" step=".01"><span id="feZoomV"></span></label>
             <label class="rl"><span>Turn</span><input type="range" id="feRot" min="-180" max="180" step="1"><span id="feRotV"></span></label>
             <div class="row" style="justify-content:center;gap:6px"><button class="btn small" data-fe="fill" title="Fill the card, cropping the edges">Fill</button><button class="btn small" data-fe="fit" title="Show the whole image">Whole image</button><button class="btn small" data-fe="r90">${ICON.refresh} 90°</button><button class="btn small ghost" data-fe="reset">Reset</button></div>
             <div class="row" style="justify-content:center;gap:6px"><button class="btn small" data-fe="replace">${ICON.image} Replace</button><button class="btn small ghost danger" data-fe="remove">${ICON.trash} Remove image</button></div>
-            <p class="hint-text" style="text-align:center">Drag to move · scroll or pinch to zoom</p></div>` : ''}
+            <p class="hint-text" style="text-align:center">${TOUCH ? 'Drag to move · pinch to zoom' : 'Drag to move · scroll or pinch to zoom'}</p></div>` : ''}
         </div>
         <div class="editor-fields">
           <div class="field"><label>Name</label><input class="input" ${f('name', c.name)} maxlength="80"></div>
