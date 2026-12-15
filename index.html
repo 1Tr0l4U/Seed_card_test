@@ -1051,6 +1051,17 @@ html,body{overscroll-behavior:none}
   /* a phone on its side: under the close button, in the margin beside the page */
   .btn.book-next{top:calc(68px + var(--sat));right:calc(10px + var(--sar))}
 }
+/* the card under the hand: forward, a little larger, its light fading in */
+.tcard .tc-back{transition:box-shadow .25s}
+.cards.aiming{cursor:pointer}
+/* with a mouse, a card laid in the spread comes up a little and glows while the pointer is on it, ready to be turned or
+   held; it stays up while it is being moved */
+@media (hover:hover) and (pointer:fine){
+  .tcard-inner{transition:transform .95s var(--ease),scale .3s var(--ease)}
+  .reveal-phase .tcard:not(.rest):hover .tcard-inner,.read-phase .tcard:not(.rest):hover .tcard-inner,.tcard.moving .tcard-inner{scale:1.04}
+  .reveal-phase .tcard:not(.rest):not(.revealed):hover .tc-back,.read-phase .tcard:not(.rest):not(.revealed):hover .tc-back{box-shadow:0 0 0 1px rgba(243,220,156,.6),0 0 24px rgba(243,220,156,.26),0 12px 26px rgba(5,4,18,.55)}
+  .reveal-phase .tcard.revealed:not(.rest):not(.glow):hover .tc-front,.read-phase .tcard.revealed:not(.rest):not(.glow):hover .tc-front,.tcard.moving .tc-front{box-shadow:0 0 0 1px rgba(243,220,156,.5),0 0 30px rgba(243,220,156,.24),0 12px 26px rgba(5,4,18,.55)}
+}
 </style>
 </head>
 <body>
@@ -2926,9 +2937,10 @@ const Reading = {
   },
   clearTable() {
     ['#cards', '#slots', '#labels', '#spreadLines'].forEach(s => { const e = $(s); if (e) e.innerHTML = ''; });
-    const v = $('#view-table'); if (v) v.classList.remove('read-phase');
+    const v = $('#view-table'); if (v) v.classList.remove('read-phase', 'reveal-phase');
     if (typeof Panel !== 'undefined') Panel.close(true);
     this.lifted = this.armed = null; this.busy = false; this.R = null;
+    cancelAnimationFrame(this.glideRaf); this.glideRaf = 0; this.hov = null; this.calm = 0; clearTimeout(this.offT); clearTimeout(this.calmT); this.offT = 0;
   },
   newReading() { this.clearTable(); store.del('last'); go('#/read'); },
 
@@ -2995,8 +3007,16 @@ const Reading = {
     return { kind: 'ribbon', hf, wf, dx, x0, y: box.y + box.h / 2, n, maxOff };
   },
   ribbonPoint(F, i, off = 0, lift = 0) { return { x: F.x0 + i * F.dx + off, y: F.y + Math.sin(i * .35) * 3 - lift, r: Math.sin(i * .9) * 1.4, s: F.hf / this.BH }; },
-  formScatter(box) { const hf = Math.min(box.h * .5, 170); return { kind: 'scatter', hf, wf: hf * this.R.deck.aspect, box }; },
-  scatterPoint(F, c) { const b = F.box, w = F.wf, h = F.hf; return { x: b.x + w / 2 + 10 + c.sc.x * (b.w - w - 20), y: b.y + h * .45 + c.sc.y * Math.max(1, b.h - h * .9), r: c.sc.r, s: F.hf / this.BH }; },
+  formScatter(box) {
+    const hf = Math.min(box.h * .5, 170), dh = $('#dockHint'), host = $('#cards');
+    /* on a phone the advice sits above the buttons, over the foot of the table: the cards keep clear of it */
+    if (dh && host && dh.offsetHeight) { const top = dh.getBoundingClientRect().top - host.getBoundingClientRect().top - 6; if (top < box.y + box.h) box = { ...box, h: Math.max(hf * 1.3, top - box.y) }; }
+    return { kind: 'scatter', hf, wf: hf * this.R.deck.aspect, box };
+  },
+  scatterPoint(F, c) {
+    const b = F.box, w = F.wf, h = F.hf, a = Math.abs(c.sc.r) * Math.PI / 180, ex = (w * Math.cos(a) + h * Math.sin(a)) / 2, ey = (h * Math.cos(a) + w * Math.sin(a)) / 2; /* half the card's reach, as it lies turned */
+    return { x: b.x + ex + 6 + c.sc.x * Math.max(1, b.w - 2 * ex - 12), y: b.y + h * .45 + c.sc.y * Math.max(1, b.h - h * .45 - ey - 4), r: c.sc.r, s: F.hf / this.BH };
+  },
   formPiles(box) { const hf = Math.min(box.h * .68, 190), wf = hf * this.R.deck.aspect; return { kind: 'piles', hf, wf, x: box.x + box.w / 2, y: box.y + box.h / 2, dx: wf * 1.55 }; },
   pilesPoint(F, p, k, n) { const m = Math.max(0, k - Math.max(0, (n || 0) - 40)); return { x: F.x + (p - 1) * F.dx + m * .05, y: F.y - m * .26, r: (p - 1) * 1.5, s: F.hf / this.BH }; },
   restPoint(k, n) {
@@ -3015,6 +3035,7 @@ const Reading = {
   placeSlotted(c, mode, dur = 700, delay = 0) { const L = this.L[mode], i = this.slotIndex(c), p = L.pts[i]; if (!p) return; this.place(c, { x: p.x, y: p.y, r: p.r, s: L.w / this.B }, dur, delay); },
   placeFormation(dur = 600, stagger = 0) {
     const R = this.R, reg = this.reg || this.regions(), n = R.order.length;
+    this.dropLift(); this.settleFor(dur + (stagger ? Math.min(n * stagger, 500) : 0));
     if (R.phase !== 'draw' || R.draw === 'top') {
       this.F = this.formPile(reg.form);
       R.order.forEach((c, k) => { c.el.style.zIndex = 10 + k; this.place(c, this.pilePoint(this.F, k, n), dur, stagger ? Math.min(k * stagger, 400) : 0); });
@@ -3091,7 +3112,7 @@ const Reading = {
   build() {
     const R = this.R, deck = R.deck; R.built = true;
     this.bindOnce();
-    const view = $('#view-table'); view.classList.remove('read-phase');
+    const view = $('#view-table'); view.classList.remove('read-phase', 'reveal-phase');
     $('#tIntent').innerHTML = R.intent ? `“${esc(R.intent)}”` : esc(R.daily ? 'A card for today' : R.spread.name);
     $('#tMeta').textContent = [deck.name, R.daily ? null : (R.intent ? R.spread.name : null), R.moon].filter(Boolean).join(' · ');
     if (!R.positions) R.positions = spreadPositions(R.spread, 1);
@@ -3281,30 +3302,131 @@ const Reading = {
   },
   doneOpen() { const R = this.R; if (!R.spreadCards.length) { toast('Draw at least one card first.'); return; } this.toReveal(); },
 
+  /* ---------- the hand over the cards ----------
+     which card the hand is on is judged from where the cards rest, never from the card that has just risen, so the
+     light cannot flicker between two cards; the risen card comes to the front, and a touch anywhere on it takes it */
+  restOf(c) {
+    const R = this.R, F = this.F;
+    if (R.draw === 'fan') return this.fanPoint(F, c.fi, R.fanOff);
+    if (R.draw === 'ribbon') return this.ribbonPoint(F, c.fi, R.ribOff);
+    if (R.draw === 'scatter') return this.scatterPoint(F, c);
+    if (R.draw === 'piles') { const pile = R.piles[c.pile] || []; return this.pilesPoint(F, c.pile, pile.indexOf(c), pile.length); }
+    return this.pilePoint(F, R.order.indexOf(c), R.order.length);
+  },
+  liftPoint(c) {
+    const R = this.R, F = this.F, p = this.restOf(c);
+    if (R.draw === 'fan') return { ...this.fanPoint(F, c.fi, R.fanOff, F.hf * .2), s: p.s * 1.06 };
+    if (R.draw === 'ribbon') return { ...this.ribbonPoint(F, c.fi, R.ribOff, F.hf * .18), s: p.s * 1.06 };
+    return { ...p, y: p.y - (R.draw === 'scatter' ? 6 : 12), s: p.s * (R.draw === 'scatter' ? 1.08 : 1.03) };
+  },
+  /* is a point (in the table's own coordinates) on a card placed at p? */
+  within(p, x, y, pad = 0) {
+    const s = p.s ?? 1, a = -(p.r || 0) * Math.PI / 180, dx = x - p.x, dy = y - p.y;
+    return Math.abs(dx * Math.cos(a) - dy * Math.sin(a)) <= this.B * s / 2 + pad && Math.abs(dx * Math.sin(a) + dy * Math.cos(a)) <= this.BH * s / 2 + pad;
+  },
+  /* the card you see at a point when every card is at rest: the uppermost one there (of two at the same height, the
+     later in the page, as the browser stacks them; the cards sit in the page in the deck's order) */
+  cardAt(x, y) {
+    const R = this.R; if (!R || R.phase !== 'draw' || !this.F) return null;
+    let best = null, bz = -1;
+    for (const c of R.order) {
+      if (c.slotted) continue;
+      const z = +(c === this.lifted && c.z0 != null ? c.z0 : c.el.style.zIndex) || 0;
+      if ((z > bz || (z === bz && best && c.i > best.i)) && this.within(this.restOf(c), x, y)) { best = c; bz = z; }
+    }
+    if (best && R.draw === 'piles') { const pile = R.piles[best.pile]; best = pile && pile[pile.length - 1]; }
+    if (best && R.draw === 'top') best = R.order[R.order.length - 1];
+    return best || null;
+  },
+  /* the card the hand is on: the one at rest under it, or the risen card while the hand is on the part of it that stands
+     out (in a fan or a ribbon), or anywhere on it (scatter and piles) */
+  aim(x, y) {
+    const R = this.R, L = this.lifted, c = this.cardAt(x, y);
+    if (L && L.p && this.within(L.p, x, y)) {
+      if (R.draw !== 'fan' && R.draw !== 'ribbon') return L;
+      if (!c || !this.within(this.restOf(L), x, y)) return L;
+    }
+    return c;
+  },
   lift(c) {
     const R = this.R; if (!R || R.phase !== 'draw' || !c || c.slotted || this.busy) return;
     if (R.draw === 'top') c = R.order[R.order.length - 1];
     if (R.draw === 'piles') { const pile = R.piles[c.pile]; c = pile && pile[pile.length - 1]; }
     if (!c || this.lifted === c) return;
     this.unlift(); this.lifted = c; c.el.classList.add('lift');
-    const F = this.F;
-    if (R.draw === 'fan') this.place(c, this.fanPoint(F, c.fi, R.fanOff, F.hf * .17), 170);
-    else if (R.draw === 'ribbon') this.place(c, this.ribbonPoint(F, c.fi, R.ribOff, F.hf * .16), 170);
-    else this.place(c, { ...c.p, y: c.p.y - (R.draw === 'scatter' ? 4 : 10), s: c.p.s * (R.draw === 'scatter' ? 1.07 : 1.02) }, 170);
+    c.z0 = c.el.style.zIndex; c.el.style.zIndex = 450; /* in front of the cards it lay under */
+    this.place(c, this.liftPoint(c), 190, 0, 'cubic-bezier(.2,.85,.25,1)');
   },
   unlift() {
     const c = this.lifted; if (!c) return; this.lifted = null; this.armed = null; c.el.classList.remove('lift');
-    const R = this.R; if (!R || c.slotted || R.phase !== 'draw') return;
-    const F = this.F;
-    if (R.draw === 'fan') this.place(c, this.fanPoint(F, c.fi, R.fanOff), 220);
-    else if (R.draw === 'ribbon') this.place(c, this.ribbonPoint(F, c.fi, R.ribOff), 220);
-    else if (R.draw === 'scatter') this.place(c, this.scatterPoint(F, c), 220);
-    else this.placeFormation(160);
+    if (c.z0 != null) { if (!c.slotted) c.el.style.zIndex = c.z0; c.z0 = null; }
+    const R = this.R; if (!R || c.slotted || R.phase !== 'draw' || !this.F) return;
+    this.place(c, this.restOf(c), 220);
+  },
+  /* the whole formation is being laid again: let the risen card simply join it */
+  dropLift() { const L = this.lifted; if (!L) return; L.el.classList.remove('lift'); if (L.z0 != null) { L.el.style.zIndex = L.z0; L.z0 = null; } this.lifted = this.armed = null; },
+  /* cards are flying for ms: nothing rises until they land, then the card under a resting pointer does */
+  settleFor(ms) { this.calm = performance.now() + ms; if (this.hov) this.hoverAt(this.hov[0], this.hov[1]); },
+  hoverAt(cx, cy) { this.hov = cx == null ? null : [cx, cy]; if (!this.hovRaf) this.hovRaf = requestAnimationFrame(() => { this.hovRaf = 0; this.hoverNow(); }); },
+  hoverNow() {
+    const R = this.R, host = $('#cards');
+    if (!R || R.phase !== 'draw' || this.ptr || !host) { clearTimeout(this.offT); this.offT = 0; if (host) host.classList.remove('aiming'); return; }
+    const wait = (this.calm || 0) - performance.now();
+    if (wait > 0) { clearTimeout(this.calmT); this.calmT = setTimeout(() => this.hoverNow(), wait + 30); return; }
+    let c = null; if (this.hov) { const r = host.getBoundingClientRect(); c = this.aim(this.hov[0] - r.left, this.hov[1] - r.top); }
+    host.classList.toggle('aiming', !!c);
+    if (c) { clearTimeout(this.offT); this.offT = 0; if (c !== this.lifted && !this.armed) this.lift(c); }
+    /* off the cards: the risen card settles a moment later (a short gap between two cards does not drop it), even while
+       the pointer keeps moving */
+    else if (this.lifted && !this.armed && !this.offT) this.offT = setTimeout(() => { this.offT = 0; if (!this.ptr && !this.armed) this.unlift(); }, 90);
+  },
+  /* a tap or a click on the table while drawing */
+  pickAt(x, y, type) {
+    const R = this.R; if (!R || R.phase !== 'draw' || this.busy) return;
+    const L = this.lifted, t = this.aim(x, y), now = performance.now();
+    if (type === 'mouse' || R.draw === 'top' || R.draw === 'piles') {
+      if (now < (this.calm || 0)) return; /* the cards are still moving: the second click of a double click takes nothing */
+      if (t) this.draw(t); return;
+    }
+    /* a touch takes the lifted card where it is seen (it stands in front of the others), where it lay a moment ago, just
+       beside it where no other card is, or near the tap that lifted it if it comes straight after (a double tap); on a
+       card beside it, that card rises instead */
+    const q = this.tapped, twice = !!(q && q.c === L && now - q.t < 400 && Math.hypot(x - q.x, y - q.y) < 16);
+    if (L && L.p && (t === L || twice || this.within(L.p, x, y) || (!t && this.within(L.p, x, y, 10)))) { this.tapped = null; return this.draw(L); }
+    if (t) { this.lift(t); this.armed = this.lifted; this.tapped = { x, y, t: now, c: this.lifted }; Sound.lift(); } else { this.unlift(); this.tapped = null; }
+  },
+  /* the fan or ribbon laid where it is now, the risen card standing out of it */
+  layFan(dur = 0) {
+    const R = this.R, F = this.F; if (!R || !F || R.phase !== 'draw' || (R.draw !== 'fan' && R.draw !== 'ribbon')) return;
+    for (const c of R.order) if (!c.slotted) this.place(c, c === this.lifted ? this.liftPoint(c) : this.restOf(c), dur);
+  },
+  layLater() { if (!this.layRaf) this.layRaf = requestAnimationFrame(() => { this.layRaf = 0; this.layFan(0); }); },
+  /* after a flick the fan runs on a little and slows to a stop */
+  glide(trail) {
+    const R = this.R, F = this.F; if (!R || !F || !F.maxOff || reducedMotion() || trail.length < 2) return;
+    const now = performance.now(), [t1, o1] = trail[trail.length - 1];
+    if (now - t1 > 80) return; /* the finger had stopped before it let go */
+    /* the speed over about the last 60 ms of movement (fewer, wider steps on a busy phone) */
+    let k = trail.length - 2; while (k > 0 && t1 - trail[k][0] < 60) k--;
+    const [t0, o0] = trail[k]; if (t1 - t0 > 160) return;
+    const key = R.draw === 'fan' ? 'fanOff' : 'ribOff', unit = R.draw === 'fan' ? 1 / (F.R + F.hf / 2) : 1;
+    let v = (o1 - o0) / Math.max(8, t1 - t0);
+    if (Math.abs(v) / unit < .3) return; /* a slow release stays where it is */
+    v = clamp(v, -4 * unit, 4 * unit);
+    let last = now;
+    const step = t => {
+      if (this.R !== R || R.phase !== 'draw' || this.F !== F) { this.glideRaf = 0; return; }
+      const dt = clamp(t - last, 0, 34); last = Math.max(last, t); v *= Math.pow(.994, dt);
+      const next = clamp(R[key] + v * dt, -F.maxOff, F.maxOff); R[key] = next; this.layFan(0);
+      if (next === -F.maxOff || next === F.maxOff || Math.abs(v) / unit < .02) { this.glideRaf = 0; return; }
+      this.glideRaf = requestAnimationFrame(step);
+    };
+    this.glideRaf = requestAnimationFrame(step);
   },
 
   /* ---------- reveal & read ---------- */
   toReveal() {
-    const R = this.R; R.phase = 'reveal'; this.unlift();
+    const R = this.R; R.phase = 'reveal'; this.unlift(); $('#view-table').classList.add('reveal-phase');
     this.layoutAll(); this.positionSlots('read', 900);
     this.slotted().forEach((c, k) => this.placeSlotted(c, 'read', 900, k * 40));
     this.placeRest(800);
@@ -3337,7 +3459,7 @@ const Reading = {
   toRead(quiet) {
     const R = this.R; if (!R || R.phase === 'read' && !quiet) return;
     R.phase = 'read';
-    $('#view-table').classList.add('read-phase');
+    $('#view-table').classList.add('read-phase'); $('#view-table').classList.remove('reveal-phase');
     Panel.open();
     this.dockRead();
     if (!quiet) Sound.bowl();
@@ -3450,36 +3572,47 @@ const Reading = {
   bindOnce() {
     if (this.bound) return; this.bound = true;
     const host = $('#cards'), dock = $('#dock');
-    host.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || this.ptr) return; const c = this.cardOf(e.target); if (c && this.R.phase === 'draw' && !c.slotted) this.lift(c); });
-    host.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !this.ptr) this.unlift(); });
+    host.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !this.ptr) this.hoverAt(e.clientX, e.clientY); });
+    host.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !this.ptr) this.hoverAt(null); });
     host.addEventListener('pointerdown', e => {
       const R = this.R; if (!R || e.button > 0) return;
-      const c = this.cardOf(e.target);
-      this.ptr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, c, moved: false, type: e.pointerType, fan0: R.fanOff, rib0: R.ribOff, p0: c && c.p ? { ...c.p } : null };
+      const c = this.cardOf(e.target), h = host.getBoundingClientRect(), stopped = !!this.glideRaf;
+      if (stopped) { cancelAnimationFrame(this.glideRaf); this.glideRaf = 0; }
+      this.ptr = { id: e.pointerId, x0: e.clientX, y0: e.clientY, c, moved: false, type: e.pointerType, fan0: R.fanOff, rib0: R.ribOff, p0: c && c.p ? { ...c.p } : null, hx: h.left, hy: h.top, stopped };
     });
     addEventListener('pointermove', e => {
       const P = this.ptr, R = this.R; if (!P || P.id !== e.pointerId || !R) return;
-      const dx = e.clientX - P.x0, dy = e.clientY - P.y0;
-      if (!P.moved && Math.hypot(dx, dy) > 7) { P.moved = true; if (R.phase === 'draw') this.unlift(); }
+      const dx = e.clientX - P.x0, dy = e.clientY - P.y0, F = this.F, roll = R.phase === 'draw' && F && F.maxOff && (R.draw === 'fan' || R.draw === 'ribbon');
+      if (!P.moved && Math.hypot(dx, dy) > (P.type === 'mouse' ? 7 : 10)) {
+        P.moved = true;
+        if (R.phase === 'draw') { if (!roll && P.type !== 'mouse') P.browse = true; else this.unlift(); }
+      }
       if (!P.moved) return;
-      if (R.phase === 'draw' && R.draw === 'fan' && this.F && this.F.maxOff) { R.fanOff = clamp(P.fan0 + dx / (this.F.R + this.F.hf / 2), -this.F.maxOff, this.F.maxOff); R.order.forEach((c, k) => this.place(c, this.fanPoint(this.F, k, R.fanOff), 0)); }
-      else if (R.phase === 'draw' && R.draw === 'ribbon' && this.F && this.F.maxOff) { R.ribOff = clamp(P.rib0 + dx, -this.F.maxOff, this.F.maxOff); R.order.forEach((c, k) => this.place(c, this.ribbonPoint(this.F, k, R.ribOff), 0)); }
-      else if (R.phase === 'read' && P.c && P.c.slotted && P.p0) { P.c.el.classList.add('moving'); this.place(P.c, { ...P.p0, x: P.p0.x + dx, y: P.p0.y + dy }, 0); }
+      /* a finger running over cards that need no dragging: the card under it rises */
+      if (P.browse) { const c = this.aim(e.clientX - P.hx, e.clientY - P.hy); if (c && c !== this.lifted) this.lift(c); return; }
+      if (roll) {
+        if (R.draw === 'fan') R.fanOff = clamp(P.fan0 + dx / (F.R + F.hf / 2), -F.maxOff, F.maxOff); else R.ribOff = clamp(P.rib0 + dx, -F.maxOff, F.maxOff);
+        (P.trail || (P.trail = [])).push([performance.now(), R.draw === 'fan' ? R.fanOff : R.ribOff]); if (P.trail.length > 10) P.trail.shift();
+        this.layLater(); return;
+      }
+      if (R.phase === 'read' && P.c && P.c.slotted && P.p0) { P.c.el.classList.add('moving'); this.place(P.c, { ...P.p0, x: P.p0.x + dx, y: P.p0.y + dy }, 0); }
     });
     const up = e => {
       const P = this.ptr; if (!P || P.id !== e.pointerId) return; this.ptr = null;
       const R = this.R; if (!R) return;
       if (P.c) P.c.el.classList.remove('moving');
-      if (P.moved || e.type === 'pointercancel') return;
+      if (P.moved || e.type === 'pointercancel') {
+        if (R.phase === 'draw' && e.type !== 'pointercancel') {
+          if (P.browse && this.lifted) { this.armed = this.lifted; Sound.lift(); }
+          else if (P.trail && P.type !== 'mouse') this.glide(P.trail);
+        }
+        if (P.type === 'mouse' && host.contains(e.target)) this.hoverAt(e.clientX, e.clientY);
+        return;
+      }
+      if (P.stopped) return; /* that touch only stopped the gliding fan */
+      if (R.phase === 'draw') return this.pickAt(e.clientX - P.hx, e.clientY - P.hy, P.type);
       const c = P.c; if (!c) return;
       if (R.phase === 'cut') { this.chooseCut(c.pile); return; }
-      if (R.phase === 'draw' && !c.slotted) {
-        if (R.draw === 'top') return this.draw(R.order[R.order.length - 1]);
-        if (R.draw === 'piles') { const pile = R.piles[c.pile]; return this.draw(pile[pile.length - 1]); }
-        if (P.type === 'mouse') return this.draw(c);
-        if (this.armed === c) return this.draw(c);
-        this.lift(c); this.armed = c; Sound.lift(); return;
-      }
       if (R.phase === 'reveal' && c.slotted) return c.revealed ? this.openViewer(c) : this.reveal(c);
       if (R.phase === 'read' && c.slotted) { if (!c.revealed) return this.reveal(c); return this.openViewer(c); }
     };
@@ -3487,8 +3620,10 @@ const Reading = {
     host.addEventListener('wheel', e => {
       const R = this.R; if (!R || R.phase !== 'draw' || !this.F || !this.F.maxOff) return;
       e.preventDefault(); const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY);
-      if (R.draw === 'fan') { R.fanOff = clamp(R.fanOff - d * .0016, -this.F.maxOff, this.F.maxOff); R.order.forEach((c, k) => this.place(c, this.fanPoint(this.F, k, R.fanOff), 90)); }
-      if (R.draw === 'ribbon') { R.ribOff = clamp(R.ribOff - d, -this.F.maxOff, this.F.maxOff); R.order.forEach((c, k) => this.place(c, this.ribbonPoint(this.F, k, R.ribOff), 90)); }
+      if (R.draw === 'fan') R.fanOff = clamp(R.fanOff - d * .0016, -this.F.maxOff, this.F.maxOff);
+      else if (R.draw === 'ribbon') R.ribOff = clamp(R.ribOff - d, -this.F.maxOff, this.F.maxOff);
+      else return;
+      this.layFan(90); this.hoverAt(e.clientX, e.clientY);
     }, { passive: false });
     dock.addEventListener('click', e => {
       const m = e.target.closest('[data-m]'); if (m) { this.shufMethod = m.dataset.m; $$('[data-m]', dock).forEach(x => x.classList.toggle('on', x === m)); return; }

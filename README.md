@@ -28,6 +28,8 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
   - "jumpers" that leap out of the deck;
   - a breathing moment before you begin.
 - **Draw your way**: from a **fan**, a **ribbon**, a **scatter**, the **top of the deck**, or **three piles**. Or press *Draw for me*.
+  - With a mouse, the card under the pointer rises to the front, and a click takes that card. A double click takes one card, not two.
+  - Once the spread is laid, a card glows a little under the pointer, ready to be turned or held.
 - **Turn the cards over** one by one or all at once. A card you have turned can be held in 3D straight away, before the others are turned.
 - **Listen.** The sounds are soft and made in the app:
   - paper and cloth for the cards;
@@ -70,8 +72,9 @@ Everything works by touch, upright or sideways.
 | On the table | With your finger |
 |---|---|
 | Shuffle | Tap **Shuffle**, or hold it down for as long as feels right |
-| Choose from the fan or ribbon | Swipe it sideways to see more cards |
-| Take a card | Tap once to lift it, tap again to take it |
+| Choose from the fan or ribbon | Swipe it sideways to see more cards; flick it and it glides on, touch it to stop |
+| Take a card | Tap once to lift it, then tap anywhere on it to take it, or double-tap. A tap on the card beside it lifts that one instead |
+| Look along the cards | Where they all fit on the screen, slide your finger over them: the card under it rises |
 
 | Holding a card | With your finger |
 |---|---|
