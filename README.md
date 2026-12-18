@@ -35,7 +35,10 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
   - **Back**, at the top left of the table, returns to your intention. There you can change the intention, the spread or the way of drawing.
 
   Both ask first if cards are already on the table.
-- **Read the places.** The name of each place in a spread is written in full next to its card. Hover over a name, tap it, or reach it with Tab to see it written large with its question, and its card lights up. A second tap or Escape puts it away.
+- **Read the places.** The name of each place in a spread is written in full next to its card.
+  - In a circle or a cross, each name sits on the outer side of its card, and cards that mirror each other have their names placed alike.
+  - On a phone, a circle fills the screen from side to side, so the cards at its left and right keep their names inside it.
+  - Hover over a name, tap it, or reach it with Tab to see it written large with its question, and its card lights up. A second tap or Escape puts it away.
 - **Turn the cards over** one by one or all at once. A card you have turned can be held in 3D straight away, before the others are turned.
 - **Listen.** The sounds are soft and made in the app:
   - paper and cloth for the cards;
@@ -46,7 +49,7 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
   The speaker button at the top turns them off, and Settings sets the volume.
 
 **Look closer**
-- **The 3D card viewer.** Click any card on the table to hold it: drag to turn it in space and see its back.
+- **The 3D card viewer.** Click any card on the table to hold it: drag to turn it in space and see its back. A card that fell reversed shows upside down: press **Turn upright** to see its art the right way up, and **As drawn** to turn it back (or press U). In the reading and the book it stays reversed.
 - **The 3D book.** From the card viewer, press **Read in the book**. It opens on that card's page, with:
   - upright and reversed meanings;
   - a question to sit with;
@@ -87,6 +90,7 @@ Everything works by touch, upright or sideways.
 | Turn it in space | Drag it |
 | Look closer | Pinch to zoom |
 | See its back | Double-tap it |
+| See a reversed card the right way up | Tap **Turn upright** |
 
 | In the book | With your finger |
 |---|---|

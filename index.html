@@ -1124,6 +1124,11 @@ html,body{overscroll-behavior:none}
 .dock-inner.tight .btn.ico1 .bl,.dock-inner.tightest .btn.ico2 .bl{display:none}
 .dock-inner.tight .btn.ico1::before,.dock-inner.tightest .btn.ico2::before{inset:0;background-image:var(--i-circle);opacity:.9}
 .dock-inner.tight .btn.ico1 svg,.dock-inner.tightest .btn.ico2 svg{width:20px;height:20px}
+/* round 6: a reversed card can be seen upright in the viewer */
+.v3d-actions .btn[hidden]{display:none}
+.v3d-actions .btn[data-v="upright"] svg{transition:transform .5s var(--ease)}
+.v3d-actions .btn[data-v="upright"].on svg{transform:rotate(180deg)}
+@media (max-width:380px){.v3d-actions{gap:8px;padding:0 8px}.v3d-actions .btn{padding-left:16px;padding-right:16px}}
 </style>
 </head>
 <body>
@@ -1379,6 +1384,7 @@ const ICON = {
   info: ic('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>'),
   send: ic('<path d="M4 12l16-7-6 16-3-6.5z"/><path d="M11 14.5L20 5"/>'),
   reset: ic('<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/>'),
+  upright: ic('<rect x="6.5" y="3" width="11" height="18" rx="2"/><path d="M12 16.5V8"/><path d="M9 11l3-3 3 3"/>'),
   star: ic('<path d="M12 3.5l2.5 5.4 5.9.6-4.4 4 1.2 5.8L12 16.4l-5.2 2.9L8 13.5l-4.4-4 5.9-.6z"/>'),
   hand: ic('<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4.5a1.5 1.5 0 0 1 3 0v6M14 10.5V6a1.5 1.5 0 0 1 3 0v8.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.8-2.4L3.6 15a1.5 1.5 0 0 1 2.3-1.9L8 15"/>'),
 };
@@ -3077,24 +3083,30 @@ const Reading = {
     const ps = this.R.positions; const maxX = ps.length ? Math.max(...ps.map(p => p.x)) : 0, minY = ps.length ? Math.min(...ps.map(p => p.y)) : 0;
     return { x: maxX + 1.35 + Math.floor(k / 3) * 1.15, y: minY + (k % 3) * 1.02 };
   },
-  fit(pos, box) {
+  nameBig() { return isLand() ? 18 : innerWidth > 980 ? 21 : 19.5; },
+  fit(pos, box, names) {
     const sp = this.R.spread, a = this.R.deck.aspect, gx = sp.gx || 1.22;
     const labH = sp.side ? 0 : (sp.compact ? 17 : 22), gap = 12, sideW = sp.side ? 118 : 0;
     if (!pos.length) { const w = Math.min(150, box.h * a * .7); return { w, h: w / a, pts: [] }; }
     const xs = pos.map(p => p.x), ys = pos.map(p => p.y);
     const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys), dx = maxX - minX, dy = maxY - minY;
     const wByW = (box.w - 2 * sideW) / (dx * gx + 1);
-    const wByH = a * (box.h - labH - dy * (labH + gap)) / (dy + 1);
+    /* room below the last row for a line of names at full size (the edge of the table gives a little more), and in a
+       spread that is not a single line, whose names sit outside it, room above its top row as well */
+    const ps = this.R.positions, ext = k => ps.length ? Math.max(...ps.map(p => p[k])) - Math.min(...ps.map(p => p[k])) : 0;
+    const ring = names && !(sp.dyn === 'open' || sp.side || ext('x') < 1 || ext('y') < 1), big = this.nameBig();
+    const nameH = Math.round(big * 1.08 + 1) + Math.round(big * .2) + 2, topH = ring ? nameH - 11 : 0, botH = names && !sp.side ? Math.max(labH, nameH - 6) : labH;
+    const wByH = a * (box.h - botH - topH - dy * (labH + gap)) / (dy + 1);
     const w = clamp(Math.min(wByW, wByH, 230), 24, 230), h = w / a, ux = w * gx;
     let uy = h + labH + gap;
-    if (dy && dy * uy + h + labH > box.h + .5) { /* the last row keeps room for its names below */
+    if (dy && dy * uy + h + botH + topH > box.h + .5) { /* the last row keeps room for its names below, the first above */
       let near = Infinity; pos.forEach((p, i) => pos.forEach((q, j) => { const d = Math.abs(p.y - q.y); if (j > i && d > 1e-6 && Math.abs(p.x - q.x) * gx < 1.02) near = Math.min(near, d); }));
-      uy = Math.min(uy, Math.max((box.h - h - labH) / dy, near < Infinity ? (h + 6) / near : 0));
+      uy = Math.min(uy, Math.max((box.h - h - botH - topH) / dy, near < Infinity ? (h + 6) / near : 0));
     }
-    const cx = box.x + box.w / 2 - (minX + maxX) / 2 * ux, cy = box.y + (box.h - labH) / 2 - (minY + maxY) / 2 * uy;
+    const cx = box.x + box.w / 2 - (minX + maxX) / 2 * ux, cy = box.y + topH + (box.h - botH - topH) / 2 - (minY + maxY) / 2 * uy;
     return { w, h, pts: pos.map(p => ({ x: cx + p.x * ux, y: cy + p.y * uy, r: p.rot || 0 })), box: { x: cx + minX * ux - w / 2, y: cy + minY * uy - h / 2, w: dx * ux + w, h: dy * uy + h } };
   },
-  layoutAll() { const reg = this.regions(), all = this.allPositions(); this.reg = reg; this.L = { read: this.fit(all, reg.read), draw: this.fit(all, reg.slots) }; },
+  layoutAll() { const reg = this.regions(), all = this.allPositions(); this.reg = reg; this.L = { read: this.fit(all, reg.read, true), draw: this.fit(all, reg.slots) }; },
   formPile(box) { const hf = Math.min(box.h * .72, 210); return { kind: 'pile', hf, wf: hf * this.R.deck.aspect, x: box.x + box.w / 2, y: box.y + box.h / 2 }; },
   pilePoint(F, k, n) { const m = Math.max(0, k - Math.max(0, (n || 0) - 60)); return { x: F.x + m * .05, y: F.y - m * .24, r: 0, s: F.hf / this.BH }; },
   formFan(n, box) {
@@ -3208,9 +3220,11 @@ const Reading = {
     paras.forEach(p => { const next = []; sets.forEach(s => ways(p).forEach(l => { if (s.length + l.length <= maxLines) next.push(s.concat(l)); })); sets = next; });
     return sets;
   },
-  /* each label tries the room around its card (below first, then beside, then above), in one to three lines, and
-     never over another card, another label, the rest of the deck or the edge; all of them share the largest size
-     at which every one finds room. Where a spread is so crowded that none is left, each takes the spot that covers least */
+  /* each label tries the room around its card in one to three lines, never over another card, another label, the rest
+     of the deck or the edge; all of them share the largest size at which every one finds room. In a spread laid in a
+     single line the names go below the cards; in any other shape each name sits on the outer side of its card (out of
+     the circle of the Twelve Houses, above the top card, below the bottom one), and cards that mirror each other have
+     their names placed alike. Where a spread is so crowded that none of that fits, each takes the spot that covers least */
   placeLabels(mode, L, dur, filled) {
     const R = this.R, all = this.allPositions(), els = $$('#labels .slot-label');
     LabZoom.hide(true);
@@ -3230,22 +3244,58 @@ const Reading = {
     const ff = getComputedStyle(shown[0]).fontFamily, cx = this._mc || (this._mc = document.createElement('canvas').getContext('2d')), mm = this._mm || (this._mm = new Map());
     const meas = (t, f) => { const k = f + '|' + ff + '|' + t; let v = mm.get(k); if (v == null) { cx.font = `${f}px ${ff}`; v = Math.ceil(cx.measureText(t).width + t.length * f * .012) + 3; mm.set(k, v); } return v; };
     const mid = L.box ? L.box.x + L.box.w / 2 : reg.W / 2;
+    /* which way is out: from the middle of the spread towards each card */
+    const PS = R.positions, np = PS.length, pxs = PS.map(p => p.x), pys = PS.map(p => p.y);
+    const sx = np ? (Math.min(...pxs) + Math.max(...pxs)) / 2 : 0, sy = np ? (Math.min(...pys) + Math.max(...pys)) / 2 : 0;
+    const hx = np ? (Math.max(...pxs) - Math.min(...pxs)) / 2 : 0, hy = np ? (Math.max(...pys) - Math.min(...pys)) / 2 : 0;
+    const flat = R.spread.dyn === 'open' || R.spread.side || hx < .5 || hy < .5, near = (a, b) => Math.abs(a - b) < .02;
+    const DIR = { l: [-1, 0], r: [1, 0], t: [0, -1], b: [0, 1] };
+    /* a column standing apart from the rest (the Staff of the Celtic Cross) */
+    const colOf = new Map();
+    if (!flat) PS.forEach(p => { if (near(p.x, sx) || p.lab) return; const c = PS.map((q, j) => j).filter(j => near(PS[j].x, p.x) && !PS[j].lab);
+      if (c.length >= 3 && !colOf.has(c[0]) && c.every(j => !PS.some((q, k) => !c.includes(k) && near(q.y, PS[j].y)))) c.forEach(j => colOf.set(j, c)); });
     const items = shown.map(el => {
       const i = +el.dataset.i, p = all[i], grp = this.labelGroup(i);
       const own = grp.map(j => cards[j]).filter(Boolean).reduce((a, b) => ({ l: Math.min(a.l, b.l), r: Math.max(a.r, b.r), t: Math.min(a.t, b.t), b: Math.max(a.b, b.b) }));
       const texts = [this.labelText(i, true)], short = this.labelText(i); if (short !== texts[0]) texts.push(short);
       const n = texts[0].split('\n').length, sets = texts.map(t => this.labelSets(t, n + 2).map(s => ({ s, k: 0 })));
       const out = (own.l + own.r) / 2 < mid ? 'l' : 'r', inn = out === 'l' ? 'r' : 'l';
-      const sides = p.lab === 'l' || p.lab === 'r' ? [[p.lab, 0]] : [['b', 0], [out, 2], [inn, 3], ['t', 4]];
-      return { el, i, grp, own, n, sets: sets[0], long: sets[0], short: sets[sets.length - 1], sides };
+      let sides = [['b', 0], [out, 2], [inn, 3], ['t', 4]], ring = false;
+      if (p.lab === 'l' || p.lab === 'r') sides = [[p.lab, 0]];
+      else if (colOf.has(i)) sides = [[out, 0], ['b', 1], ['t', 2], [inn, 3]];
+      else if (!flat && i < np) { /* the side facing away from the middle costs least; a side facing the middle is "inward" */
+        const vx = (p.x - sx) / Math.max(hx, .5), vy = (p.y - sy) / Math.max(hy, .5), d = Math.hypot(vx, vy);
+        if (d >= .35) { ring = true; sides = Object.entries(DIR).map(([s, [ex, ey]]) => { const dot = (ex * vx + ey * vy) / d; return [s, 4 * (1 - dot) - (ey > 0 ? .02 : ey ? .01 : ex > 0 ? .005 : 0), dot < -.25]; }); }
+      }
+      return { el, i, grp, own, n, sets: sets[0], long: sets[0], short: sets[sets.length - 1], sides, ring };
     });
+    /* names that belong together: the two cards of a mirrored pair (at one height, either side of an axis of the spread)
+       take mirrored places with as many lines; the cards of a single line, of each row of a grid, or of a column standing
+       apart take one side, and the mirrored pairs among them as many lines */
+    const kOf = new Map(items.map((it, k) => [it.i, k])), units = [], inUnit = new Set(), pairs = [];
+    for (let i = 0; i < np; i++) for (let j = 0; j < np; j++) {
+      const a = PS[i], b = PS[j], m = (a.x + b.x) / 2;
+      if (a.x < b.x - .02 && near(a.y, b.y) && !a.lab && !b.lab && kOf.has(i) && kOf.has(j) && (near(m, sx) || PS.some((q, k) => k !== i && k !== j && near(q.x, m)))) pairs.push([kOf.get(i), kOf.get(j)]);
+    }
+    const unit = (kind, is) => {
+      const ks = is.filter(i => kOf.has(i)).map(i => kOf.get(i)); if (!ks.length || ks.some(k => inUnit.has(k))) return;
+      ks.forEach(k => inUnit.add(k)); const left = new Set(ks), groups = [];
+      pairs.forEach(([a, b]) => { if (left.has(a) && left.has(b)) { left.delete(a); left.delete(b); groups.push([a, b]); } });
+      left.forEach(k => groups.push([k])); units.push({ kind, ks: groups.flat(), groups });
+    };
+    const rowOf = i => PS.map((q, j) => j).filter(j => near(PS[j].y, PS[i].y) && !PS[j].lab);
+    const grid = !flat && PS.every((p, i) => !p.lab && rowOf(i).length >= 3);
+    if (flat) unit('same', PS.map((q, i) => i).filter(i => PS[i].lab !== 'l' && PS[i].lab !== 'r'));
+    else if (grid) new Set(PS.map((p, i) => rowOf(i).join())).forEach(r => unit('same', r.split(',').map(Number)));
+    else { new Set(colOf.values()).forEach(c => unit('same', c)); pairs.forEach(([a, b]) => unit('pair', [items[a].i, items[b].i])); }
+    items.forEach((it, k) => { if (!inUnit.has(k)) units.push({ kind: 'one', ks: [k], groups: [[k]] }); });
     const hits = (a, b, pad) => a.l < b.r + pad && b.l < a.r + pad && a.t < b.b + pad && b.t < a.b + pad;
     const area = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
     const xo = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0, yo = (a, b) => Math.min(a.b, b.b) - Math.max(a.t, b.t) > 0;
     /* the spots a label could take at size f, ignoring the other labels, best first; loose: also the crowded ones, at a price */
-    const spots = (it, f, loose) => {
+    const spots = (it, f, loose, strict) => {
       const lh = Math.round(f * 1.08 + 1), o = it.own, mx = (o.l + o.r) / 2, my = (o.t + o.b) / 2, gy = Math.round(f * .2) + 2, gx = 8, out = [];
-      for (const [side, sc] of it.sides) for (const { s, k } of it.sets) {
+      for (const [side, sc] of it.sides.filter(x => !(strict && x[2]))) for (const { s, k } of it.sets) {
         let cost = sc + (s.length - it.n) * 1.3 + k * 1.1;
         const w = Math.max(...s.map(t => meas(t, f))), h = s.length * lh;
         let x = side === 'l' ? o.l - gx - w : side === 'r' ? o.r + gx : mx - w / 2;
@@ -3253,47 +3303,100 @@ const Reading = {
         if (side === 'b' || side === 't') x = clamp(x, lim.l, Math.max(lim.l, lim.r - w)); /* slid in from an edge, still under its card */
         const b = { l: x, r: x + w, t: y, b: y + h };
         if (b.l < lim.l - .5 || b.r > lim.r + .5 || b.t < lim.t || b.b > lim.b) { if (!loose) continue; cost += 40 + (area(b, b) - area(b, lim)) / 8; }
-        let bad = false;
+        let bad = false, amb = false;
         for (let j = 0; j < cards.length; j++) {
           const r = cards[j]; if (!r || it.grp.includes(j)) continue;
           if (hits(b, r, 2)) { if (!loose) { bad = true; break; } cost += 20 + area(b, r) / 4; continue; }
           /* never where it would seem to be another card's name: hanging just under the card above, or nearer a card beside */
-          if (side === 't' && xo(b, r) && r.b <= b.t + 1 && b.t - r.b < 46) cost += 6;
+          if (side === 't' && xo(b, r) && r.b <= b.t + 1 && b.t - r.b < 46) { cost += 6; amb = true; }
+          if (side === 'b' && xo(b, r) && r.t >= b.b - 1 && r.t - b.b < 46) { cost += 6; amb = true; }
           if ((side === 'l' || side === 'r') && yo(b, r)) { const d = side === 'l' ? b.l - r.r : r.l - b.r; if (d >= -1 && d < gx + 7) cost += 4; }
         }
-        if (bad) continue;
+        if (bad || (strict && amb && it.ring)) continue;
         for (const r of walls) if (hits(b, r, 2)) { if (!loose) { bad = true; break; } cost += 10 + area(b, r) / 6; }
         if (bad) continue;
         out.push({ cost, side, s, b, lh });
       }
       return out.sort((a, b) => a.cost - b.cost);
     };
-    /* the labels with the fewest ways to go choose first, each taking its best spot that no label before it covers;
-       a label left without room chooses first on the next try */
-    const lay = (f, loose) => {
-      const opts = items.map(it => spots(it, f, loose)); if (opts.some(o => !o.length)) return null;
-      const ways = opts.map(o => new Set(o.map(c => c.side)).size);
-      let order = items.map((it, k) => k).sort((a, b) => ways[a] - ways[b] || opts[a].length - opts[b].length || a - b);
-      for (let round = 0; round <= items.length + 1; round++) {
-        const got = [], taken = []; let stuck = -1;
-        for (const k of order) {
-          let c = opts[k].find(c => !taken.some(t => hits(c.b, t, 4)));
-          if (!c && loose && round === items.length + 1) c = opts[k].map(c => ({ c, v: c.cost + taken.reduce((a, t) => a + (hits(c.b, t, 4) ? 30 + area(c.b, t) / 4 : 0), 0) })).sort((a, b) => a.v - b.v)[0].c;
-          if (!c) { stuck = k; break; }
-          got[k] = c; taken.push(c.b);
+    /* the names that have the fewest ways to go choose first, each taking its best way that no name before it covers
+       (a mirrored pair: mirrored places, with as many lines; a line or column: one side for all); a unit left without room
+       chooses first on the next try. strict: no name on the inner side of its card; split: every name for itself */
+    const MIR = { l: 'r', r: 'l', t: 't', b: 'b' };
+    const lay = (f, loose, strict, split) => {
+      const opts = items.map(it => spots(it, f, loose, strict)); if (opts.some(o => !o.length)) return null;
+      const us = split ? items.map((it, k) => ({ kind: 'one', ks: [k] })) : units, clear = (c, tk) => !tk.some(t => hits(c.b, t, 4));
+      const choose = (u, taken) => {
+        if (u.kind === 'one') { const c = opts[u.ks[0]].find(c => clear(c, taken)); return c ? [c] : null; }
+        let best = null, bv = Infinity;
+        if (u.kind === 'pair') {
+          const [a, b] = u.ks;
+          for (const ca of opts[a]) {
+            if (ca.cost >= bv) break; if (!clear(ca, taken)) continue;
+            const cb = opts[b].find(cb => cb.side === MIR[ca.side] && cb.s.length === ca.s.length && clear(cb, taken) && !hits(ca.b, cb.b, 4));
+            if (cb && ca.cost + cb.cost < bv) { best = [ca, cb]; bv = ca.cost + cb.cost; }
+          }
+          return best;
         }
-        if (stuck < 0) return got;
-        order = [stuck, ...order.filter(k => k !== stuck)];
+        for (const s of ['b', 'l', 'r', 't']) {
+          const got = [], tk = taken.slice(); let v = 0;
+          for (const g of u.groups) {
+            if (g.length === 1) { const c = opts[g[0]].find(c => c.side === s && clear(c, tk)); if (!c) { v = Infinity; break; } got.push(c); tk.push(c.b); v += c.cost; continue; }
+            let pb = null, pv = Infinity; /* a mirrored pair in the line: as many lines each */
+            for (const ca of opts[g[0]]) {
+              if (ca.cost >= pv) break; if (ca.side !== s || !clear(ca, tk)) continue;
+              const cb = opts[g[1]].find(cb => cb.side === s && cb.s.length === ca.s.length && clear(cb, tk) && !hits(ca.b, cb.b, 4));
+              if (cb && ca.cost + cb.cost < pv) { pb = [ca, cb]; pv = ca.cost + cb.cost; }
+            }
+            if (!pb) { v = Infinity; break; } got.push(...pb); tk.push(pb[0].b, pb[1].b); v += pv;
+          }
+          if (v < bv) { best = got; bv = v; }
+        }
+        return best;
+      };
+      const ways = us.map(u => Math.min(...u.ks.map(k => new Set(opts[k].map(c => c.side)).size))), many = us.map(u => u.ks.reduce((a, k) => a + opts[k].length, 0));
+      const first = us.map((u, q) => q).sort((a, b) => ways[a] - ways[b] || many[a] - many[b] || a - b);
+      const once = order => {
+        for (let round = 0; round <= us.length + 1; round++) {
+          const got = [], taken = []; let stuck = -1;
+          for (const q of order) {
+            let cs = choose(us[q], taken);
+            if (!cs && loose && round === us.length + 1) cs = us[q].ks.map(k => opts[k].map(c => ({ c, v: c.cost + taken.reduce((a, t) => a + (hits(c.b, t, 4) ? 30 + area(c.b, t) / 4 : 0), 0) })).sort((a, b) => a.v - b.v)[0].c);
+            if (!cs) { stuck = q; break; }
+            us[q].ks.forEach((k, m) => { got[k] = cs[m]; taken.push(cs[m].b); });
+          }
+          if (stuck < 0) return got;
+          order = [stuck, ...order.filter(q => q !== stuck)];
+        }
+        return null;
+      };
+      let best = once(first); if (!best || loose) return best;
+      /* a name left inside the spread, or where it seems another card's, may only have lost its place to one chosen
+         before it: let it choose first, and keep whichever way costs less in all */
+      const total = g => g.reduce((a, c) => a + c.cost, 0);
+      for (let t = 0; t < 3; t++) {
+        const poor = us.map((u, q) => q).filter(q => us[q].ks.some(k => best[k].cost >= 4.5)).sort((a, b) => Math.max(...us[b].ks.map(k => best[k].cost)) - Math.max(...us[a].ks.map(k => best[k].cost))).slice(0, 3);
+        let better = false;
+        for (const q of poor) { const g = once([q, ...first.filter(x => x !== q)]); if (g && total(g) < total(best) - .01) { best = g; better = true; } }
+        if (!better) break;
       }
-      return null;
+      return best;
     };
-    const big = isLand() ? 18 : innerWidth > 980 ? 21 : 19.5, small = 15;
-    const run = () => { for (let f = big; f >= small; f -= .5) { const got = lay(f, false); if (got) return { f, got }; } return null; };
+    const big = this.nameBig(), small = 15;
+    const run = (strict, split) => { for (let f = big; f >= small; f -= .5) { const got = lay(f, false, strict, split); if (got) return { f, got }; } return null; };
     /* one spread speaks one way: every name in full ("January 2027"), or every name short ("Jan") where that lets them be larger */
     const use = k => items.forEach(it => { it.sets = it[k]; });
-    let pick = run();
-    if (items.some(it => it.short !== it.long)) { use('short'); const ps = run(); if (ps && (!pick || ps.f > pick.f)) pick = ps; else if (pick) use('long'); }
-    if (!pick) pick = { f: small, got: lay(small, true) };
+    const both = (strict, split) => {
+      use('long'); let p = run(strict, split); if (p) p.k = 'long';
+      if (items.some(it => it.short !== it.long)) { use('short'); const q = run(strict, split); if (q && (!p || q.f > p.f)) { q.k = 'short'; p = q; } }
+      return p;
+    };
+    /* outside the spread and alike, if the names stay large; else alike wherever there is room; else each where it can */
+    let pick = both(true, false);
+    if (!flat && (!pick || pick.f < big - 2.5)) { const q = both(false, false); if (q && (!pick || q.f > pick.f)) pick = q; }
+    if (!pick) pick = both(false, true);
+    if (!pick) { use('long'); pick = { f: small, got: lay(small, true, false, true), k: 'long' }; }
+    use(pick.k);
     this.labRoom = pick.f;
     items.forEach((it, k) => {
       const c = pick.got[k], el = it.el;
@@ -3997,10 +4100,10 @@ const relayOpen = debounce(() => {
 addEventListener('resize', relayOpen);
 const Viewer = {
   isOpen: false, list: [], i: 0, raf: 0,
-  st: { rx: 0, ry: 0, vx: 0, vy: 0, tx: 0, ty: 0, z: 1, drag: false, idle: 0, acc: 0, last: 0 },
+  st: { rx: 0, ry: 0, vx: 0, vy: 0, tx: 0, ty: 0, z: 1, rz: 0, wz: 0, drag: false, idle: 0, acc: 0, last: 0 },
   open(list, i = 0) {
     if (!list || !list.length) return;
-    this.list = list; this.i = clamp(i, 0, list.length - 1);
+    this.list = list; this.i = clamp(i, 0, list.length - 1); this.up = false;
     const ov = $('#viewer'), multi = list.length > 1;
     ov.innerHTML = `<div class="ov-back"></div>
       <div class="v3d-info" id="vInfo"></div>
@@ -4009,6 +4112,7 @@ const Viewer = {
       <div class="v3d-tip">${TOUCH ? 'Drag to turn · double-tap to flip · pinch to zoom' : 'Drag to turn · double-tap to flip · scroll or pinch to zoom'}</div>
       <div class="v3d-actions">
         <button class="btn" data-v="flip">${ICON.flip} Turn over</button>
+        <button class="btn" data-v="upright" hidden title="See the art the right way up — in the reading it stays reversed (U)">${ICON.upright}<span>Turn upright</span></button>
         <button class="btn primary" data-v="book">${ICON.book} Read in the book</button>
         <button class="btn ghost" data-v="reset" title="Reset view">${ICON.reset}</button>
       </div>
@@ -4051,6 +4155,7 @@ const Viewer = {
   cardW(a = .6) { return a * this.cardH(a); },
   renderCard(first) {
     const it = this.list[this.i], d = it.deck, kws = kwList(it.card.keywords).slice(0, 5);
+    this.syncUp(); /* before the card is sized: the button can change the height of the row below it */
     /* the words first: the card is fitted below them */
     $('#vInfo').innerHTML = `${it.pos ? `<div class="vi-pos">${esc(it.pos.label)}</div>` : `<div class="vi-pos">${esc(d.name)}</div>`}
       <div class="vi-name">${cardNameFull(it.card, it.rev)}</div>
@@ -4059,10 +4164,10 @@ const Viewer = {
     const ns = LITE ? 3 : 7, slices = Array.from({ length: ns }, (_, k) => `<div class="v3d-slice" style="transform:translateZ(${(-t / 2 + k * t / (ns - 1)).toFixed(2)}px)"></div>`).join('');
     $('#vPos').innerHTML = `<div class="v3d-card" id="vCard" style="width:${w}px;height:${h}px;--cr:${cr};--t:${t}px">${slices}
       <div class="v3d-face v3d-back">${backHTML(d)}<div class="v3d-sheen"></div></div>
-      <div class="v3d-face v3d-front${it.rev ? ' rev' : ''}">${faceHTML(d, it.card, { artIdx: it.artIdx })}<div class="v3d-sheen"></div></div>
+      <div class="v3d-face v3d-front${it.rev && !this.up ? ' rev' : ''}">${faceHTML(d, it.card, { artIdx: it.artIdx })}<div class="v3d-sheen"></div></div>
     </div><div class="v3d-shadow"></div>`;
     this.place();
-    const s = this.st; s.z = 1; s.tx = 0; s.vx = 0;
+    const s = this.st; s.z = 1; s.tx = 0; s.vx = 0; s.rz = s.wz = 0;
     if (first) { s.ry = -28; s.rx = 10; s.ty = 0; s.vy = 0; } else { s.ry = s.ty = Math.round(s.ty / 360) * 360; s.rx = 0; }
     s.idle = 0;
   },
@@ -4071,18 +4176,35 @@ const Viewer = {
     const pos = $('#vPos'); if (!pos) return; Sound.slide();
     pos.style.transition = 'transform .28s var(--ease), opacity .28s'; pos.style.transform = `translateX(${-dir * 60}px)`; pos.style.opacity = 0;
     await sleep(240); if (!this.isOpen) return;
-    this.i = (this.i + dir + this.list.length) % this.list.length; this.renderCard(false);
+    this.i = (this.i + dir + this.list.length) % this.list.length; this.up = false; this.renderCard(false);
     const s = this.st; s.ry = dir * 30; s.ty = 0; s.vy = 0;
     pos.style.transition = 'none'; pos.style.transform = `translateX(${dir * 60}px)`;
     await nextFrame(); pos.style.transition = 'transform .5s var(--ease), opacity .5s'; pos.style.transform = ''; pos.style.opacity = '';
   },
   flip() { const s = this.st; s.ty = Math.round(s.ry / 180) * 180 + 180; s.idle = 0; Sound.flip(); },
+  /* a reversed card turned the right way up to see its art, and back as drawn: it spins round where it lies.
+     In the reading, and in the book, it stays reversed; the next card comes as drawn */
+  upright() {
+    const it = this.list[this.i]; if (!it || !it.rev) return;
+    this.up = !this.up;
+    const f = $('#vCard .v3d-front'); if (f) f.classList.toggle('rev', !this.up);
+    const s = this.st, back = Math.abs(((s.ry % 360) + 360) % 360 - 180) < 90;
+    if (back) s.ty = Math.round(s.ry / 360) * 360; /* the back was showing: the face comes round, already the new way up */
+    else if (!reducedMotion()) { s.rz = this.up ? 180 : -180; s.wz = 0; }
+    s.idle = 0; this.syncUp(); Sound.flip();
+  },
+  syncUp() {
+    const it = this.list[this.i], b = $('#viewer [data-v="upright"]'); if (!b) return;
+    b.hidden = !(it && it.rev); b.classList.toggle('on', !!this.up);
+    b.title = this.up ? 'Turn it back the way it was drawn (U)' : 'See the art the right way up — in the reading it stays reversed (U)';
+    const l = b.querySelector('span'); if (l) l.textContent = this.up ? 'As drawn' : 'Turn upright';
+  },
   /* zoomed in: once the fingers rest, a sharper bitmap for the side that is showing */
   sharpen() { clearTimeout(this.shT); this.shT = setTimeout(() => { const back = Math.abs(((this.st.ry % 360) + 360) % 360 - 180) < 90, el = $(`#vCard ${back ? '.v3d-back' : '.v3d-front'} [data-art]`); if (el && this.st.z > 1.15) { el.dataset.zoom = this.st.z.toFixed(2); Art.faces.want(el); } }, 260); },
   reset() { const s = this.st; s.ty = Math.round(s.ry / 360) * 360; s.tx = 0; s.z = 1; s.idle = 0; },
   follow(deck, card) {
     if (!this.isOpen || !card) return; const k = this.list.findIndex(x => x.deck === deck && x.card.id === card.id);
-    if (k >= 0 && k !== this.i) { this.i = k; this.st.ty = 0; this.renderCard(false); }
+    if (k >= 0 && k !== this.i) { this.i = k; this.up = false; this.st.ty = 0; this.renderCard(false); }
   },
   book() { const it = this.list[this.i], ctx = new Map(); this.list.forEach(x => { if (x.pos && !ctx.has(x.card.id)) ctx.set(x.card.id, { pos: x.pos, rev: x.rev, intent: x.intent, artIdx: x.artIdx }); }); Book.open(it.deck, it.card.id, ctx); },
   loop(now) {
@@ -4092,12 +4214,13 @@ const Viewer = {
     while (s.acc >= 16.67) {
       s.acc -= 16.67;
       if (!s.drag) { s.vy = (s.vy + (s.ty - s.ry) * .055) * .8; s.ry += s.vy; s.vx = (s.vx + (s.tx - s.rx) * .055) * .8; s.rx += s.vx; s.idle += 16.67; }
+      if (s.rz) { s.wz = (s.wz - s.rz * .055) * .8; s.rz += s.wz; if (Math.abs(s.rz) < .05 && Math.abs(s.wz) < .05) s.rz = s.wz = 0; }
     }
     const calm = reducedMotion(), amp = calm || s.drag ? 0 : clamp((s.idle - 1800) / 2500, 0, 1);
     const ry = s.ry + Math.sin(now / 1900) * 7 * amp, rx = s.rx + Math.cos(now / 2600) * 3.5 * amp;
     const card = $('#vCard');
     if (card) {
-      card.style.transform = `scale(${s.z.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      card.style.transform = `scale(${s.z.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)${s.rz ? ` rotateZ(${s.rz.toFixed(2)}deg)` : ''}`;
       const rad = ry * Math.PI / 180, sx = 50 + Math.sin(rad) * 55 + rx * .6, op = clamp(.16 + Math.abs(Math.sin(rad)) * 1.3 + Math.abs(rx) / 70, 0, .95);
       card.querySelectorAll('.v3d-sheen').forEach(sh => { sh.style.transform = `translateX(${(-sx * 1.8 / 2.8).toFixed(2)}%)`; sh.style.opacity = op.toFixed(2); });
       const sh = card.nextElementSibling; if (sh) sh.style.transform = `rotateX(80deg) scaleX(${(.55 + .45 * Math.abs(Math.cos(rad))).toFixed(3)})`;
@@ -4139,14 +4262,14 @@ const Viewer = {
     ov.onclick = e => {
       const b = e.target.closest('[data-v]'); if (!b) return; const a = b.dataset.v;
       if (a === 'close') this.close(); else if (a === 'prev') this.go(-1); else if (a === 'next') this.go(1);
-      else if (a === 'flip') this.flip(); else if (a === 'reset') this.reset(); else if (a === 'book') this.book();
+      else if (a === 'flip') this.flip(); else if (a === 'reset') this.reset(); else if (a === 'book') this.book(); else if (a === 'upright') this.upright();
     };
   },
   key(e) {
     if (!this.isOpen || Book.isOpen || Modal.top()) return false;
     const k = e.key;
     if (k === 'Escape') this.close(); else if (k === 'ArrowLeft') this.go(-1); else if (k === 'ArrowRight') this.go(1);
-    else if (k === 'f' || k === 'F' || k === ' ') this.flip(); else if (k === 'b' || k === 'B') this.book(); else if (k === '0') this.reset();
+    else if (k === 'f' || k === 'F' || k === ' ') this.flip(); else if (k === 'b' || k === 'B') this.book(); else if (k === '0') this.reset(); else if (k === 'u' || k === 'U') this.upright();
     else if (k === 'ArrowUp') this.st.tx = this.st.rx = clamp(this.st.rx + 15, -75, 75); else if (k === 'ArrowDown') this.st.tx = this.st.rx = clamp(this.st.rx - 15, -75, 75);
     else return false;
     e.preventDefault(); return true;
