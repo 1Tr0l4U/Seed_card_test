@@ -1019,8 +1019,6 @@ img.art[data-art]{background-size:cover}
   .v3d-actions{bottom:calc(10px + var(--sab))}
   .book-ui{bottom:calc(6px + var(--sab))}
 }
-.slot-label.tight{font-size:14.5px}
-.slot-label.tight b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (pointer:coarse){ .bp .toc a{padding:6px 0} }
 /* scrolling a list or a sheet past its end stays inside it: no pull-to-refresh reloading the app mid-reading, no bouncing page */
 html,body{overscroll-behavior:none}
@@ -1062,6 +1060,70 @@ html,body{overscroll-behavior:none}
   .reveal-phase .tcard:not(.rest):not(.revealed):hover .tc-back,.read-phase .tcard:not(.rest):not(.revealed):hover .tc-back{box-shadow:0 0 0 1px rgba(243,220,156,.6),0 0 24px rgba(243,220,156,.26),0 12px 26px rgba(5,4,18,.55)}
   .reveal-phase .tcard.revealed:not(.rest):not(.glow):hover .tc-front,.read-phase .tcard.revealed:not(.rest):not(.glow):hover .tc-front,.tcard.moving .tc-front{box-shadow:0 0 0 1px rgba(243,220,156,.5),0 0 30px rgba(243,220,156,.24),0 12px 26px rgba(5,4,18,.55)}
 }
+/* ---------- round 5: the names of the places whole, and large on request ---------- */
+.slot-label{pointer-events:none}
+.slot-label.on{pointer-events:auto;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+.slot-label b{white-space:nowrap}
+.slot-label.zoomed b{color:#fff0c4}
+.slot-label:focus{outline:none}
+.slot-label:focus-visible{outline:1px solid rgba(243,220,156,.65);outline-offset:4px;border-radius:6px}
+.lab-zoom{position:fixed;left:0;top:0;z-index:140;max-width:460px;padding:14px 24px 16px;border-radius:22px;text-align:center;background:rgba(19,15,42,.96);box-shadow:0 0 0 1px rgba(243,220,156,.32),0 18px 50px rgba(4,3,14,.72);opacity:0;visibility:hidden;transform:scale(.9);transition:opacity .18s,transform .25s var(--ease),visibility 0s linear .25s;pointer-events:none}
+.lab-zoom.on{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .25s var(--ease);pointer-events:auto;cursor:zoom-out}
+.lab-zoom b{display:block;font-family:var(--font-hand);font-weight:400;font-size:clamp(32px,8.4vw,42px);line-height:1.04;color:var(--gold-3)}
+.lab-zoom span{display:block;margin-top:6px;font-family:var(--font-display);font-style:italic;font-size:clamp(19px,4.9vw,23px);line-height:1.3;color:#efe6d6}
+.lab-zoom .lz-item+.lz-item{margin-top:12px;padding-top:12px;border-top:1px solid rgba(243,220,156,.2)}
+.tcard.lab-hot .tcard-inner{scale:1.04;transition:transform .95s var(--ease),scale .3s var(--ease)}
+.tcard.lab-hot:not(.revealed) .tc-back{box-shadow:0 0 0 1px rgba(243,220,156,.6),0 0 24px rgba(243,220,156,.26),0 12px 26px rgba(5,4,18,.55)}
+.tcard.lab-hot.revealed .tc-front{box-shadow:0 0 0 1px rgba(243,220,156,.5),0 0 30px rgba(243,220,156,.24),0 12px 26px rgba(5,4,18,.55)}
+
+/* ---------- the bar at the bottom wraps rather than hide a button past its edge ---------- */
+.dock-inner.wrap:not(.rows){flex-wrap:wrap;justify-content:center;row-gap:8px;border-radius:26px}
+.dock-inner.rows.wrap .dock-row{flex-wrap:wrap;justify-content:center;row-gap:8px}
+
+/* ---------- back to the intention, top left of the table ---------- */
+.t-back{position:absolute;left:12px;top:2px;z-index:45;display:none;align-items:center;gap:3px;height:40px;padding:0 16px 0 9px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font-family:var(--font-hand);font-size:21px;line-height:1;cursor:pointer;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.t-back::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--i-lav) center/100% 100% no-repeat;opacity:.6;transition:opacity .25s}
+.t-back svg{width:19px;height:19px;flex:0 0 auto}
+.table.can-back .t-back{display:inline-flex}
+.table.can-back .table-head{padding-left:110px;padding-right:110px}
+@media (hover:hover){.t-back:hover{color:var(--ink)}.t-back:hover::before{opacity:1}}
+.t-back:active{transform:scale(.96)}
+@media (max-width:700px){
+  .t-back{width:40px;padding:0;justify-content:center;left:8px;top:0}
+  .t-back span{display:none}
+  .t-back::before{background-image:var(--i-circle);opacity:.95}
+  .table.can-back .table-head{padding-left:52px;padding-right:52px}
+}
+
+/* ---------- the intention is optional; what each switch does ---------- */
+.opt-tag{display:inline-block;font-family:var(--font-hand);font-style:normal;font-size:21px;line-height:1;padding:3px 12px 5px;margin-right:5px;border-radius:999px;color:var(--gold-3);background:rgba(226,185,100,.14);box-shadow:inset 0 0 0 1px rgba(226,185,100,.6);vertical-align:1px}
+.intent-free{margin:10px auto 0;max-width:560px;text-align:center;font-family:var(--font-hand);font-size:20.5px;line-height:1.2;color:#cdc2e6}
+.opt-toggles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 28px;max-width:860px;width:100%;text-align:left}
+.opt-toggles .toggle{align-items:flex-start}
+.opt-toggles .toggle input{margin-top:1px}
+.toggle .tg{display:flex;flex-direction:column;gap:4px}
+.toggle .tg small{font-family:var(--font-display);font-style:italic;font-size:16px;line-height:1.3;color:var(--muted)}
+@media (max-width:760px){.opt-toggles{grid-template-columns:1fr;max-width:440px;gap:14px}}
+
+/* ---------- the breathing circle: grows to its ring on the in-breath, rests, and fades back ---------- */
+.breath-orb{position:relative;width:170px;height:170px;display:grid;place-items:center}
+.breath-guide{position:absolute;inset:-31px;border-radius:50%;border:1px solid rgba(243,220,156,.26);box-shadow:inset 0 0 26px rgba(243,220,156,.06)}
+.breath-circle{grid-area:1/1;border-radius:50%;background:radial-gradient(circle closest-side,rgba(253,242,212,.8) 0,rgba(243,216,156,.54) 40%,rgba(228,188,106,.27) 76%,rgba(228,188,106,.12) 94%,rgba(228,188,106,0) 100%);box-shadow:0 0 0 1.5px rgba(246,226,170,.62),0 0 40px rgba(242,216,152,.3)}
+
+/* ---------- narrow phones: the buttons of the bar keep to one line (the shuffle bar's rows too) ---------- */
+@media (max-width:390px){
+  .dock-inner:not(.rows){gap:6px;padding-left:10px;padding-right:10px}
+  .dock-inner .btn{padding-left:12px;padding-right:12px}
+  .dock-inner.rows{padding-left:6px;padding-right:6px}
+  .dock-inner.rows .dock-row{gap:6px}
+}
+
+/* a full bar on a small phone: the quiet buttons show only their sign in a drawn ring, the words a little smaller, before anything wraps */
+.dock-inner.tighter .btn{font-size:19px;padding-left:12px;padding-right:12px}
+.dock-inner.tight .btn.ico1,.dock-inner.tightest .btn.ico2{width:44px;height:44px;padding:0;justify-content:center;flex:0 0 auto}
+.dock-inner.tight .btn.ico1 .bl,.dock-inner.tightest .btn.ico2 .bl{display:none}
+.dock-inner.tight .btn.ico1::before,.dock-inner.tightest .btn.ico2::before{inset:0;background-image:var(--i-circle);opacity:.9}
+.dock-inner.tight .btn.ico1 svg,.dock-inner.tightest .btn.ico2 svg{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -1352,6 +1414,9 @@ const Modal = {
     return m;
   },
   top() { return this.stack[this.stack.length - 1]; },
+  ask(title, text, ok, cancel = 'Cancel') {
+    return new Promise(res => this.open({ title, body: `<p class="muted" style="font-size:17px">${text}</p>`, actions: [{ label: cancel, cls: 'ghost', onClick: () => res(false) }, { label: ok, cls: 'primary', onClick: () => res(true) }], onClose: () => res(false) }));
+  },
   confirm(title, text, ok = 'Yes', danger = false) {
     return new Promise(res => this.open({ title, body: `<p class="muted" style="font-size:17px">${text}</p>`, cls: '', actions: [{ label: 'Cancel', cls: 'ghost', onClick: () => res(false) }, { label: ok, cls: danger ? 'danger' : 'primary', onClick: () => res(true) }], onClose: () => res(false) }));
   },
@@ -1627,8 +1692,8 @@ const SPREADS = [
     pos: [
       Pos(0, 0, 'The Heart', 'What covers me — the heart of the matter?'),
       Pos(0, 0, 'The Crossing', 'What crosses me — the challenge or opposing force?', { rot: 90, lab: 'none' }),
-      Pos(0, -1.05, 'The Crown', 'What crowns me — my aim, ideal or best outcome?'),
-      Pos(0, 1.05, 'The Root', 'What lies beneath — the foundation of this?'),
+      Pos(0, -1.2, 'The Crown', 'What crowns me — my aim, ideal or best outcome?'),
+      Pos(0, 1.2, 'The Root', 'What lies beneath — the foundation of this?'),
       Pos(-1.25, 0, 'Behind', 'What is behind me — the influence now passing?'),
       Pos(1.25, 0, 'Before', 'What is before me — the influence coming into being?'),
       Pos(3.05, 1.5, 'Myself', 'How am I meeting this — my attitude and position?'),
@@ -1687,7 +1752,7 @@ const SPREADS = [
     id: 'zodiac', name: 'Twelve Houses', cat: 'deep', desc: 'The astrological houses — every area of life in one circle.',
     long: 'Laying cards in the twelve astrological houses goes back to nineteenth-century French occultism (Papus described it in 1889). The first house sits at nine o’clock and the houses run counter-clockwise, like a birth chart.',
     compact: true, gx: 1.16, lines: ringLines(12),
-    pos: ring(12, 2.55, 1.95, 180, -1).map(([x, y], i) => Pos(x, y, ['1 · Self', '2 · Values', '3 · Mind', '4 · Home', '5 · Joy', '6 · Health', '7 · Partners', '8 · Depths', '9 · Horizons', '10 · Calling', '11 · Friends', '12 · Inner life'][i], ['Self, identity and how I meet the world', 'What I value; my resources', 'Learning, communication, siblings and neighbours', 'Home, roots and family', 'Creativity, play, romance and children', 'Health, daily work and routines', 'Partnerships and close others', 'Transformation, intimacy and shared resources', 'Beliefs, travel, study and meaning', 'Vocation, purpose and public life', 'Friends, community and hopes', 'The inner life, dreams, rest and endings'][i])),
+    pos: ring(12, 2.55, 1.95, 180, -1).map(([x, y], i) => Pos(x, y, ['Self', 'Values', 'Mind', 'Home', 'Joy', 'Health', 'Partners', 'Depths', 'Horizons', 'Calling', 'Friends', 'Inner life'][i], ['Self, identity and how I meet the world', 'What I value; my resources', 'Learning, communication, siblings and neighbours', 'Home, roots and family', 'Creativity, play, romance and children', 'Health, daily work and routines', 'Partnerships and close others', 'Transformation, intimacy and shared resources', 'Beliefs, travel, study and meaning', 'Vocation, purpose and public life', 'Friends, community and hopes', 'The inner life, dreams, rest and endings'][i])),
   },
   {
     id: 'chakra', name: 'Seven Energy Centres', cat: 'deep', desc: 'From root to crown — a check-in with the body’s energy centres.',
@@ -1746,6 +1811,8 @@ function spreadPositions(sp, n = 1) {
   return sp.pos.map(p => ({ ...p }));
 }
 const spreadCount = sp => sp.dyn === 'open' ? 0 : sp.pos.length;
+/* a place's name without a number it carried itself (readings saved while the Twelve Houses still had theirs) */
+const placeName = (n, name) => String(name ?? '').replace(new RegExp('^' + n + ' · '), '');
 
 /* =====================================================================
    DATA — AI reflection companion: system prompt & guidebook texts.
@@ -2769,7 +2836,7 @@ const Breath = {
   run(intent) {
     return new Promise(res => {
       const el = document.createElement('div'); el.className = 'breath';
-      el.innerHTML = `<div class="breath-inner"><div class="breath-circle"></div><div class="breath-text">Breathe in…</div>${intent ? `<div class="breath-intent">“${esc(intent)}”</div>` : ''}<button class="btn ghost small">Skip</button></div>`;
+      el.innerHTML = `<div class="breath-inner"><div class="breath-orb"><div class="breath-guide"></div><div class="breath-circle"></div></div><div class="breath-text">Breathe in…</div>${intent ? `<div class="breath-intent">“${esc(intent)}”</div>` : ''}<button class="btn ghost small">Skip</button></div>`;
       document.body.append(el);
       requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('on')));
       Sound.bowl();
@@ -2845,17 +2912,18 @@ Views.read = {
       </div>
       <div class="step-panel" data-panel="2">
         <h2 class="step-title">Set your intention</h2>
-        <p class="step-lead">Optional, and powerful. Open questions — “what” and “how” rather than “will” or “when” — let the cards speak most freely.</p>
-        <div class="intent-box"><textarea class="input" id="intentIn" maxlength="600" placeholder="What would you like to explore?">${esc(Setup.intent)}</textarea></div>
+        <p class="step-lead"><span class="opt-tag">optional</span> Open questions — “what” and “how” rather than “will” or “when” — let the cards speak most freely.</p>
+        <div class="intent-box"><textarea class="input" id="intentIn" maxlength="600" placeholder="What would you like to explore?">${esc(Setup.intent)}</textarea>
+          <p class="intent-free">It’s just as good to leave this open: simply draw, and see what the cards bring.</p></div>
         <div class="prompt-chips">${INTENT_PROMPTS.map(p => `<button class="chip" data-prompt="${esc(p)}">${esc(p)}</button>`).join('')}</div>
         <div class="opt-grid">
           <div class="opt-row"><span class="label">How to draw</span>
             <div class="seg" id="drawSeg">${DRAW_STYLES.map(([k, l]) => `<button data-draw="${k}" class="${k === Setup.st.draw ? 'on' : ''}" title="${l}">${ICON[k]}<span>${l}</span></button>`).join('')}</div>
             <span class="hint-text" id="drawHint"></span></div>
-          <div class="opt-row"><div class="row" style="justify-content:center;gap:22px">
-            <label class="toggle"><input type="checkbox" id="optRev"> Reversals</label>
-            <label class="toggle" title="Sometimes a card leaps out while shuffling — a message that wants to be seen"><input type="checkbox" id="optJump"> Jumping cards</label>
-            <label class="toggle"><input type="checkbox" id="optBreath"> Breathe first</label></div></div>
+          <div class="opt-row"><div class="opt-toggles">
+            <label class="toggle"><input type="checkbox" id="optRev"><span class="tg"><span>Reversals</span><small>Cards may land upside down: their energy turned inward, slowed, or asking for gentleness.</small></span></label>
+            <label class="toggle"><input type="checkbox" id="optJump"><span class="tg"><span>Jumping cards</span><small>While you shuffle, a card may leap out of the deck. It joins your reading as an extra message.</small></span></label>
+            <label class="toggle"><input type="checkbox" id="optBreath"><span class="tg"><span>Breathe first</span><small>A few slow breaths before the table: breathe in as the circle grows, out as it fades.</small></span></label></div></div>
         </div>
         <p class="summary-line" id="sumLine"></p>
       </div>
@@ -2917,6 +2985,53 @@ Views.read = {
   },
 };
 
+/* ---------- a place's name, written large, for tired or weak eyes: hover it, tap it, or reach it with Tab ---------- */
+const LabZoom = {
+  el: null, lab: null, t: 0, hot: [],
+  show(lab) {
+    const R = Reading.R; if (!R || !lab || !lab.classList.contains('on')) return;
+    clearTimeout(this.t); if (this.lab === lab && this.el && this.el.classList.contains('on')) return;
+    const all = Reading.allPositions(), grp = Reading.labelGroup(+lab.dataset.i), open = R.spread.dyn === 'open';
+    if (!this.el) { const e = this.el = document.createElement('div'); e.className = 'lab-zoom'; e.setAttribute('role', 'status'); document.body.append(e); e.addEventListener('click', () => this.hide(true)); }
+    const e = this.el;
+    e.innerHTML = grp.map(j => { const q = all[j], name = j >= R.positions.length ? q.name : open ? `Card ${j + 1}` : `${j + 1} · ${placeName(j + 1, q.name)}`; return `<div class="lz-item"><b>${esc(name)}</b>${q.q ? `<span>${esc(q.q)}</span>` : ''}</div>`; }).join('');
+    if (this.lab) this.lab.classList.remove('zoomed');
+    this.unhot(); this.hot = Reading.slotted().filter(c => grp.includes(Reading.slotIndex(c))); this.hot.forEach(c => c.el.classList.add('lab-hot'));
+    this.lab = lab; lab.classList.add('zoomed');
+    e.classList.remove('on'); e.style.maxWidth = Math.min(460, innerWidth - 24) + 'px';
+    const lr = lab.getBoundingClientRect(), w = e.offsetWidth, h = e.offsetHeight, m = 10, top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top')) || 60) + 4;
+    const x = clamp(lr.left + lr.width / 2 - w / 2, m, Math.max(m, innerWidth - w - m));
+    /* above the name and its card, or below them, so the lit card stays in sight; failing both, just above or below the name */
+    const u = this.hot.reduce((a, c) => { const q = c.el.getBoundingClientRect(); return { t: Math.min(a.t, q.top), b: Math.max(a.b, q.bottom) }; }, { t: lr.top, b: lr.bottom });
+    let y, below = false;
+    if (u.t - h - 12 >= top) y = u.t - h - 12;
+    else if (u.b + 12 + h <= innerHeight - m) { y = u.b + 12; below = true; }
+    else { y = lr.top - h - 12; if (y < top) { y = lr.bottom + 12; below = true; } if (y + h > innerHeight - m) y = Math.max(top, innerHeight - h - m); }
+    Object.assign(e.style, { left: x + 'px', top: y + 'px', transformOrigin: `${(lr.left + lr.width / 2 - x).toFixed(0)}px ${below ? 0 : h}px` });
+    requestAnimationFrame(() => { if (this.lab === lab) e.classList.add('on'); });
+  },
+  hide(now) {
+    clearTimeout(this.t);
+    const go = () => { if (this.el) this.el.classList.remove('on'); if (this.lab) this.lab.classList.remove('zoomed'); this.lab = null; this.unhot(); };
+    if (now) go(); else this.t = setTimeout(go, 160);
+  },
+  unhot() { this.hot.forEach(c => c.el.classList.remove('lab-hot')); this.hot = []; },
+  bind() {
+    const host = $('#labels'); if (!host || this.bound) return; this.bound = true;
+    let kind = 'mouse';
+    const lab = e => e.target.closest && e.target.closest('.slot-label.on');
+    host.addEventListener('pointerdown', e => { kind = e.pointerType; });
+    host.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const l = lab(e); if (!l) return; clearTimeout(this.t); this.t = setTimeout(() => this.show(l), this.lab ? 0 : 120); });
+    host.addEventListener('pointerout', e => { if (e.pointerType !== 'mouse') return; const l = lab(e); if (l && !(e.relatedTarget && l.contains(e.relatedTarget))) this.hide(); });
+    host.addEventListener('click', e => { const l = lab(e); if (!l) return; e.stopPropagation(); if (kind !== 'mouse' && this.lab === l && this.el.classList.contains('on')) this.hide(true); else this.show(l); });
+    host.addEventListener('focusin', e => { const l = lab(e); if (l && l.matches(':focus-visible')) this.show(l); });
+    host.addEventListener('focusout', () => { if (kind !== 'mouse') return; this.hide(); });
+    host.addEventListener('keydown', e => { const l = lab(e); if (!l) return; if (e.key === 'Escape') this.hide(true); else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.lab === l ? this.hide(true) : this.show(l); } });
+    document.addEventListener('pointerdown', e => { if (this.lab && !(e.target.closest && (e.target.closest('.slot-label.on') || e.target.closest('.lab-zoom')))) this.hide(true); }, true);
+    addEventListener('keydown', e => { if (e.key === 'Escape' && this.lab) this.hide(true); });
+  },
+};
+
 /* ---------- The table ---------- */
 const Reading = {
   R: null, B: 160, BH: 274, L: null, F: null, busy: false, lifted: null, armed: null, ptr: null, shufMethod: 'riffle', bound: false,
@@ -2954,7 +3069,8 @@ const Reading = {
       const sw = Math.round(W * .36);
       return { W, H, head, read: { x: 48, y: head, w: W - 62, h: H - head - 10 }, slots: { x: 14, y: head, w: sw - 14, h: H - head - 8 }, form: { x: sw, y: head, w: W - sw - 10, h: H - head - 2 } }; /* the read layout clears the rest of the deck, bottom left */
     }
-    return { W, H, head, read: { x: 14, y: head, w: W - 28, h: H - head - 10 }, slots: { x: 14, y: head, w: W - 28, h: (H - head) * .44 }, form: { x: 0, y: head + (H - head) * .48, w: W, h: (H - head) * .52 } };
+    const dk = mobile && !Panel.isOpen ? Math.min(H, this.dockTop(t.getBoundingClientRect().top, H) - 6) : H; /* the spread, once laid, keeps clear of the bar and its line of advice */
+    return { W, H, head, dk, read: { x: 14, y: head, w: W - 28, h: dk - head - 10 }, slots: { x: 14, y: head, w: W - 28, h: (H - head) * .44 }, form: { x: 0, y: head + (H - head) * .48, w: W, h: (H - head) * .52 } };
   },
   allPositions() { return this.R.positions.concat(this.R.extras.map(e => e.pos)); },
   extraXY(k) {
@@ -2969,7 +3085,12 @@ const Reading = {
     const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys), dx = maxX - minX, dy = maxY - minY;
     const wByW = (box.w - 2 * sideW) / (dx * gx + 1);
     const wByH = a * (box.h - labH - dy * (labH + gap)) / (dy + 1);
-    const w = clamp(Math.min(wByW, wByH, 230), 24, 230), h = w / a, ux = w * gx, uy = h + labH + gap;
+    const w = clamp(Math.min(wByW, wByH, 230), 24, 230), h = w / a, ux = w * gx;
+    let uy = h + labH + gap;
+    if (dy && dy * uy + h + labH > box.h + .5) { /* the last row keeps room for its names below */
+      let near = Infinity; pos.forEach((p, i) => pos.forEach((q, j) => { const d = Math.abs(p.y - q.y); if (j > i && d > 1e-6 && Math.abs(p.x - q.x) * gx < 1.02) near = Math.min(near, d); }));
+      uy = Math.min(uy, Math.max((box.h - h - labH) / dy, near < Infinity ? (h + 6) / near : 0));
+    }
     const cx = box.x + box.w / 2 - (minX + maxX) / 2 * ux, cy = box.y + (box.h - labH) / 2 - (minY + maxY) / 2 * uy;
     return { w, h, pts: pos.map(p => ({ x: cx + p.x * ux, y: cy + p.y * uy, r: p.rot || 0 })), box: { x: cx + minX * ux - w / 2, y: cy + minY * uy - h / 2, w: dx * ux + w, h: dy * uy + h } };
   },
@@ -3021,7 +3142,7 @@ const Reading = {
   pilesPoint(F, p, k, n) { const m = Math.max(0, k - Math.max(0, (n || 0) - 40)); return { x: F.x + (p - 1) * F.dx + m * .05, y: F.y - m * .26, r: (p - 1) * 1.5, s: F.hf / this.BH }; },
   restPoint(k, n) {
     const reg = this.reg || this.regions(), hr = Math.min(86, reg.H * .17), wr = hr * this.R.deck.aspect, m = Math.max(0, k - Math.max(0, n - 30));
-    return { x: 16 + wr / 2, y: reg.H - hr / 2 - 8 - m * .2, r: -4, s: hr / this.BH };
+    return { x: 16 + wr / 2, y: Math.min(reg.H, (reg.dk ?? reg.H) + 6) - hr / 2 - 8 - m * .2, r: -4, s: hr / this.BH };
   },
 
   /* placing */
@@ -3056,6 +3177,7 @@ const Reading = {
   placeRest(dur = 700) { const R = this.R, n = R.order.length; R.order.forEach((c, k) => { c.el.style.zIndex = 5 + k; c.el.classList.add('rest'); this.place(c, this.restPoint(k, n), dur, Math.min(k * 3, 250)); }); },
   relayout(dur = 500) {
     const R = this.R; if (!R || !R.built) return;
+    this.fitDock();
     this.layoutAll();
     const mode = (R.phase === 'reveal' || R.phase === 'read') ? 'read' : 'draw';
     this.positionSlots(mode, dur);
@@ -3064,17 +3186,130 @@ const Reading = {
   },
 
   /* slots, labels, lines, altar ring */
-  labelText(i) {
+  labelText(i, long) {
     const all = this.allPositions(), p = all[i], R = this.R;
-    let t = i < R.positions.length ? `${i + 1} · ${p.short || p.name}` : p.name;
+    let t = i < R.positions.length ? `${i + 1} · ${placeName(i + 1, long ? p.name : p.short || p.name)}` : p.name;
     if (R.spread.dyn === 'open' && i < R.positions.length) t = `${i + 1}`;
-    all.forEach((q, j) => { if (j > i && q.lab === 'none' && q.x === p.x && q.y === p.y) t += `\n${j + 1} · ${q.name}`; });
+    all.forEach((q, j) => { if (j > i && q.lab === 'none' && q.x === p.x && q.y === p.y) t += `\n${j + 1} · ${placeName(j + 1, q.name)}`; });
     return t;
+  },
+  /* the places a label speaks for: its own, and any laid on the same spot without a label (the Crossing) */
+  labelGroup(i) { const all = this.allPositions(), p = all[i]; return all.map((q, j) => j).filter(j => j === i || (all[j].lab === 'none' && all[j].x === p.x && all[j].y === p.y)); },
+  /* every way to set a label in lines: words stay whole, and a break at ' · ' takes the dot with it */
+  labelSets(text, maxLines) {
+    const paras = text.split('\n').map(s => { const u = [], sep = []; s.split(' · ').forEach(part => part.split(/\s+/).filter(Boolean).forEach((w, j) => { if (u.length) sep.push(j ? ' ' : ' · '); u.push(w); })); return { u, sep }; });
+    const ways = ({ u, sep }) => {
+      const n = u.length, join = (a, b) => u.slice(a, b).reduce((s, w, k) => k ? s + sep[a + k - 1] + w : w, ''), out = [[join(0, n)]];
+      for (let a = 1; a < n; a++) out.push([join(0, a), join(a, n)]);
+      for (let a = 1; a < n; a++) for (let b = a + 1; b < n; b++) out.push([join(0, a), join(a, b), join(b, n)]);
+      return out.filter(l => l.slice(0, -1).every(t => !/(^|\s)(the|a|an|of|&|and|to|in|my|your|for|with|what|who)$/i.test(t)));
+    };
+    let sets = [[]];
+    paras.forEach(p => { const next = []; sets.forEach(s => ways(p).forEach(l => { if (s.length + l.length <= maxLines) next.push(s.concat(l)); })); sets = next; });
+    return sets;
+  },
+  /* each label tries the room around its card (below first, then beside, then above), in one to three lines, and
+     never over another card, another label, the rest of the deck or the edge; all of them share the largest size
+     at which every one finds room. Where a spread is so crowded that none is left, each takes the spot that covers least */
+  placeLabels(mode, L, dur, filled) {
+    const R = this.R, all = this.allPositions(), els = $$('#labels .slot-label');
+    LabZoom.hide(true);
+    const on = el => { const i = +el.dataset.i; return mode === 'read' && (i < R.positions.length || filled.has(i)); };
+    els.forEach(el => { const v = on(el); el._was = el.classList.contains('on'); el.classList.toggle('on', v); el.tabIndex = v ? 0 : -1; el.style.opacity = v ? 1 : 0; if (!v) el.style.transition = 'opacity .4s'; });
+    const shown = els.filter(el => el.classList.contains('on')); if (!shown.length || !L || !L.pts.length) return;
+    if (document.fonts && document.fonts.status !== 'loaded' && !this._fontWait) {
+      this._fontWait = true; document.fonts.ready.then(() => { this._fontWait = false; const Q = this.R; if (Q && Q.built && (Q.phase === 'read' || Q.phase === 'reveal')) this.positionSlots('read', 0); });
+    }
+    const reg = this.reg || this.regions(), tb = $('#table'), tt = tb.getBoundingClientRect().top;
+    const bot = Math.min(reg.H, this.dockTop(tt, reg.H)) - 3;
+    const lim = { l: 4, r: reg.W - 4, t: Math.max(2, reg.read.y - 12), b: bot };
+    const rect = (x, y, w, h) => ({ l: x - w / 2, r: x + w / 2, t: y - h / 2, b: y + h / 2 });
+    const cards = all.map((p, j) => { const q = L.pts[j]; if (!q) return null; const turned = Math.abs(Math.round(q.r || 0)) % 180 === 90; return rect(q.x, q.y, turned ? L.h : L.w, turned ? L.w : L.h); });
+    const walls = [];
+    if (R.order.length) { const a = this.restPoint(0, R.order.length), w = this.B * a.s, h = this.BH * a.s; walls.push({ l: a.x - w / 2 - 10, r: a.x + w / 2 + 10, t: a.y - h / 2 - 14, b: a.y + h / 2 + 8 }); }
+    const ff = getComputedStyle(shown[0]).fontFamily, cx = this._mc || (this._mc = document.createElement('canvas').getContext('2d')), mm = this._mm || (this._mm = new Map());
+    const meas = (t, f) => { const k = f + '|' + ff + '|' + t; let v = mm.get(k); if (v == null) { cx.font = `${f}px ${ff}`; v = Math.ceil(cx.measureText(t).width + t.length * f * .012) + 3; mm.set(k, v); } return v; };
+    const mid = L.box ? L.box.x + L.box.w / 2 : reg.W / 2;
+    const items = shown.map(el => {
+      const i = +el.dataset.i, p = all[i], grp = this.labelGroup(i);
+      const own = grp.map(j => cards[j]).filter(Boolean).reduce((a, b) => ({ l: Math.min(a.l, b.l), r: Math.max(a.r, b.r), t: Math.min(a.t, b.t), b: Math.max(a.b, b.b) }));
+      const texts = [this.labelText(i, true)], short = this.labelText(i); if (short !== texts[0]) texts.push(short);
+      const n = texts[0].split('\n').length, sets = texts.map(t => this.labelSets(t, n + 2).map(s => ({ s, k: 0 })));
+      const out = (own.l + own.r) / 2 < mid ? 'l' : 'r', inn = out === 'l' ? 'r' : 'l';
+      const sides = p.lab === 'l' || p.lab === 'r' ? [[p.lab, 0]] : [['b', 0], [out, 2], [inn, 3], ['t', 4]];
+      return { el, i, grp, own, n, sets: sets[0], long: sets[0], short: sets[sets.length - 1], sides };
+    });
+    const hits = (a, b, pad) => a.l < b.r + pad && b.l < a.r + pad && a.t < b.b + pad && b.t < a.b + pad;
+    const area = (a, b) => Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l)) * Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
+    const xo = (a, b) => Math.min(a.r, b.r) - Math.max(a.l, b.l) > 0, yo = (a, b) => Math.min(a.b, b.b) - Math.max(a.t, b.t) > 0;
+    /* the spots a label could take at size f, ignoring the other labels, best first; loose: also the crowded ones, at a price */
+    const spots = (it, f, loose) => {
+      const lh = Math.round(f * 1.08 + 1), o = it.own, mx = (o.l + o.r) / 2, my = (o.t + o.b) / 2, gy = Math.round(f * .2) + 2, gx = 8, out = [];
+      for (const [side, sc] of it.sides) for (const { s, k } of it.sets) {
+        let cost = sc + (s.length - it.n) * 1.3 + k * 1.1;
+        const w = Math.max(...s.map(t => meas(t, f))), h = s.length * lh;
+        let x = side === 'l' ? o.l - gx - w : side === 'r' ? o.r + gx : mx - w / 2;
+        const y = side === 'b' ? o.b + gy : side === 't' ? o.t - gy - h : my - h / 2;
+        if (side === 'b' || side === 't') x = clamp(x, lim.l, Math.max(lim.l, lim.r - w)); /* slid in from an edge, still under its card */
+        const b = { l: x, r: x + w, t: y, b: y + h };
+        if (b.l < lim.l - .5 || b.r > lim.r + .5 || b.t < lim.t || b.b > lim.b) { if (!loose) continue; cost += 40 + (area(b, b) - area(b, lim)) / 8; }
+        let bad = false;
+        for (let j = 0; j < cards.length; j++) {
+          const r = cards[j]; if (!r || it.grp.includes(j)) continue;
+          if (hits(b, r, 2)) { if (!loose) { bad = true; break; } cost += 20 + area(b, r) / 4; continue; }
+          /* never where it would seem to be another card's name: hanging just under the card above, or nearer a card beside */
+          if (side === 't' && xo(b, r) && r.b <= b.t + 1 && b.t - r.b < 46) cost += 6;
+          if ((side === 'l' || side === 'r') && yo(b, r)) { const d = side === 'l' ? b.l - r.r : r.l - b.r; if (d >= -1 && d < gx + 7) cost += 4; }
+        }
+        if (bad) continue;
+        for (const r of walls) if (hits(b, r, 2)) { if (!loose) { bad = true; break; } cost += 10 + area(b, r) / 6; }
+        if (bad) continue;
+        out.push({ cost, side, s, b, lh });
+      }
+      return out.sort((a, b) => a.cost - b.cost);
+    };
+    /* the labels with the fewest ways to go choose first, each taking its best spot that no label before it covers;
+       a label left without room chooses first on the next try */
+    const lay = (f, loose) => {
+      const opts = items.map(it => spots(it, f, loose)); if (opts.some(o => !o.length)) return null;
+      const ways = opts.map(o => new Set(o.map(c => c.side)).size);
+      let order = items.map((it, k) => k).sort((a, b) => ways[a] - ways[b] || opts[a].length - opts[b].length || a - b);
+      for (let round = 0; round <= items.length + 1; round++) {
+        const got = [], taken = []; let stuck = -1;
+        for (const k of order) {
+          let c = opts[k].find(c => !taken.some(t => hits(c.b, t, 4)));
+          if (!c && loose && round === items.length + 1) c = opts[k].map(c => ({ c, v: c.cost + taken.reduce((a, t) => a + (hits(c.b, t, 4) ? 30 + area(c.b, t) / 4 : 0), 0) })).sort((a, b) => a.v - b.v)[0].c;
+          if (!c) { stuck = k; break; }
+          got[k] = c; taken.push(c.b);
+        }
+        if (stuck < 0) return got;
+        order = [stuck, ...order.filter(k => k !== stuck)];
+      }
+      return null;
+    };
+    const big = isLand() ? 18 : innerWidth > 980 ? 21 : 19.5, small = 15;
+    const run = () => { for (let f = big; f >= small; f -= .5) { const got = lay(f, false); if (got) return { f, got }; } return null; };
+    /* one spread speaks one way: every name in full ("January 2027"), or every name short ("Jan") where that lets them be larger */
+    const use = k => items.forEach(it => { it.sets = it[k]; });
+    let pick = run();
+    if (items.some(it => it.short !== it.long)) { use('short'); const ps = run(); if (ps && (!pick || ps.f > pick.f)) pick = ps; else if (pick) use('long'); }
+    if (!pick) pick = { f: small, got: lay(small, true) };
+    this.labRoom = pick.f;
+    items.forEach((it, k) => {
+      const c = pick.got[k], el = it.el;
+      el.innerHTML = c.s.map(t => `<b>${esc(t)}</b>`).join('');
+      el.setAttribute('aria-label', this.labelText(it.i, true).replace(/\n/g, ', ') + ' — show larger');
+      const py = Math.max(4, Math.ceil((32 - (c.b.b - c.b.t)) / 2)), px = 3;
+      Object.assign(el.style, { width: Math.ceil(c.b.r - c.b.l) + 2 * px + 'px', padding: `${py}px ${px}px`, marginLeft: '0px', fontSize: pick.f + 'px', lineHeight: c.lh + 'px', textAlign: c.side === 'l' ? 'right' : c.side === 'r' ? 'left' : 'center' });
+      el.style.transition = dur && el._was ? `transform ${dur}ms var(--ease), opacity .6s` : 'opacity .6s';
+      el.style.transform = `translate(${(c.b.l - px).toFixed(1)}px,${(c.b.t - py).toFixed(1)}px)`;
+      el.dataset.side = c.side;
+    });
   },
   renderSlots() {
     const all = this.allPositions(), B = this.B, BH = this.BH, cr = cardRadius(this.R.deck, B);
     $('#slots').innerHTML = all.map((p, i) => `<div class="slot" data-i="${i}" style="width:${B}px;height:${BH}px;--cr:${cr}"><span class="num">${i < this.R.positions.length ? (this.R.spread.dyn === 'open' ? '' : i + 1) : '✦'}</span></div>`).join('');
-    $('#labels').innerHTML = all.map((p, i) => p.lab === 'none' ? '' : `<div class="slot-label${p.lab === 'l' ? ' side-l' : p.lab === 'r' ? ' side-r' : ''}" data-i="${i}">${this.labelText(i).split('\n').map(s => `<b>${esc(s)}</b>`).join('')}</div>`).join('');
+    $('#labels').innerHTML = all.map((p, i) => p.lab === 'none' ? '' : `<div class="slot-label" role="button" tabindex="-1" data-i="${i}">${this.labelText(i).split('\n').map(s => `<b>${esc(s)}</b>`).join('')}</div>`).join('');
     const lines = (this.R.spread.lines || []);
     $('#spreadLines').innerHTML = lines.map(([a, b]) => `<line data-a="${a}" data-b="${b}"/>`).join('');
   },
@@ -3090,15 +3325,7 @@ const Reading = {
       el.classList.toggle('next', i === nextI && R.phase === 'draw');
       el.style.opacity = (i >= R.positions.length && !filled.has(i)) ? 0 : '';
     });
-    $$('#labels .slot-label').forEach(el => {
-      const i = +el.dataset.i, p = L.pts[i], pos = all[i]; if (!p) return;
-      let x = p.x, y = p.y + L.h / 2 + 5;
-      if (pos.lab === 'l') { x = p.x - L.w / 2 - 12; y = p.y - 8; } else if (pos.lab === 'r') { x = p.x + L.w / 2 + 12; y = p.y - 8; }
-      else { const lw = Math.round(clamp(L.w * (R.spread.gx || 1.22) - 2, 56, 150)); el.style.width = lw + 'px'; el.style.marginLeft = -lw / 2 + 'px'; el.classList.toggle('tight', lw < 124); }
-      el.style.transition = dur ? `transform ${dur}ms var(--ease), opacity .6s` : 'none';
-      el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-      el.style.opacity = mode === 'read' && (i < R.positions.length || filled.has(i)) ? 1 : 0;
-    });
+    this.placeLabels(mode, L, dur, filled);
     const svg = $('#spreadLines'); svg.style.transition = 'opacity .3s'; svg.style.opacity = 0;
     clearTimeout(this._lt); this._lt = setTimeout(() => {
       $$('line', svg).forEach(l => { const a = L.pts[+l.dataset.a], b = L.pts[+l.dataset.b]; if (!a || !b) return; l.setAttribute('x1', a.x); l.setAttribute('y1', a.y); l.setAttribute('x2', b.x); l.setAttribute('y2', b.y); });
@@ -3262,10 +3489,23 @@ const Reading = {
     Sound.spread();
     this.positionSlots('draw', 400); this.dockDraw();
   },
+  /* shuffle again: the cards drawn so far go back into the deck, each at a place of chance; a card that leapt out stays */
   async regather() {
-    const R = this.R; if (this.busy || !R) return; this.unlift();
+    const R = this.R; if (this.busy || this.revealing || !R || (R.phase !== 'draw' && R.phase !== 'reveal')) return;
+    if (R.phase === 'reveal' && this.slotted().some(c => c.revealed)) return;
+    const back = R.spreadCards.filter(Boolean);
+    if (back.length && !(await Modal.ask('Shuffle again?', `The card${back.length > 1 ? 's' : ''} you have drawn will go back into the deck.${R.extras.length ? ' The card that leapt out stays with you.' : ''}`, 'Shuffle again', 'Keep my cards'))) return;
+    if (this.R !== R || this.busy || (R.phase !== 'draw' && R.phase !== 'reveal')) return;
+    this.unlift(); clearTimeout(this._tr);
     if (R.piles) { R.order = R.piles[2].concat(R.piles[1], R.piles[0]); R.piles = null; }
-    R.phase = 'shuffle'; this.placeFormation(600, 2); this.positionSlots('draw', 300); this.dockShuffle(); Sound.slide();
+    back.forEach(c => { c.slotted = false; c.revealed = false; c.el.classList.remove('revealed', 'glow', 'reversed', 'rev-mark', 'rest'); c.el.querySelectorAll('.pos-badge').forEach(b => b.remove()); R.order.splice(randInt(R.order.length + 1), 0, c); });
+    R.order.forEach(c => c.el.classList.remove('rest'));
+    R.spreadCards = [];
+    if (R.spread.dyn === 'open') { R.positions = spreadPositions(R.spread, 1); R.extras.forEach((e, k) => Object.assign(e.pos, this.extraXY(k))); }
+    R.phase = 'shuffle'; $('#view-table').classList.remove('reveal-phase', 'read-phase');
+    this.layoutAll(); this.renderSlots(); this.positionSlots('draw', 450);
+    this.slotted().forEach(c => this.placeSlotted(c, 'draw', 600));
+    this.placeFormation(600, 2); this.dockShuffle(); Sound.slide();
   },
   openMax() { return Math.min(24, this.R.deck.cards.length - this.R.extras.length); },
   removeFromDeck(c) { const R = this.R; R.order = R.order.filter(x => x !== c); if (R.piles) R.piles = R.piles.map(p => p.filter(x => x !== c)); },
@@ -3427,14 +3667,13 @@ const Reading = {
   /* ---------- reveal & read ---------- */
   toReveal() {
     const R = this.R; R.phase = 'reveal'; this.unlift(); $('#view-table').classList.add('reveal-phase');
-    this.layoutAll(); this.positionSlots('read', 900);
+    this.dockReveal(); this.layoutAll(); this.positionSlots('read', 900);
     this.slotted().forEach((c, k) => this.placeSlotted(c, 'read', 900, k * 40));
     this.placeRest(800);
-    this.dockReveal();
   },
   dockReveal() {
     const some = this.slotted().some(x => x.revealed);
-    this.setDock(`<span class="hint">${some ? 'Tap a turned card to look closer' : 'Turn each card over when you are ready'}</span><button class="btn primary" data-act="revealAll">${ICON.flip} ${some ? 'Reveal the rest' : 'Reveal all'}</button>`);
+    this.setDock(`<span class="hint">${some ? 'Tap a turned card to look closer' : 'Turn each card over when you are ready'}</span><button class="btn primary" data-act="revealAll">${ICON.flip} ${some ? 'Reveal the rest' : 'Reveal all'}</button>${some ? '' : `<button class="btn ghost ico1" data-act="regather" title="Put the cards back and shuffle again" aria-label="Shuffle again">${ICON.shuffle}<span class="bl">Shuffle again</span></button>`}`);
   },
   reveal(c) {
     const R = this.R; if (!R || c.revealed || (R.phase !== 'reveal' && R.phase !== 'read')) return;
@@ -3488,7 +3727,7 @@ const Reading = {
     const R = this.R;
     return this.slotted().map(c => {
       const i = this.slotIndex(c), pos = this.allPositions()[i], extra = i >= R.positions.length;
-      return { deck: R.deck, card: c.card, rev: R.reversals && !!c.rev, artIdx: c.artIdx, intent: R.intent, pos: { label: extra ? pos.name : (R.spread.dyn === 'open' ? `Card ${i + 1}` : `${i + 1} · ${pos.name}`), q: pos.q } };
+      return { deck: R.deck, card: c.card, rev: R.reversals && !!c.rev, artIdx: c.artIdx, intent: R.intent, pos: { label: extra ? pos.name : (R.spread.dyn === 'open' ? `Card ${i + 1}` : `${i + 1} · ${placeName(i + 1, pos.name)}`), q: pos.q } };
     });
   },
   /* only the cards already face up: the others keep their secret until they are turned on the table */
@@ -3539,6 +3778,35 @@ const Reading = {
     const inner = $('#dockInner'); inner.innerHTML = html; inner.className = 'dock-inner' + (cls ? ' ' + cls : '');
     let hint = $('#dockHint'); if (!hint) { hint = document.createElement('div'); hint.id = 'dockHint'; hint.className = 'dock-hint'; hint.setAttribute('aria-hidden', 'true'); inner.before(hint); }
     const h = inner.querySelector('.hint'); hint.innerHTML = h ? h.innerHTML : ''; /* on phones the hint sits above the bar */
+    this.fitDock(); this.syncBack();
+  },
+  dockTop(tt, H) {
+    let b = Infinity;
+    for (const s of ['#dockHint', '#dockInner']) { const e = $(s); if (!e || !e.offsetHeight || (s === '#dockHint' && !e.textContent.trim())) continue; const t = e.getBoundingClientRect().top - tt; if (t > H * .45) b = Math.min(b, t); }
+    return b;
+  },
+  /* the buttons keep to one line if they can, so the bar covers little of the cards: first "shuffle again" shows only its sign,
+     then the words grow a little smaller, then "draw for me" shows only its sign too; only then do they wrap onto a second line.
+     Nothing slips out of sight past the edge of the bar. */
+  fitDock() {
+    const inner = $('#dockInner'); if (!inner) return;
+    const steps = ['tight', 'tighter', 'tightest', 'wrap'];
+    inner.classList.remove(...steps); if (!inner.offsetWidth) return;
+    const out = () => { const r = inner.getBoundingClientRect(); /* a glow or ring around a button may spill over; a button itself may not */
+      return $$('button, .seg', inner).some(b => { const q = b.getBoundingClientRect(); return q.width && (q.left < r.left - 1 || q.right > r.right + 1); }); };
+    for (const k of steps) { if (!out()) break; inner.classList.add(k); }
+  },
+  /* the way back to the intention, at the top left of the table, until the cards are turned and read */
+  syncBack() { const R = this.R, t = $('#table'); if (t) t.classList.toggle('can-back', !!R && R.phase !== 'read'); },
+  async backToIntent() {
+    const R = this.R; if (!R) return;
+    const n = R.spreadCards.filter(Boolean).length + R.extras.length, home = R.daily;
+    if (n && !(await Modal.ask(home ? 'Leave the table?' : 'Back to your intention?', `The card${n > 1 ? 's' : ''} on the table will go back into the deck${home ? '' : ', and you can change your intention, the spread or the way of drawing'}.`, home ? 'Leave' : 'Go back', 'Stay here'))) return;
+    if (this.R !== R) return;
+    this.holding = false;
+    if (!home) { Setup.intent = R.intent; Setup.step = 2; }
+    this.clearTable(); $('#table').classList.remove('can-back'); Sound.tap();
+    location.replace(home ? '#/' : '#/read');
   },
   dockShuffle() {
     const m = this.shufMethod, R = this.R;
@@ -3557,9 +3825,9 @@ const Reading = {
     else hint = need === 1 ? 'Choose the card that calls to you' : `Choose card <b>${got + 1}</b> of <b>${need}</b>`;
     const touch = matchMedia('(hover: none)').matches && (R.draw === 'fan' || R.draw === 'ribbon' || R.draw === 'scatter');
     this.setDock(`<span class="hint">${hint}${touch && !got ? ' · tap once to lift, again to take' : ''}</span>
-      ${R.draw === 'top' ? `<button class="btn primary" data-act="top">${ICON.top} Draw from the top</button>` : `<button class="btn" data-act="random" title="Let the deck choose">${ICON.sparkle} Draw for me</button>`}
+      ${R.draw === 'top' ? `<button class="btn primary" data-act="top">${ICON.top} Draw from the top</button>` : `<button class="btn ico2" data-act="random" title="Let the deck choose" aria-label="Draw for me">${ICON.sparkle}<span class="bl">Draw for me</span></button>`}
       ${open && got ? `<button class="btn primary" data-act="doneOpen">Turn them over ›</button>` : ''}
-      ${!got ? `<button class="btn ghost" data-act="regather">${ICON.shuffle} Shuffle again</button>` : ''}`);
+      <button class="btn ghost ico1" data-act="regather" title="Put the cards back and shuffle again" aria-label="Shuffle again">${ICON.shuffle}<span class="bl">Shuffle again</span></button>`);
   },
   dockRead() {
     this.setDock(`<span class="hint">Touch a card to hold it in 3D</span>
@@ -3571,6 +3839,10 @@ const Reading = {
   cardOf(el) { const t = el && el.closest && el.closest('.tcard'); return t && this.R ? this.R.cards[+t.dataset.i] : null; },
   bindOnce() {
     if (this.bound) return; this.bound = true;
+    LabZoom.bind();
+    const tb = document.createElement('button'); tb.type = 'button'; tb.id = 'tBack'; tb.className = 't-back'; tb.title = 'Back to your intention';
+    tb.setAttribute('aria-label', 'Back to your intention'); tb.innerHTML = `${ICON.prev}<span>Back</span>`; tb.onclick = () => this.backToIntent();
+    $('#table').append(tb);
     const host = $('#cards'), dock = $('#dock');
     host.addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !this.ptr) this.hoverAt(e.clientX, e.clientY); });
     host.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !this.ptr) this.hoverAt(null); });
@@ -5100,7 +5372,7 @@ const AI = {
   },
   fromEntry(e) {
     const d = Decks.get(e.deckId), sp = SPREADS.find(s => s.id === e.spreadId);
-    const items = e.items.map((it, k) => ({ label: it.kind === 'spread' ? `${it.slot + 1} · ${it.posName}` : it.posName, q: it.posQ, rev: it.rev, card: (d && d.cards.find(c => c.id === it.cardId)) || { name: it.name } }));
+    const items = e.items.map((it, k) => ({ label: it.kind === 'spread' ? `${it.slot + 1} · ${placeName(it.slot + 1, it.posName)}` : it.posName, q: it.posQ, rev: it.rev, card: (d && d.cards.find(c => c.id === it.cardId)) || { name: it.name } }));
     return { deckName: e.deckName, deckType: e.deckType, deckDesc: d && d.description, spreadName: e.spreadName, spreadDesc: sp && e.spreadName !== 'A card for today' ? (sp.long || sp.desc) : '', intent: e.intent, at: e.at, moon: e.moon, reversals: e.reversals, items };
   },
   copyText(o) {
@@ -5239,7 +5511,7 @@ Views.journal = {
     const m = Modal.open({
       title: e.spreadName, sub: `${esc(fmtDate(e.at))} · ${esc(e.deckName)}${e.moon ? ' · ' + esc(e.moon) : ''}`, cls: 'mid',
       body: `${e.intent ? `<div class="p-intent">“${esc(e.intent)}”</div>` : ''}
-        <ul class="r-list">${e.items.map((it, k) => `<li class="r-item" data-k="${k}" tabindex="0"><span class="n">${it.kind === 'spread' ? it.slot + 1 : '✦'}</span><div><div class="pl">${esc(it.posName)}</div><div class="cn">${esc(it.name)}${it.rev ? ' <small>reversed</small>' : ''}</div></div></li>`).join('')}</ul>
+        <ul class="r-list">${e.items.map((it, k) => `<li class="r-item" data-k="${k}" tabindex="0"><span class="n">${it.kind === 'spread' ? it.slot + 1 : '✦'}</span><div><div class="pl">${esc(it.kind === 'spread' ? placeName(it.slot + 1, it.posName) : it.posName)}</div><div class="cn">${esc(it.name)}${it.rev ? ' <small>reversed</small>' : ''}</div></div></li>`).join('')}</ul>
         ${e.reflection ? `<div class="reflect-box"><div class="md">${md(e.reflection)}</div></div>` : ''}
         <div class="field" style="margin-top:16px"><label>Your notes</label><textarea class="input" id="jNotes" rows="4" placeholder="What did this reading stir in you? What happened afterwards?">${esc(e.notes || '')}</textarea></div>`,
       actions: [
@@ -5252,7 +5524,7 @@ Views.journal = {
     m.body.onclick = ev => {
       const li = ev.target.closest('.r-item'); if (!li) return;
       const d = Decks.get(e.deckId); if (!d) { toast('That deck isn’t in this browser any more.'); return; }
-      const list = e.items.map(it => ({ it, card: d.cards.find(c => c.id === it.cardId) })).filter(x => x.card).map(({ it, card }) => ({ deck: d, card, rev: it.rev, artIdx: it.artIdx ?? undefined, intent: e.intent, pos: { label: it.kind === 'spread' ? `${it.slot + 1} · ${it.posName}` : it.posName, q: it.posQ } }));
+      const list = e.items.map(it => ({ it, card: d.cards.find(c => c.id === it.cardId) })).filter(x => x.card).map(({ it, card }) => ({ deck: d, card, rev: it.rev, artIdx: it.artIdx ?? undefined, intent: e.intent, pos: { label: it.kind === 'spread' ? `${it.slot + 1} · ${placeName(it.slot + 1, it.posName)}` : it.posName, q: it.posQ } }));
       const k = list.findIndex(x => x.card.id === e.items[+li.dataset.k].cardId); Viewer.open(list, Math.max(0, k));
     };
   },

@@ -21,15 +21,21 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
   - *Rider–Waite–Smith (1909)*: the original artwork, public domain in many countries.
 
   Every deck you make or publish appears here too.
-- **Write an intention** or question, or leave it open.
+- **Write an intention** or question. It is optional: leaving it open and simply drawing is just as good.
 - **Choose a spread** from 20, grouped as Simple, Classic, Earth & Moon, Deep journeys, Heart & choice, and Free. They include Past · Present · Future, the Celtic Cross, the Horseshoe, the Four Directions, the Five Elements, the moon spreads, the Wheel of the Year, the Year Ahead, the Twelve Houses, the energy centres, the Tree of Life, the Relationship Mirror, Two Paths and the Open Table.
-- **Shuffle your way**: riffle, overhand, wash the cards across the cloth, and cut. Optional extras:
-  - reversals;
-  - "jumpers" that leap out of the deck;
-  - a breathing moment before you begin.
+- **Shuffle your way**: riffle, overhand, wash the cards across the cloth, and cut. Optional extras, each explained under its switch:
+  - **Reversals**: cards may land upside down.
+  - **Jumping cards**: each time you shuffle there is a small chance (one in seven) that a card leaps out of the deck. It joins your reading as an extra card, "a message that wants to be seen". It happens at most once a reading.
+  - **Breathe first**: a few slow breaths before the table. A circle grows as you breathe in and fades as you breathe out.
 - **Draw your way**: from a **fan**, a **ribbon**, a **scatter**, the **top of the deck**, or **three piles**. Or press *Draw for me*.
   - With a mouse, the card under the pointer rises to the front, and a click takes that card. A double click takes one card, not two.
   - Once the spread is laid, a card glows a little under the pointer, ready to be turned or held.
+- **Change your mind** before the cards are turned:
+  - *Shuffle again* puts the cards you have drawn back into the deck. On a small phone it is the round shuffle sign at the end of the bar at the bottom.
+  - **Back**, at the top left of the table, returns to your intention. There you can change the intention, the spread or the way of drawing.
+
+  Both ask first if cards are already on the table.
+- **Read the places.** The name of each place in a spread is written in full next to its card. Hover over a name, tap it, or reach it with Tab to see it written large with its question, and its card lights up. A second tap or Escape puts it away.
 - **Turn the cards over** one by one or all at once. A card you have turned can be held in 3D straight away, before the others are turned.
 - **Listen.** The sounds are soft and made in the app:
   - paper and cloth for the cards;
