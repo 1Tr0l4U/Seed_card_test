@@ -2322,12 +2322,13 @@ const S = Object.assign({
 const saveSettings = () => store.set('settings', S);
 
 /* ---------- Sound: everything is synthesised, no audio files ----------
-   paper and cloth for the cards, a soft wooden tick under the finger, small glass bells and a singing bowl for the
+   paper and cloth for the cards, a kalimba under the finger, small glass bells and a singing bowl for the
    moments that matter; every note in one key (F major pentatonic, the bowl's F), all of it in one small warm room */
 const Sound = (() => {
-  let ctx = null, master = null, room = null, restT = 0, lastNote = -1, step = 0, stepAt = 0, tapAt = 0;
+  let ctx = null, master = null, room = null, restT = 0, lastNote = -1, step = 0, stepAt = 0, tapAt = 0, walk = -1, walkAt = 0;
   const bufs = {}, api = { last: 0 };
   const SCALE = [523.25, 587.33, 698.46, 783.99, 880, 1046.5, 1174.66, 1396.91]; /* C5 D5 F5 G5 A5 C6 D6 F6 */
+  const WALK = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1]; /* the buttons' tune: up the scale to C6 and back down */
   const rp = w => (Math.random() * 2 - 1) * w; /* a little to the left or the right */
   function ac() {
     if (!S.sound) return null;
@@ -2409,7 +2410,7 @@ const Sound = (() => {
   const wake = () => { const c = ac(); if (!c || wake.ok) return; try { const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch (e) { } wake.ok = c.state === 'running'; };
   ['pointerdown', 'touchend', 'keydown'].forEach(t => addEventListener(t, wake, { capture: true, passive: true }));
   document.addEventListener('visibilitychange', () => { if (document.hidden && ctx && ctx.state === 'running') ctx.suspend().catch(() => { }); });
-  /* a button with no sound of its own answers the finger with a soft wooden tick */
+  /* a button with no sound of its own answers the finger with the next kalimba note */
   addEventListener('click', e => {
     if (!S.sound || !e.isTrusted || performance.now() - api.last < 80) return;
     const b = e.target.closest && e.target.closest('button,a[href],[role="button"],summary,label.toggle');
@@ -2417,7 +2418,8 @@ const Sound = (() => {
   });
   return Object.assign(api, {
     setVolume(v) { S.volume = v; if (master) master.gain.setTargetAtTime(v, ctx.currentTime, .03); saveSettings(); },
-    click() { const f = 1180 * (1 + rp(.03)); tone({ f, dur: .045, g: .045, a: .0015, wet: .05, bend: .22 }); tone({ f: f * 2.46, dur: .018, g: .011, a: .001, wet: 0 }); hiss({ dur: .014, f: 4200, q: 1, g: .028, a: .001, wet: 0 }); },
+    /* each press plays the next note, up the scale and back down, so pressing on plays a small tune; after five quiet seconds it starts again at the bottom */
+    click() { const now = performance.now(); if (now - walkAt > 5000) walk = -1; walkAt = now; walk = (walk + 1) % WALK.length; pluck(SCALE[WALK[walk]], { g: .019, dur: .6, wet: .2 }); },
     tap() { const now = performance.now(); if (now - tapAt < 90) return; tapAt = now; pluck(note(2, 6), { g: .032 }); },
     lift() { hiss({ dur: .08, f: 1500, f2: 3000, q: .9, g: .45, a: .012, wet: .04, pan: rp(.2) }); },
     drop() { const p = rp(.2); hiss({ dur: .06, type: 'lowpass', f: 2400, q: .5, g: .36, a: .003, wet: .03, pan: p }); tone({ f: 130 + Math.random() * 40, dur: .07, g: .03, a: .002, wet: 0, pan: p }); },

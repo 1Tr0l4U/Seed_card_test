@@ -42,7 +42,7 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
 - **Turn the cards over** one by one or all at once. A card you have turned can be held in 3D straight away, before the others are turned.
 - **Listen.** The sounds are soft and made in the app:
   - paper and cloth for the cards;
-  - a light wooden tick under your finger;
+  - a kalimba under your finger: each button plays the next note, up the scale and back down, so pressing on plays a little tune (after a few quiet seconds it starts again at the bottom);
   - a small bell as each card turns over, rising note by note, so a spread becomes a little tune;
   - a singing bowl for the breath before you begin, and again when the reading opens.
 
