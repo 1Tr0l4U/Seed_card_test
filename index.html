@@ -1665,7 +1665,12 @@ const Pos = (x, y, name, q, more = {}) => ({ x, y, name, q, ...more });
 const ring = (n, rx, ry, start = -90, dir = 1) => Array.from({ length: n }, (_, i) => { const a = (start + dir * i * 360 / n) * Math.PI / 180; return [Math.round(rx * Math.cos(a) * 1000) / 1000, Math.round(ry * Math.sin(a) * 1000) / 1000]; });
 const ringLines = (n, off = 0) => Array.from({ length: n }, (_, i) => [off + i, off + (i + 1) % n]);
 
-const SPREADS = [
+const SPREADS = [ /* the Open Table first, then the spreads with fixed places */
+  {
+    id: 'open', name: 'Open Table', cat: 'free', desc: 'Draw as many cards as you like, with no fixed positions.',
+    long: 'No positions, no rules: draw until it feels complete, then read the cards as a conversation. Intuitive readers often love this way of working — notice colours, gestures, repeated symbols and how the cards seem to look at each other.',
+    dyn: 'open', pos: [],
+  },
   {
     id: 'one', name: 'One Card', cat: 'simple', desc: 'A single card — a daily message, a theme to carry, a quiet answer.',
     long: 'The simplest spread is also one of the deepest. One card has no other cards to lean on, so you meet it fully: its image, its feeling, the first word that comes to you. Many readers draw one card each morning and return to it in the evening.',
@@ -1788,11 +1793,6 @@ const SPREADS = [
     long: 'The cards will not choose for you — they show the texture of each path so your own knowing can speak. Name the two paths in your intention before you draw.',
     gx: 1.22, lines: [[0, 1], [1, 2], [0, 3], [3, 4]],
     pos: [Pos(0, 1.05, 'Where I Stand', 'Where am I as I face this choice?'), Pos(-1.25, .1, 'Path A', 'What is the heart of the first path?'), Pos(-1.25, -1, 'A Leads To', 'Where might it lead?'), Pos(1.25, .1, 'Path B', 'What is the heart of the second path?'), Pos(1.25, -1, 'B Leads To', 'Where might it lead?'), Pos(0, -.45, 'Inner Compass', 'What will help me choose?')],
-  },
-  {
-    id: 'open', name: 'Open Table', cat: 'free', desc: 'Draw as many cards as you like, with no fixed positions.',
-    long: 'No positions, no rules: draw until it feels complete, then read the cards as a conversation. Intuitive readers often love this way of working — notice colours, gestures, repeated symbols and how the cards seem to look at each other.',
-    dyn: 'open', pos: [],
   },
 ];
 
@@ -2878,7 +2878,7 @@ const Setup = {
   step: 0, cat: 'all', intent: '',
   save() { store.set('setup', this.st); },
   deck() { return Decks.get(this.st.deckId) || Decks.builtin[0]; },
-  spread() { return SPREADS.find(s => s.id === this.st.spreadId) || SPREADS[1]; },
+  spread() { return SPREADS.find(s => s.id === this.st.spreadId) || SPREADS.find(s => s.id === 'three-ppf'); },
 };
 function deckTileHTML(d, sel) {
   const n = d.cards.length, cr = cardRadius(d, 96);
@@ -3046,7 +3046,7 @@ const Reading = {
 
   daily() {
     const deck = Decks.get(S.defaultDeck) || Decks.builtin[0];
-    this.start({ deck, spread: SPREADS[0], intent: '', draw: 'fan', reversals: deck.reversals && Setup.st.reversals !== false, jumpers: false, breath: false, daily: true });
+    this.start({ deck, spread: SPREADS.find(s => s.id === 'one'), intent: '', draw: 'fan', reversals: deck.reversals && Setup.st.reversals !== false, jumpers: false, breath: false, daily: true });
   },
   async start(o) {
     if (!o.deck || !o.deck.cards.length) { toast('This deck has no cards yet.', 'err'); return; }
@@ -3853,7 +3853,7 @@ const Reading = {
   restore(e, quiet = false) {
     let deck = Decks.get(e.deckId);
     if (!deck) deck = normalizeDeck({ id: e.deckId || 'missing', name: e.deckName || 'A deck no longer here', type: e.deckType || 'oracle', cards: e.items.map(it => ({ id: it.cardId, name: it.name })) });
-    const spread = SPREADS.find(s => s.id === e.spreadId) || SPREADS[0];
+    const spread = SPREADS.find(s => s.id === e.spreadId) || SPREADS.find(s => s.id === 'one');
     this.clearTable();
     this.R = { id: uid('r'), at: e.at, deck, spread, intent: e.intent || '', draw: 'fan', reversals: !!e.reversals, jumpers: false, daily: e.spreadName === 'A card for today', moon: e.moon || '', phase: 'read', cards: [], order: [], spreadCards: [], extras: [], positions: e.positions && e.positions.length ? e.positions.map(p => ({ ...p })) : spreadPositions(spread, e.items.length), fanOff: 0, ribOff: 0, conv: e.reflection ? { messages: [], text: e.reflection, restored: true } : null, saved: quiet ? null : e.id, restoreItems: e.items };
     if (!quiet) go('#/table');

@@ -22,7 +22,7 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
 
   Every deck you make or publish appears here too.
 - **Write an intention** or question. It is optional: leaving it open and simply drawing is just as good.
-- **Choose a spread** from 20, grouped as Simple, Classic, Earth & Moon, Deep journeys, Heart & choice, and Free. They include Past · Present · Future, the Celtic Cross, the Horseshoe, the Four Directions, the Five Elements, the moon spreads, the Wheel of the Year, the Year Ahead, the Twelve Houses, the energy centres, the Tree of Life, the Relationship Mirror, Two Paths and the Open Table.
+- **Choose a spread** from 20, grouped as Simple, Classic, Earth & Moon, Deep journeys, Heart & choice, and Free. The first is the Open Table, for any number of cards. The others include Past · Present · Future, the Celtic Cross, the Horseshoe, the Four Directions, the Five Elements, the moon spreads, the Wheel of the Year, the Year Ahead, the Twelve Houses, the energy centres, the Tree of Life, the Relationship Mirror and Two Paths.
 - **Shuffle your way**: riffle, overhand, wash the cards across the cloth, and cut. Optional extras, each explained under its switch:
   - **Reversals**: cards may land upside down.
   - **Jumping cards**: each time you shuffle there is a small chance (one in seven) that a card leaps out of the deck. It joins your reading as an extra card, "a message that wants to be seen". It happens at most once a reading.
