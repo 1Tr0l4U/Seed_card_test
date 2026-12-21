@@ -64,11 +64,19 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
 - **A card for today.** One card, from the home page.
 
 **Make**
-- **The Studio.** Make your own decks:
-  - drop images onto cards, then drag and zoom to position them;
-  - write the meaning that appears in the book;
-  - choose a card back;
-  - save, duplicate, delete, export and import.
+- **The Studio.** Make your own decks. Each deck has three tabs.
+  - **Cards.** Drop images onto cards, then drag and zoom to position them. Write the meaning that appears in the book. A card whose picture already carries its name can switch the printed words off.
+  - **Card design.** The card turns in 3D beside the controls and changes as you move them. Drag it to turn it; double-click or tap **Back** to see its back.
+    - *Looks:* ten ready styles to begin from, such as Classic tarot, Black & gold, Gilded, Rose gold, Art deco and Holo foil.
+    - *Shape:* the proportions, the rounded corners, and the colour and thickness of the card's edge in 3D.
+    - *Border:* its width; extra room at the top and bottom for a number and a name; its colour, including gold, silver and rose-gold leaf; one or two fine lines; stars, brackets or dots in the corners.
+    - *Words:* the name, a number (the card's own, I · II · III, or 1 · 2 · 3) and up to three keywords, in fifteen letterings. Set their size, spacing and colour, and a shade, band or plate behind them.
+    - *Finish:* matte, satin or gloss. Holographic foil (rainbow, prism, glitter or gold shimmer) on the whole card, the picture or the border. Linen, paper-grain or aged card stock.
+    - *The back:* a painted back or your own picture. Fill the card or show the whole picture, then zoom, turn and move it, and choose the colour behind it. A reversible back repeats its top half upside down, so a back never gives away which way a card lies.
+    - *Backs per card:* switch this on and each card can have its own back. Add them one card at a time, or drop many files at once: they are matched to cards by name or number.
+    - *Made in your own software:* download templates to paint on in Procreate, Photoshop, Krita or Canva, with the exact sizes to use.
+  - **About the deck.** Its description, author, type and reversals.
+  - Save, duplicate, delete, export and import.
 - **The Seed Garden.** A community deck that keeps growing.
   - Plant a *seed*: a teaching, a story, or a simple message.
   - Artists can add art to any seed. A seed can hold several artworks, and you choose which one is shown.
@@ -193,6 +201,9 @@ To back up, use **Settings → Your data → Download a full backup**. It is one
 - The deck `type` is one of `oracle`, `tarot` or `seed`.
 - Image paths are relative to the deck's folder.
 - Tarot-style decks can also use `upright`, `reversed`, `subtitle` and `numeral` on a card.
+- `design` (optional) holds the look made in **Card design**, in four parts: `frame`, `text`, `finish` and `edge`. A deck without one is drawn as before.
+- The back can hold an `image` of its own (`fit: "contain"` shows the whole picture; `rotate` turns it), a `bg` colour behind it, and `mirror: true` for a reversible back.
+- With `"back": { "perCard": true }`, a card can carry its own `"back": { "image": { … } }`. A card with `"plain": true` shows no printed words.
 
 ## Changing the app
 

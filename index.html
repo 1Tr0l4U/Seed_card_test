@@ -1129,6 +1129,136 @@ html,body{overscroll-behavior:none}
 .v3d-actions .btn[data-v="upright"] svg{transition:transform .5s var(--ease)}
 .v3d-actions .btn[data-v="upright"].on svg{transform:rotate(180deg)}
 @media (max-width:380px){.v3d-actions{gap:8px;padding:0 8px}.v3d-actions .btn{padding-left:16px;padding-right:16px}}
+
+/* ---------- card design: frames, words, foil (made in the Studio) ---------- */
+:root{--i-cstar:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.9 8.2 15.8 11.1 24 12 15.8 12.9 12.9 15.8 12 24 11.1 15.8 8.2 12.9 0 12 8.2 11.1 11.1 8.2 12 0Z'/%3E%3C/svg%3E")}
+.face.d2 .f-win{position:absolute;overflow:hidden;background:#0e0b18}
+.face.d2 .f-win img.art{position:absolute;left:0;top:0;width:100%;height:100%}
+.fr-ring,.fr-line,.holo.on-ring{position:absolute;pointer-events:none;border-style:solid;border-color:transparent;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0)}
+.fr-ring,.fr-line{background:var(--bp) border-box;background-size:250% 250%;background-position:var(--hx,35%) var(--hy,35%)}
+.fr-ring{inset:0}
+.fr-c{position:absolute;width:var(--cs);height:var(--cs);pointer-events:none}
+.fr-star{background:var(--cp);background-size:250% 250%;background-position:var(--hx,35%) var(--hy,35%);-webkit-mask:var(--i-cstar) center/contain no-repeat;mask:var(--i-cstar) center/contain no-repeat}
+.fr-dot{border-radius:50%;background:var(--cp);background-size:250% 250%}
+.fr-bracket{border:0 solid var(--cc)}
+.fr-bracket.tl{border-top-width:var(--cl);border-left-width:var(--cl)}.fr-bracket.tr{border-top-width:var(--cl);border-right-width:var(--cl)}
+.fr-bracket.bl{border-bottom-width:var(--cl);border-left-width:var(--cl)}.fr-bracket.br{border-bottom-width:var(--cl);border-right-width:var(--cl)}
+.fr-star.tr,.fr-star.bl{transform:rotate(45deg) scale(.82)}
+.ftw{position:absolute;inset:0;pointer-events:none;z-index:1;font-family:var(--tf);font-weight:var(--tw,500);color:var(--tc);text-align:center;line-height:1.08}
+.ftx{position:absolute;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.ftx>i{display:block}
+.ftx-g{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9cqw;padding:3cqw 5cqw;flex:0 0 auto;min-width:0}
+.ftz{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7cqw;padding:0 3cqw;min-width:0}
+.ftz.top{top:0}.ftz.bot{bottom:0}
+.ftx-main{display:flex;flex-direction:column;align-items:center;gap:.9cqw;max-width:100%;min-width:0}
+.ftx-name{font-size:calc(6.9cqw * var(--ts));letter-spacing:var(--tl);max-width:100%;overflow-wrap:break-word;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding:0 .2em}
+.ftx-num{font-size:calc(6.3cqw * var(--ts));letter-spacing:calc(var(--tl) + .1em);line-height:1}
+.ftx-kw{font-size:calc(4.1cqw * var(--ts));letter-spacing:calc(var(--tl) * .6);font-weight:400;opacity:.9;max-width:100%;line-height:1.15}
+.ftx-sub{font-size:calc(4.9cqw * var(--ts));font-style:italic;font-weight:400;letter-spacing:.02em;opacity:.9}
+.ftw.caps .ftx-name,.ftw.caps .ftx-num,.ftw.caps .ftx-kw{text-transform:uppercase}
+.ftx-shadow .ftx-g,.ftx-fade .ftx-g{text-shadow:0 .25cqw .9cqw rgba(0,0,0,.85),0 0 2.6cqw rgba(0,0,0,.5)}
+.ftx-fade .ftx-g.bot{background:linear-gradient(to top,var(--tbf),var(--tbh) 55%,transparent);padding-top:13cqw}
+.ftx-fade .ftx-g.top{background:linear-gradient(to bottom,var(--tbf),var(--tbh) 55%,transparent);padding-bottom:11cqw}
+.ftx-band .ftx-g{background:var(--tb);padding:2.4cqw 5cqw}
+.ftx-band .ftx-g.bot{border-top:var(--tlw) solid var(--tlc)}
+.ftx-band .ftx-g.top{border-bottom:var(--tlw) solid var(--tlc)}
+.ftx-plate .ftx-g{padding:3.4cqw 5cqw}
+.ftx-plate .ftx-main,.ftx-plate .ftx-num{background:var(--tb);border:var(--tlw) solid var(--tlc);border-radius:1.8cqw;padding:1.5cqw 4cqw 1.7cqw;box-shadow:0 .5cqw 2cqw rgba(0,0,0,.3)}
+.ftx-plate .ftx-num{border-radius:99px;min-width:11cqw;padding:1.6cqw 2.6cqw}
+.ftw.mt .ftx-name,.ftw.mt .ftx-num,.ftw.mt .ftx-kw,.ftw.mt .ftx-sub{background:var(--tp);background-size:250% 250%;background-position:var(--hx,35%) var(--hy,35%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.ftw.mt.ftx-shadow .ftx-g,.ftw.mt.ftx-fade .ftx-g{text-shadow:none;filter:drop-shadow(0 .3cqw .6cqw rgba(0,0,0,.7))}
+.ftw.mt .ftz{filter:drop-shadow(0 .18cqw 0 rgba(28,15,0,.6)) drop-shadow(0 -.1cqw 0 rgba(255,250,232,.35))}
+.ftex,.holo{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2}
+.ftex-linen{background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.ftex-grain{background:var(--grain) 0 0/128px 128px;mix-blend-mode:overlay;opacity:.9}
+.ftex-aged{background:radial-gradient(ellipse at 50% 46%,transparent 48%,rgba(70,42,14,.42) 100%),var(--grain) 0 0/128px 128px;mix-blend-mode:multiply}
+.holo{opacity:var(--ha,.5);mix-blend-mode:color-dodge;background-size:300% 300%;background-position:var(--hx,35%) var(--hy,35%)}
+.holo.on-ring{inset:0;background-origin:border-box}
+.holo-rainbow{background-image:linear-gradient(115deg,transparent 18%,#ff7ab0 28%,#ffd36e 36%,#7dffb2 44%,#6fd2ff 52%,#b48cff 60%,#ff7ab0 68%,transparent 80%)}
+.holo-prism{background-image:repeating-linear-gradient(58deg,rgba(255,122,176,.9) 0 2.2%,rgba(255,211,110,.9) 2.2% 4.4%,rgba(125,255,178,.9) 4.4% 6.6%,rgba(111,210,255,.9) 6.6% 8.8%,rgba(180,140,255,.9) 8.8% 11%),repeating-linear-gradient(-58deg,rgba(255,255,255,.55) 0 1.4%,transparent 1.4% 5%);background-size:220% 220%;mix-blend-mode:color-dodge}
+.holo-sparkle{background-image:var(--glitter),linear-gradient(115deg,transparent 22%,rgba(255,255,255,.28) 44%,rgba(190,220,255,.3) 52%,transparent 70%);background-size:34cqw 34cqw,300% 300%;background-position:calc(var(--hx,35%) * .4) calc(var(--hy,35%) * .4),var(--hx,35%) var(--hy,35%);mix-blend-mode:screen}
+.holo-shimmer{background-image:linear-gradient(115deg,transparent 28%,rgba(255,224,160,.75) 45%,rgba(255,250,232,.95) 50%,rgba(255,214,130,.65) 55%,transparent 72%);mix-blend-mode:overlay}
+.back.bk{overflow:hidden}
+.back.bk img.bk-art{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 50%;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.back .bk-half{position:absolute;left:0;right:0;top:0;height:50%;overflow:hidden}
+.back .bk-half img.bk-art{height:200%}
+.back .bk-half.bk-low{top:50%;transform:rotate(180deg)}
+/* the edge of a card in 3D lies wholly inside its faces, so a card seen flat has no rim */
+.v3d-slice{inset:1px;border-radius:max(0px,calc(var(--cr) - 1px));background:var(--edge,linear-gradient(135deg,#f6ead0,#c9a66a 40%,#efdcb0 60%,#9c7c45))}
+/* ---------- Studio: tabs, and the card designer with its card in 3D ---------- */
+.st-tabs{margin:6px 0 18px}
+.st-about{max-width:760px}
+.dz{display:grid;grid-template-columns:minmax(300px,440px) minmax(0,1fr);gap:28px;align-items:start}
+.dz-stage{position:sticky;top:10px;display:flex;flex-direction:column;align-items:center;gap:10px;padding:8px 0 6px;z-index:2}
+.dz-3d{position:relative;width:100%;display:grid;place-items:center;perspective:1500px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.dz-3d.dragging{cursor:grabbing}
+.dz-pos{position:relative;transform-style:preserve-3d}
+.dz-3d .v3d-shadow{margin-top:22px}
+.dz-bar{display:flex;align-items:center;gap:10px;justify-content:center}
+.dz-cname{font-family:var(--font-display);font-size:19px;color:var(--ink-2);text-align:center;min-height:24px;padding:0 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dz-cname small{font-family:var(--font-hand);font-size:17px;color:var(--faint);margin-left:8px}
+.dz-panel{min-width:0}
+.dz-sec{margin:0 0 12px}
+.dz-body{padding:2px 0 16px;display:flex;flex-direction:column;gap:10px}
+.dz-l2{font-family:var(--font-hand);font-size:20.5px;color:var(--gold-3);margin-top:6px;line-height:1}
+.dz-row{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr) 58px;align-items:center;gap:12px;font-family:var(--font-hand);font-size:19px;line-height:1.05;color:var(--muted)}
+.dz-row output{text-align:right;color:var(--ink-2);font-family:var(--font-hand);font-size:18px;white-space:nowrap}
+.dz-co{grid-template-columns:minmax(110px,150px) minmax(0,1fr)}
+.dz-chips{display:flex;flex-wrap:wrap;gap:6px 4px}
+.dz-chips .chip{padding:6px 16px 7px;font-size:18.5px}
+.dz-dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.dz-tg{display:flex;flex-wrap:wrap;gap:10px 22px}
+.dz-sw{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dz-swatch{width:26px;height:26px;border-radius:50%;border:0;cursor:pointer;padding:0;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 2px 6px rgba(0,0,0,.35);transition:transform .2s}
+.dz-swatch.on{box-shadow:0 0 0 2px #16122e,0 0 0 4px var(--gold)}
+@media (hover:hover){.dz-swatch:hover{transform:scale(1.12)}}
+.dz-pick{position:relative;width:26px;height:26px;border-radius:50%;cursor:pointer;background:conic-gradient(#ff7a7a,#ffd36e,#7dffb2,#6fd2ff,#b48cff,#ff7a7a);box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+.dz-pick span{position:absolute;inset:4px;border-radius:50%;pointer-events:none}
+.dz-pick.on{box-shadow:0 0 0 2px #16122e,0 0 0 4px var(--gold)}
+.dz-pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.dz-fonts{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:6px}
+.dz-font{border:1px solid rgba(255,255,255,.1);background:rgba(14,11,34,.4);color:var(--ink-2);border-radius:10px;padding:9px 8px;font-size:18px;line-height:1.1;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .2s,background .2s}
+.dz-font.on{border-color:var(--gold);color:var(--gold-3);background:rgba(226,185,100,.1)}
+.dz-looks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.dz-look{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink-2)}
+.dz-mini{position:relative;display:block;width:100%;overflow:hidden;box-shadow:0 6px 16px rgba(5,4,18,.5);transition:transform .25s var(--ease)}
+@media (hover:hover){.dz-look:hover .dz-mini{transform:translateY(-3px)}}
+.dz-lname{font-family:var(--font-hand);font-size:17.5px;line-height:1;text-align:center}
+.dz-acts{gap:8px;flex-wrap:wrap;align-items:center}
+.dz-acts:empty{display:none}
+.dz-bk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start}
+.dz-bframe{position:relative;width:110px;overflow:hidden;touch-action:none;cursor:grab;box-shadow:0 8px 20px rgba(5,4,18,.5)}
+.dz-bframe.dragging{cursor:grabbing}
+.dz-bctl{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dz-bctl .dz-row{grid-template-columns:minmax(80px,110px) minmax(0,1fr) 52px}
+.dz-warn{color:#e3b3c0}
+.dz-p{color:var(--ink-2);font-size:17px;line-height:1.45}
+.dz-list{margin:0 0 4px 20px;color:var(--ink-2);font-size:16.5px;line-height:1.5}
+.dz-list li{margin:4px 0}
+.ed-namerow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:0 14px}
+.ed-plain{margin:-2px 0 14px}
+.fe-side{align-self:center}
+.fe-frame .face,.fe-frame .back{border-radius:inherit}
+.fe-frame.dragging .ftw{opacity:.3;transition:opacity .2s}
+.fe-frame .fe-over{background:rgba(10,8,26,.6);color:var(--ink-2)}
+@media (max-width:980px){
+  .dz{grid-template-columns:minmax(0,1fr);gap:8px}
+  .dz-stage{top:0;margin:0 -14px;padding:6px 14px 10px;background:#120e2a;z-index:5}
+  .dz-stage::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(180deg,#120e2a,rgba(18,14,42,0));pointer-events:none}
+  .dz-cname{display:none}
+  .dz-3d .v3d-shadow{margin-top:12px;height:26px}
+}
+@media (max-width:560px){
+  .dz-row{grid-template-columns:minmax(84px,106px) minmax(0,1fr) 48px;gap:8px;font-size:18px}
+  .dz-co{grid-template-columns:minmax(84px,106px) minmax(0,1fr)}
+  .dz-bk{grid-template-columns:84px minmax(0,1fr);gap:12px}
+  .dz-bframe{width:84px}
+  .dz-bctl .dz-row{grid-template-columns:minmax(64px,84px) minmax(0,1fr) 46px}
+  .dz-looks{gap:9px}
+  .dz-lname{font-size:15px}
+  .ed-namerow{grid-template-columns:minmax(0,1fr) 96px}
+}
+@media (max-width:370px){.dz-looks{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -2695,7 +2825,7 @@ function collectImageRefs(d) {
   const out = [];
   const add = im => { if (im && im.local) out.push(im.local); };
   add(d.back && d.back.image);
-  (d.cards || []).forEach(c => { add(c.image); (c.arts || []).forEach(a => add(a.image)); });
+  (d.cards || []).forEach(c => { add(c.image); (c.arts || []).forEach(a => add(a.image)); if (c.back) add(c.back.image); });
   return out;
 }
 const deckTypeLabel = d => ({ tarot: 'Tarot', oracle: 'Oracle', seed: 'Seed deck' })[d.type] || 'Deck';
@@ -2707,8 +2837,8 @@ function resolveSrc(deck, src) {
 }
 function imgAttrs(deck, im, fallback) {
   const fbs = []; let main = '', idb = '';
-  if (im.local) idb = im.local;
-  if (im.src) { const u = resolveSrc(deck, im.src); if (idb) fbs.push(...u); else { main = u[0]; fbs.push(...u.slice(1)); } }
+  if (im.local) { const u = Img.urls.get(im.local); if (u) main = u; else idb = im.local; } /* already in memory: no blank moment */
+  if (im.src) { const u = resolveSrc(deck, im.src); if (idb || main) fbs.push(...u); else { main = u[0]; fbs.push(...u.slice(1)); } }
   if (fallback) fbs.push(fallback);
   return (idb ? `src="${BLANK_IMG}" data-idb="${esc(idb)}"` : `src="${esc(main)}"`) + (fbs.length ? ` data-fb="${esc(fbs.join('|'))}"` : '');
 }
@@ -2727,7 +2857,8 @@ function cardImage(deck, card, artIdx) { return deck.type === 'seed' ? (seedArt(
 
 function faceHTML(deck, card, o = {}) {
   if (!card) return '<div class="face empty"></div>';
-  let cls = 'face', img, titled = o.title !== false && deck.showTitles !== false;
+  if (deck.design) return designFaceHTML(deck, card, o);
+  let cls = 'face', img, titled = o.title !== false && deck.showTitles !== false && !card.plain;
   const im = cardImage(deck, card, o.artIdx);
   if (im) {
     const fb = deck.art === 'rws' ? Art.tarot(card) : (deck.type === 'seed' ? Art.seed(card, deck.aspect) : null);
@@ -2735,8 +2866,8 @@ function faceHTML(deck, card, o = {}) {
     if (deck.art === 'rws') titled = false; else cls += ' user';
   } else if (deck.art === 'tarot' || deck.art === 'rws') img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(Art.tarot(card))}>`;
   else if (deck.art === 'oracle') img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(Art.oracle(card, deck.aspect))}>`;
-  else if (deck.type === 'seed') { img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(Art.seed(card, deck.aspect))}>`; titled = o.title !== false; }
-  else { img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(Art.blank(card, deck.aspect))}>`; cls += ' user'; titled = o.title !== false; }
+  else if (deck.type === 'seed') { img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(Art.seed(card, deck.aspect))}>`; titled = o.title !== false && !card.plain; }
+  else { img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(Art.blank(card, deck.aspect))}>`; cls += ' user'; titled = o.title !== false && !card.plain; }
   let over = '';
   if (titled) {
     if ((deck.art === 'tarot' || deck.art === 'rws') && card.numeral && !im) over += `<div class="f-num">${esc(card.numeral)}</div>`;
@@ -2755,14 +2886,240 @@ function paintedURL(deck, card, artIdx) {
   return Art.blank(card, deck.aspect);
 }
 function backURLSync(deck) { const b = deck.back || {}; if (b.image && b.image.src && !b.image.local) return resolveSrc(deck, b.image.src)[0]; return Art.back(b.style || 'celestial', deck.aspect); }
-async function backURL(deck, px) { const b = deck.back || {}; if (b.image && b.image.local) { const u = await Img.url(b.image.local); if (u) return u; } const u = backURLSync(deck); return px && !(b.image && b.image.src) ? (Art.faces.has(u) ? Art.faces.bitmap(u, Art.faces.fit(px)) : Art.raster(u, px, px / (deck.aspect || .583))).catch(() => u) : u; }
-function backHTML(deck) {
-  const b = deck.back || {};
-  if (b.image && b.image.local) return `<div class="back" ${Art.faces.attrs(Art.back(b.style || 'celestial', deck.aspect), true)} data-idb-bg="${esc(b.image.local)}"></div>`;
+async function backURL(deck, px) { const b = deck.back || {}; if (hasImg(b.image)) { const r = await backRaster(deck, null, Math.max(64, px || 600)); if (r) return r; } if (b.image && b.image.local) { const u = await Img.url(b.image.local); if (u) return u; } const u = backURLSync(deck); return px && !(b.image && b.image.src) ? (Art.faces.has(u) ? Art.faces.bitmap(u, Art.faces.fit(px)) : Art.raster(u, px, px / (deck.aspect || .583))).catch(() => u) : u; }
+function backHTML(deck, card) {
+  const b = deck.back || {}, im = backImage(deck, card), fin = deck.design ? finishHTML(deck, design(deck), true) : '';
+  if (im) {
+    const art = `<img class="bk-art" alt="" draggable="false" ${imgAttrs(deck, im, null)} style="${frameStyle(im)}">`;
+    return `<div class="back bk" style="background-color:${cleanColor(b.bg || '#151027')}">${b.mirror ? `<div class="bk-half">${art}</div><div class="bk-half bk-low">${art}</div>` : art}${fin}</div>`;
+  }
   const u = backURLSync(deck);
-  return Art.faces.has(u) ? `<div class="back" ${Art.faces.attrs(u, true)}></div>` : `<div class="back" style="background-image:url('${esc(u)}')"></div>`;
+  return Art.faces.has(u) ? `<div class="back" ${Art.faces.attrs(u, true)}>${fin}</div>` : `<div class="back" style="background-image:url('${esc(u)}')">${fin}</div>`;
 }
 const cardRadius = (deck, w) => Math.round(w * (deck.radius ?? .05) * 10) / 10 + 'px';
+/* ---------- Card design: frame, words, foil, edges and backs, all made in the Studio ----------
+   Sizes are in hundredths of the card's width (cqw), so a card looks the same on the table, in the hand and in 3D.
+   A deck without a design keeps the look it always had; the Studio gives it one the first time something changes. */
+const FONTS = { /* [name, family, Google Fonts family (none: the app has it already), weight] */
+  cormorant: ['Cormorant', "'Cormorant Garamond','EB Garamond',Georgia,serif", '', 600],
+  garamond: ['EB Garamond', "'EB Garamond',Georgia,serif", '', 500],
+  cinzel: ['Cinzel', "'Cinzel',Georgia,serif", 'Cinzel:wght@400;600', 600],
+  cinzeld: ['Cinzel Decorative', "'Cinzel Decorative','Cinzel',Georgia,serif", 'Cinzel+Decorative:wght@400;700', 400],
+  marcellus: ['Marcellus SC', "'Marcellus SC','Marcellus',Georgia,serif", 'Marcellus+SC', 400],
+  fell: ['IM Fell', "'IM Fell English SC',Georgia,serif", 'IM+Fell+English+SC', 400],
+  uncial: ['Uncial', "'Uncial Antiqua',Georgia,serif", 'Uncial+Antiqua', 400],
+  gothic: ['Blackletter', "'UnifrakturMaguntia','Old English Text MT',serif", 'UnifrakturMaguntia', 400],
+  josefin: ['Josefin Sans', "'Josefin Sans','Futura','Century Gothic',sans-serif", 'Josefin+Sans:wght@300;400;600', 400],
+  quicksand: ['Quicksand', "'Quicksand','Avenir',sans-serif", 'Quicksand:wght@400;500;600', 500],
+  philosopher: ['Philosopher', "'Philosopher','Trebuchet MS',sans-serif", 'Philosopher:wght@400;700', 700],
+  vibes: ['Great Vibes', "'Great Vibes','Snell Roundhand',cursive", 'Great+Vibes', 400],
+  brush: ['Water Brush', "'Water Brush',cursive", '', 400],
+  amatic: ['Amatic SC', "'Amatic SC',cursive", 'Amatic+SC:wght@400;700', 700],
+  pen: ['Nanum Pen', "'Nanum Pen Script',cursive", '', 400],
+};
+const SCRIPT_FONTS = new Set(['vibes', 'brush', 'pen', 'gothic']); /* joined-up hands and blackletter: never in capitals */
+const fontsOn = new Set();
+/* fonts beyond the app's own are fetched the first time a card wants them, several in one request */
+function useFonts(keys) {
+  const want = keys.filter(k => FONTS[k] && FONTS[k][2] && !fontsOn.has(k)); if (!want.length) return;
+  want.forEach(k => fontsOn.add(k));
+  const l = document.createElement('link'); l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?' + want.map(k => 'family=' + FONTS[k][2]).join('&') + '&display=swap';
+  document.head.append(l);
+}
+const fontOf = k => { useFonts([k]); return FONTS[k] || FONTS.cormorant; };
+/* gold leaf and other foils: a colour that is a gradient, catching the light as the card turns */
+const METALS = {
+  gold: ['Gold leaf', 'linear-gradient(135deg,#fbe9b4 0%,#c99a4b 26%,#f6dea0 48%,#a8772f 70%,#f2d690 100%)', '#d6ad60'],
+  silver: ['Silver', 'linear-gradient(135deg,#ffffff 0%,#a5adbb 26%,#eef1f6 48%,#7b8392 70%,#e5e9f0 100%)', '#c3c9d3'],
+  rose: ['Rose gold', 'linear-gradient(135deg,#fde4d8 0%,#c3867a 26%,#f7cfbf 48%,#9a5e51 70%,#f2c6b4 100%)', '#d9a191'],
+  holo: ['Holo foil', 'linear-gradient(120deg,#ff9ab8 0%,#ffd98a 17%,#a2f7c9 34%,#8ccaff 51%,#d3a4ff 68%,#ff9ab8 85%,#ffd98a 100%)', '#c9b7f2'],
+};
+const isMetal = c => typeof c === 'string' && c.startsWith('metal:') && !!METALS[c.slice(6)];
+const cleanColor = c => /^#[0-9a-f]{3,8}$/i.test(c || '') ? c : '#000000';
+const paintOf = c => isMetal(c) ? METALS[c.slice(6)][1] : cleanColor(c); /* for backgrounds */
+const solidOf = c => isMetal(c) ? METALS[c.slice(6)][2] : cleanColor(c); /* where only a plain colour will do */
+const hexA = (hex, a) => { let m = /^#?([0-9a-f]{6})$/i.exec(hex || ''); if (!m) { const s = /^#?([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(hex || ''); if (!s) return `rgba(18,14,34,${a})`; m = [0, s[1] + s[1] + s[2] + s[2] + s[3] + s[3]]; } const n = parseInt(m[1], 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+/* a frame: [name, has a band, how many fine lines] */
+const FRAMES = { none: ['None', 0, 0], band: ['Border', 1, 0], bandline: ['Border and line', 1, 1], banddouble: ['Border, two lines', 1, 2], line: ['Fine line', 0, 1], double: ['Double line', 0, 2] };
+const EDGES = {
+  gold: ['Gilded', METALS.gold[1]], silver: ['Silver', METALS.silver[1]], rose: ['Rose gold', METALS.rose[1]], holo: ['Holographic', METALS.holo[1]],
+  white: ['White card', 'linear-gradient(135deg,#fffdf8,#e4ddd0 50%,#d0c7b6)'], black: ['Black', 'linear-gradient(135deg,#3b3644,#121016 50%,#2a2630)'],
+  night: ['Night blue', 'linear-gradient(135deg,#4b5aa8,#1d2350 50%,#343f86)'], wine: ['Wine', 'linear-gradient(135deg,#8a3550,#3e1222 50%,#6e2840)'],
+};
+const DESIGN_DEFAULTS = {
+  frame: { style: 'none', width: 4, head: 0, foot: 0, color: '#f3ecdf', line: .5, lineColor: 'metal:gold', gap: 1.4, inside: true, round: true, corners: 'none' },
+  text: { name: true, number: 'none', keywords: 0, sub: true, place: 'split', style: 'fade', font: 'cormorant', size: 1, color: '#fbf2dc', bg: '#120e22', caps: true, spacing: .12 },
+  finish: { surface: 'satin', holo: 'none', where: 'card', amount: .5, back: false, texture: 'none' },
+  edge: { color: 'gold', stock: 1 },
+};
+/* the deck's design with every default filled in (the deck itself is left as it is) */
+function design(deck) {
+  const d = (deck && deck.design) || {}, out = {};
+  for (const k of Object.keys(DESIGN_DEFAULTS)) out[k] = Object.assign({}, DESIGN_DEFAULTS[k], d[k] || {});
+  if (out.frame.corners === true) out.frame.corners = 'star'; else if (!out.frame.corners) out.frame.corners = 'none';
+  return out;
+}
+/* the look a deck had before it had a design: where the Studio starts */
+function designFromLegacy(deck) {
+  const ds = JSON.parse(JSON.stringify(DESIGN_DEFAULTS)), b = deck.border || 'none';
+  if (b === 'thin') Object.assign(ds.frame, { style: 'line', line: .8, lineColor: '#f6e2aa', gap: 0 });
+  else if (b === 'gold') Object.assign(ds.frame, { style: 'band', width: 2.4, color: 'metal:gold', inside: false });
+  else if (b === 'white') Object.assign(ds.frame, { style: 'band', width: 3.8, color: '#f6f0e4', inside: false });
+  else if (b === 'black') Object.assign(ds.frame, { style: 'band', width: 3.8, color: '#0a090d', inside: false });
+  ds.text.name = deck.showTitles !== false && deck.art !== 'rws'; /* those pictures carry their own names */
+  if (deck.art === 'tarot') ds.text.number = 'own';
+  if (deck.art && deck.art !== 'rws') Object.assign(ds.text, { style: 'clean', color: '#2e2650' }); /* the app's paintings are pale */
+  return ds;
+}
+function toRoman(n) {
+  n = Math.floor(+n); if (!(n > 0) || n > 3999) return n === 0 ? '0' : String(n);
+  let s = ''; for (const [v, r] of [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]) while (n >= v) { s += r; n -= v; }
+  return s;
+}
+/* the number a card shows: a tarot card's own, one its maker wrote, or its place in the deck */
+function cardNumber(deck, card, how) {
+  if (!how || how === 'none' || !card) return '';
+  if (card.arcana === 'major') return how === 'arabic' ? String(card.number ?? '') : (card.numeral || toRoman(card.number));
+  if (card.arcana === 'minor') { if (!card.rank || card.rank > 10) return ''; return how === 'arabic' && card.rank > 1 ? String(card.rank) : (card.numeral || ''); }
+  if (card.numeral) return card.numeral;
+  if (how === 'own') return '';
+  const n = card.number != null && card.number !== '' ? +card.number : deck.cards.indexOf(card) + 1;
+  if (!(n >= 0)) return '';
+  return how === 'roman' ? toRoman(n) : String(n);
+}
+/* a sparkle of glitter and a grain of paper, painted once */
+let grainsMade = false;
+function makeGrains() {
+  if (grainsMade) return; grainsMade = true;
+  try {
+    const mk = (n, fn) => { const c = document.createElement('canvas'); c.width = c.height = n; fn(c.getContext('2d'), n); return c.toDataURL('image/png'); };
+    let s = 11; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647;
+    const glitter = mk(160, (g, n) => { for (let i = 0; i < 560; i++) { const v = rnd(); g.fillStyle = `hsla(${Math.floor(rnd() * 360)},95%,${72 + v * 24}%,${.35 + v * .65})`; const r = v > .94 ? 1.8 : v > .7 ? 1.1 : .7; g.fillRect(rnd() * n, rnd() * n, r, r); } });
+    const grain = mk(128, (g, n) => { const im = g.createImageData(n, n); for (let i = 0; i < im.data.length; i += 4) { const v = 100 + rnd() * 130; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 52; } g.putImageData(im, 0, 0); });
+    document.documentElement.style.setProperty('--glitter', `url("${glitter}")`);
+    document.documentElement.style.setProperty('--grain', `url("${grain}")`);
+  } catch (e) { }
+}
+/* the measures of a design, in cqw: the band's sides, its top and bottom, the outer corner */
+function frameBox(deck, ds) {
+  const fr = ds.frame, F = FRAMES[fr.style] || FRAMES.none, band = !!F[1], W = band ? Math.max(0, +fr.width || 0) : 0;
+  return { F, band, W, top: W + (band ? Math.max(0, +fr.head || 0) : 0), bot: W + (band ? Math.max(0, +fr.foot || 0) : 0), R: (deck.radius ?? .05) * 100 };
+}
+const cq = v => (Math.round(v * 100) / 100) + 'cqw';
+/* the frame over a card: the band (when it lies over the picture), fine lines, corner marks */
+function frameHTML(deck, ds) {
+  const fr = ds.frame, B = frameBox(deck, ds), { F, W, R } = B; let h = '';
+  if (B.band && !fr.inside && (W || B.top || B.bot)) h += `<div class="fr-ring" style="border-width:${cq(B.top)} ${cq(W)} ${cq(B.bot)};border-radius:${fr.round ? cq(R) : 0};--bp:${paintOf(fr.color)}"></div>`;
+  const L = Math.max(.15, +fr.line || .5), gap = +fr.gap || 0;
+  let lastIn = 0;
+  for (let k = 0; k < F[2]; k++) {
+    const g = gap + k * (Math.max(.8, gap) + L); lastIn = g + L;
+    h += `<div class="fr-line" style="inset:${cq(B.top + g)} ${cq(W + g)} ${cq(B.bot + g)};border-width:${cq(L)};border-radius:${fr.round ? cq(Math.max(0, R - W - g)) : 0};--bp:${paintOf(fr.lineColor)}"></div>`;
+  }
+  if (fr.corners && fr.corners !== 'none') {
+    const off = Math.max(0, lastIn) + 1.6, size = fr.corners === 'bracket' ? 7 : fr.corners === 'dot' ? 1.7 : 5.2;
+    const st = `--cs:${cq(size)};--cl:${cq(L)};--cp:${paintOf(fr.lineColor)};--cc:${solidOf(fr.lineColor)}`;
+    const pos = { tl: `left:${cq(W + off)};top:${cq(B.top + off)}`, tr: `right:${cq(W + off)};top:${cq(B.top + off)}`, bl: `left:${cq(W + off)};bottom:${cq(B.bot + off)}`, br: `right:${cq(W + off)};bottom:${cq(B.bot + off)}` };
+    h += Object.entries(pos).map(([p, s]) => `<div class="fr-c fr-${esc(fr.corners)} ${p}" style="${st};${s}"></div>`).join('');
+  }
+  return h;
+}
+/* the words on a card: its number, its name, a few keywords — inside the frame's lines,
+   or set in the taller border above and below when the frame has room there */
+function wordsHTML(deck, card, ds) {
+  const tx = ds.text, fr = ds.frame, B = frameBox(deck, ds);
+  const num = cardNumber(deck, card, tx.number), kws = +tx.keywords ? kwList(card.keywords).slice(0, +tx.keywords) : [];
+  const name = tx.name && card.name ? `<div class="ftx-name">${esc(card.name)}</div>` : '';
+  const sub = tx.name && tx.sub !== false && card.subtitle ? `<div class="ftx-sub">${esc(card.subtitle)}</div>` : '';
+  if (!num && !name && !kws.length) return '';
+  const f = fontOf(tx.font), metal = isMetal(tx.color);
+  const main = name || kws.length ? `<div class="ftx-main">${name}${sub}${kws.length ? `<div class="ftx-kw">${kws.map(esc).join(' · ')}</div>` : ''}</div>` : '';
+  const numEl = num ? `<div class="ftx-num">${esc(num)}</div>` : '';
+  const top = tx.place === 'top' ? numEl + main : tx.place === 'split' ? numEl : '', bot = tx.place === 'top' ? '' : tx.place === 'split' ? main : numEl + main;
+  const zt = B.top > B.W + .01, zb = B.bot > B.W + .01, L = Math.max(.15, +fr.line || .5), gap = +fr.gap || 0;
+  const li = B.F[2] ? Math.max(0, gap + (B.F[2] - 1) * (Math.max(.8, gap) + L) + L) : 0; /* inside the innermost line */
+  const zone = (pos, inner, h) => `<div class="ftz ${pos}" style="left:${cq(B.W)};right:${cq(B.W)};height:${cq(h)}">${inner}</div>`;
+  const grp = (pos, inner) => inner ? `<div class="ftx-g ${pos}">${inner}</div>` : '<i></i>';
+  const inner = `<div class="ftx" style="inset:${cq(B.top + li)} ${cq(B.W + li)} ${cq(B.bot + li)};border-radius:${fr.round ? cq(Math.max(0, B.R - B.W - li)) : 0}">${grp('top', zt ? '' : top)}${grp('bot', zb ? '' : bot)}</div>`;
+  const st = `--tf:${f[1]};--tw:${f[3]};--ts:${clamp(+tx.size || 1, .4, 2.4)};--tc:${metal ? 'transparent' : cleanColor(tx.color)};--tp:${paintOf(tx.color)};--tb:${cleanColor(tx.bg)};--tbf:${hexA(tx.bg, .84)};--tbh:${hexA(tx.bg, .42)};--tl:${clamp(+tx.spacing || 0, -.05, .6)}em;--tlc:${solidOf(fr.lineColor)};--tlw:${cq(Math.max(.25, L))}`;
+  return `<div class="ftw ftx-${esc(tx.style)}${tx.caps && !SCRIPT_FONTS.has(tx.font) ? ' caps' : ''}${metal ? ' mt' : ''}" style="${st}">${zt && top ? zone('top', top, B.top) : ''}${inner}${zb && bot ? zone('bot', bot, B.bot) : ''}</div>`;
+}
+/* foil that moves with the light, and the feel of the card stock */
+function finishHTML(deck, ds, back) {
+  const fi = ds.finish, B = frameBox(deck, ds), fr = ds.frame; let h = '';
+  if (fi.texture && fi.texture !== 'none') { if (fi.texture !== 'linen') makeGrains(); h += `<div class="ftex ftex-${esc(fi.texture)}"></div>`; }
+  if (fi.holo && fi.holo !== 'none' && (!back || fi.back)) {
+    if (fi.holo === 'sparkle') makeGrains();
+    const where = back ? 'card' : fi.where, ring = where === 'border' && (B.W || B.top || B.bot), art = where === 'art' && (B.W || B.top || B.bot);
+    const geo = ring ? `;border-width:${cq(B.top)} ${cq(B.W)} ${cq(B.bot)};border-radius:${fr.round ? cq(B.R) : 0}` : art ? `;inset:${cq(B.top)} ${cq(B.W)} ${cq(B.bot)};border-radius:${fr.round ? cq(Math.max(0, B.R - B.W)) : 0}` : '';
+    h += `<div class="holo holo-${esc(fi.holo)}${ring ? ' on-ring' : ''}" style="--ha:${clamp(+fi.amount || .5, .05, 1)}${geo}"></div>`;
+  }
+  return h;
+}
+/* a card face in its deck's design */
+function designFaceHTML(deck, card, o) {
+  const ds = design(deck), fr = ds.frame, B = frameBox(deck, ds), im = cardImage(deck, card, o.artIdx);
+  let img;
+  if (im) { const fb = deck.art === 'rws' ? Art.tarot(card) : (deck.type === 'seed' ? Art.seed(card, deck.aspect) : null); img = `<img class="art" alt="" draggable="false" ${imgAttrs(deck, im, fb)} style="${frameStyle(im)}">`; }
+  else img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(paintedURL(deck, card, o.artIdx))}>`;
+  const win = B.band && fr.inside && (B.W || B.top || B.bot);
+  const art = win ? `<div class="f-win" style="inset:${cq(B.top)} ${cq(B.W)} ${cq(B.bot)};border-radius:${fr.round ? cq(Math.max(0, B.R - B.W)) : 0}">${img}</div>` : img;
+  const words = o.title === false || card.plain ? '' : wordsHTML(deck, card, ds);
+  const bg = win ? ` style="background:${paintOf(fr.color)};background-size:250% 250%;background-position:var(--hx,35%) var(--hy,35%)"` : '';
+  return `<div class="face d2${im ? ' user' : ''}"${bg}>${art}${frameHTML(deck, ds)}${words}${finishHTML(deck, ds, false)}</div>`;
+}
+/* the window a card's picture sits in, as fractions of the card: where art made elsewhere should go */
+function artWindow(deck) {
+  const ds = design(deck), B = frameBox(deck, ds), a = deck.aspect || .6, win = B.band && ds.frame.inside;
+  return win ? { x: B.W / 100, y: B.top / 100 * a, w: 1 - 2 * B.W / 100, h: 1 - (B.top + B.bot) / 100 * a } : { x: 0, y: 0, w: 1, h: 1 };
+}
+/* the back a card shows: its own picture when the deck gives every card its own, or the deck's */
+function backImage(deck, card) {
+  const b = deck.back || {};
+  if (b.perCard && card && card.back && hasImg(card.back.image)) return card.back.image;
+  return hasImg(b.image) ? b.image : null;
+}
+/* a picture drawn as CSS draws it: fitted (cover or contain), moved, turned and zoomed about its middle */
+function drawFitted(g, bmp, W, H, im) {
+  const iw = bmp.width, ih = bmp.height, k = im.fit === 'contain' ? Math.min(W / iw, H / ih) : Math.max(W / iw, H / ih), dw = iw * k, dh = ih * k;
+  const s = +im.scale || 1, r = (+im.rotate || 0) * Math.PI / 180;
+  g.save(); g.translate(W / 2 + (+im.x || 0) / 100 * W, H / 2 + (+im.y || 0) / 100 * H); g.rotate(r); g.scale(s, s);
+  g.beginPath(); g.rect(-W / 2, -H / 2, W, H); g.clip();
+  g.imageSmoothingQuality = 'high'; g.drawImage(bmp, -dw / 2, -dh / 2, dw, dh); g.restore();
+}
+/* a back as a small picture for the table, where every card lies at once: fitted, mirrored, on its colour */
+const BackRasters = new Map();
+function backRaster(deck, card, px) {
+  const b = deck.back || {}, im = backImage(deck, card); if (!im) return Promise.resolve(null);
+  const W = Math.max(16, Math.round(px)), H = Math.round(W / (deck.aspect || .6));
+  const key = [im.local || im.src, im.fit, im.x, im.y, im.scale, im.rotate, b.mirror, b.bg, W, H].join('|');
+  if (BackRasters.has(key)) return BackRasters.get(key);
+  const job = (async () => {
+    let blob = im.local ? await Img.blob(im.local).catch(() => null) : null;
+    if (!blob && im.src) for (const u of resolveSrc(deck, im.src)) { try { const url = u.startsWith('gh:') ? await GH.blobURL(u.slice(3)) : u; if (!url) continue; const r = await fetch(url); if (r.ok) { blob = await r.blob(); break; } } catch (e) { } }
+    if (!blob) return null;
+    const bmp = await createImageBitmap(blob), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d'); g.fillStyle = cleanColor(b.bg || '#151027'); g.fillRect(0, 0, W, H);
+    if (b.mirror) {
+      g.save(); g.beginPath(); g.rect(0, 0, W, H / 2); g.clip(); drawFitted(g, bmp, W, H, im); g.restore();
+      g.save(); g.translate(W, H); g.rotate(Math.PI); g.beginPath(); g.rect(0, 0, W, H / 2); g.clip(); drawFitted(g, bmp, W, H, im); g.restore();
+    } else drawFitted(g, bmp, W, H, im);
+    if (bmp.close) bmp.close();
+    const out = await new Promise(r => cv.toBlob(r, 'image/webp', .9)) || await new Promise(r => cv.toBlob(r, 'image/png'));
+    return out ? URL.createObjectURL(out) : null;
+  })().catch(() => null);
+  if (BackRasters.size > 160) BackRasters.clear();
+  BackRasters.set(key, job); return job;
+}
+/* the card's edge in 3D: its colour and how thick the stock is */
+const edgePaint = deck => { if (!deck.design) return ''; const e = EDGES[design(deck).edge.color]; return e ? e[1] : ''; };
+const stockOf = (deck, w) => Math.max(2, w * .012) * (deck.design ? clamp(+design(deck).edge.stock || 1, .4, 3) : 1);
+const glossOf = deck => deck.design ? ({ matte: .35, satin: .8, gloss: 1.2 })[design(deck).finish.surface] || .8 : 1;
+/* the layers of the edge, all inside the card: none lies level with a face, so none shows round it */
+function sliceHTML(t, n = LITE ? 3 : 7) { return Array.from({ length: n }, (_, k) => `<div class="v3d-slice" style="transform:translateZ(${(-t / 2 + t * (k + .5) / n).toFixed(2)}px)"></div>`).join(''); }
+/* corners as a share of the card's width and height, so they are right at any size */
+const radiusPct = deck => { const r = (deck.radius ?? .05) * 100; return `${r.toFixed(2)}% / ${(r * (deck.aspect || .6)).toFixed(2)}%`; };
 const cardNameFull = (c, rev) => esc(c.name) + (rev ? ' <small>reversed</small>' : '');
 
 /* ---------- Router ---------- */
@@ -3440,6 +3797,16 @@ const Reading = {
     if (bx) { const d = Math.max(bx.w, bx.h) * 1.18 + 60; Object.assign(ring.style, { transition: dur ? `all ${dur}ms var(--ease)` : 'none', left: (bx.x + bx.w / 2) + 'px', top: (bx.y + bx.h / 2) + 'px', width: d + 'px', height: d + 'px', opacity: mode === 'read' ? 1 : .5 }); }
   },
 
+  /* cards with backs of their own: each painted small for the table, one after another */
+  async cardBacks(deck, bt) {
+    const px = this.B * Math.min(3, window.devicePixelRatio || 1);
+    for (const c of this.R.cards) {
+      if (this.backTok !== bt) return;
+      if (!(c.card.back && hasImg(c.card.back.image))) continue;
+      const u = await backRaster(deck, c.card, px); if (this.backTok !== bt || !u) continue;
+      const el = c.el.querySelector('.tc-back .back'); if (el) el.style.backgroundImage = `url("${u}")`;
+    }
+  },
   /* build the table */
   build() {
     const R = this.R, deck = R.deck; R.built = true;
@@ -3465,6 +3832,7 @@ const Reading = {
       return { i, card, el, rev: false, slotted: false, revealed: false };
     });
     host.append(frag);
+    if (deck.back && deck.back.perCard) this.cardBacks(deck, bt);
     if (R.restoreItems) return this.buildRestored();
     R.order = shuffleArr(R.cards.slice()); /* the deck arrives truly shuffled */
     this.renderSlots(); this.positionSlots('draw', 0);
@@ -4162,10 +4530,10 @@ const Viewer = {
     $('#vInfo').innerHTML = `${it.pos ? `<div class="vi-pos">${esc(it.pos.label)}</div>` : `<div class="vi-pos">${esc(d.name)}</div>`}
       <div class="vi-name">${cardNameFull(it.card, it.rev)}</div>
       ${kws.length ? `<div class="vi-kw">${kws.map(esc).join(' · ')}</div>` : ''}`;
-    const { w, h } = this.size(), t = Math.max(2, w * .012), cr = cardRadius(d, w);
-    const ns = LITE ? 3 : 7, slices = Array.from({ length: ns }, (_, k) => `<div class="v3d-slice" style="transform:translateZ(${(-t / 2 + k * t / (ns - 1)).toFixed(2)}px)"></div>`).join('');
-    $('#vPos').innerHTML = `<div class="v3d-card" id="vCard" style="width:${w}px;height:${h}px;--cr:${cr};--t:${t}px">${slices}
-      <div class="v3d-face v3d-back">${backHTML(d)}<div class="v3d-sheen"></div></div>
+    const { w, h } = this.size(), t = stockOf(d, w), cr = cardRadius(d, w), edge = edgePaint(d);
+    this.gloss = glossOf(d);
+    $('#vPos').innerHTML = `<div class="v3d-card" id="vCard" style="width:${w}px;height:${h}px;--cr:${cr};--t:${t.toFixed(2)}px${edge ? `;--edge:${edge}` : ''}">${sliceHTML(t)}
+      <div class="v3d-face v3d-back">${backHTML(d, it.card)}<div class="v3d-sheen"></div></div>
       <div class="v3d-face v3d-front${it.rev && !this.up ? ' rev' : ''}">${faceHTML(d, it.card, { artIdx: it.artIdx })}<div class="v3d-sheen"></div></div>
     </div><div class="v3d-shadow"></div>`;
     this.place();
@@ -4223,8 +4591,9 @@ const Viewer = {
     const card = $('#vCard');
     if (card) {
       card.style.transform = `scale(${s.z.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)${s.rz ? ` rotateZ(${s.rz.toFixed(2)}deg)` : ''}`;
-      const rad = ry * Math.PI / 180, sx = 50 + Math.sin(rad) * 55 + rx * .6, op = clamp(.16 + Math.abs(Math.sin(rad)) * 1.3 + Math.abs(rx) / 70, 0, .95);
+      const rad = ry * Math.PI / 180, sx = 50 + Math.sin(rad) * 55 + rx * .6, op = clamp((.16 + Math.abs(Math.sin(rad)) * 1.3 + Math.abs(rx) / 70) * (this.gloss || 1), 0, .95);
       card.querySelectorAll('.v3d-sheen').forEach(sh => { sh.style.transform = `translateX(${(-sx * 1.8 / 2.8).toFixed(2)}%)`; sh.style.opacity = op.toFixed(2); });
+      card.style.setProperty('--hx', clamp(50 + Math.sin(rad) * 90, 0, 100).toFixed(1) + '%'); card.style.setProperty('--hy', clamp(50 - rx * 3.2, 0, 100).toFixed(1) + '%');
       const sh = card.nextElementSibling; if (sh) sh.style.transform = `rotateX(80deg) scaleX(${(.55 + .45 * Math.abs(Math.cos(rad))).toFixed(3)})`;
     }
     this.raf = requestAnimationFrame(t => this.loop(t));
@@ -4514,12 +4883,11 @@ const Book = {
    STUDIO — make your own decks: drop in art, frame it, write the book
    ===================================================================== */
 const SHAPES = [[.583, 'Tarot — 7 : 12'], [.7, 'Oracle — 7 : 10'], [.714, 'Poker — 5 : 7'], [.667, 'Classic — 2 : 3'], [1, 'Square']];
-const BORDERS = [['none', 'None'], ['thin', 'Fine gold line'], ['gold', 'Gilded frame'], ['white', 'White border'], ['black', 'Black border']];
 
 /* Every image object in a deck: back, card images, seed artworks. fn(image, holder, card) */
 function eachImage(d, fn) {
   if (d.back && d.back.image) fn(d.back.image, d.back, null);
-  (d.cards || []).forEach(c => { if (c.image) fn(c.image, c, c); (c.arts || []).forEach(a => { if (a.image) fn(a.image, a, c); }); });
+  (d.cards || []).forEach(c => { if (c.image) fn(c.image, c, c); (c.arts || []).forEach(a => { if (a.image) fn(a.image, a, c); }); if (c.back && c.back.image) fn(c.back.image, c.back, c); });
 }
 const SMALL_WORDS = /^(of|the|and|in|on|a|an|to|for|with|at|by)$/i;
 function prettyName(fname, n) {
@@ -4544,11 +4912,84 @@ function matchTarot(fname) {
   return null;
 }
 
+/* ---------- the Studio's card designer: looks, colours and controls ---------- */
+const SAMPLE_CARD = { id: 'sample-card', name: 'The Star', numeral: 'XVII', keywords: 'hope, renewal, guidance' };
+const BAND_COLORS = ['metal:gold', 'metal:silver', 'metal:rose', 'metal:holo', '#f4eee2', '#ffffff', '#efe2c8', '#0d0b12', '#151236', '#2b1d47', '#5a1f33', '#1f3a2c', '#173847'];
+const LINE_COLORS = ['metal:gold', 'metal:silver', 'metal:rose', 'metal:holo', '#1b1722', '#ffffff', '#f6e2aa', '#7a5a34', '#8b7cd0'];
+const TEXT_COLORS = ['metal:gold', 'metal:silver', 'metal:rose', 'metal:holo', '#fbf2dc', '#ffffff', '#1b1722', '#2e2650', '#5a3d22', '#f3c9d4'];
+const BG_COLORS = ['#120e22', '#000000', '#ffffff', '#f4eee2', '#151236', '#2b1d47', '#5a1f33', '#1f3a2c'];
+const BACK_BG = ['#151027', '#000000', '#ffffff', '#f4eee2', '#151236', '#2b1d47', '#5a1f33', '#1f3a2c'];
+/* a look sets the frame, the lettering and the finish — not which words a card shows */
+const LOOK_TEXT = ['place', 'style', 'font', 'size', 'color', 'bg', 'caps', 'spacing'];
+const LOOKS = [
+  ['clean', 'Clean', { frame: { style: 'none' }, text: { style: 'fade' } }],
+  ['classic', 'Classic tarot', { frame: { style: 'bandline', width: 3.6, head: 7, foot: 9.5, color: '#f4eee2', line: .5, lineColor: '#1b1722', gap: 0 }, text: { style: 'clean', font: 'cinzel', color: '#1b1722', size: .9, spacing: .1 }, finish: { texture: 'linen' }, edge: { color: 'white' } }],
+  ['noir', 'Black & gold', { frame: { style: 'bandline', width: 3.4, head: 6.5, foot: 10, color: '#0d0b12', line: .45, lineColor: 'metal:gold', gap: 1.2, corners: 'star' }, text: { style: 'clean', font: 'cinzel', color: 'metal:gold', size: .9, spacing: .16 }, finish: { surface: 'gloss' }, edge: { color: 'gold' } }],
+  ['gilded', 'Gilded', { frame: { style: 'bandline', width: 2.8, color: 'metal:gold', line: .35, lineColor: '#3d2a0c', gap: 0 }, text: { style: 'plate', font: 'cormorant', color: 'metal:gold', bg: '#17122b', size: .92 }, finish: { holo: 'shimmer', where: 'border', amount: .55 }, edge: { color: 'gold' } }],
+  ['rose', 'Rose gold', { frame: { style: 'banddouble', width: 3.2, foot: 10.5, color: '#2a1424', line: .32, lineColor: 'metal:rose', gap: 1.1 }, text: { style: 'clean', font: 'marcellus', color: 'metal:rose', size: .9, spacing: .14 }, finish: { holo: 'prism', where: 'border', amount: .4 }, edge: { color: 'rose' } }],
+  ['deco', 'Art deco', { frame: { style: 'double', line: .42, lineColor: 'metal:gold', gap: 2.4, corners: 'bracket' }, text: { style: 'band', font: 'josefin', color: 'metal:gold', bg: '#0f0e18', size: .82, spacing: .32 }, edge: { color: 'black' } }],
+  ['soft', 'Soft oracle', { frame: { style: 'band', width: 4.6, foot: 13, color: '#f6efe2' }, text: { style: 'clean', place: 'bottom', font: 'garamond', color: '#4a3b5c', caps: false, size: 1.02, spacing: .02 }, finish: { surface: 'matte', texture: 'grain' }, edge: { color: 'white' } }],
+  ['holo', 'Holo foil', { frame: { style: 'line', line: .6, lineColor: 'metal:holo', gap: 2.6, corners: 'star' }, text: { style: 'fade', font: 'cinzel', color: 'metal:holo', size: .95, spacing: .14 }, finish: { surface: 'gloss', holo: 'rainbow', where: 'card', amount: .42, back: true }, edge: { color: 'holo' } }],
+  ['night', 'Night sky', { frame: { style: 'bandline', width: 3, color: '#151236', line: .35, lineColor: 'metal:silver', gap: 1, corners: 'dot' }, text: { style: 'fade', font: 'cinzeld', color: 'metal:silver', bg: '#0b0a1e', size: .9 }, finish: { holo: 'sparkle', where: 'art', amount: .5 }, edge: { color: 'night' } }],
+  ['story', 'Storybook', { frame: { style: 'bandline', width: 4.4, foot: 11, color: '#efe2c8', line: .4, lineColor: '#7a5a34', gap: -1.4 }, text: { style: 'clean', place: 'bottom', font: 'fell', color: '#5a3d22', size: .95, spacing: .06 }, finish: { surface: 'matte', texture: 'aged' }, edge: { color: 'white' } }],
+];
+function applyLook(ds, look) {
+  const out = JSON.parse(JSON.stringify(ds));
+  out.frame = Object.assign({}, DESIGN_DEFAULTS.frame, look.frame || {});
+  LOOK_TEXT.forEach(k => { out.text[k] = look.text && k in look.text ? look.text[k] : DESIGN_DEFAULTS.text[k]; });
+  out.finish = Object.assign({}, DESIGN_DEFAULTS.finish, look.finish || {});
+  out.edge.color = (look.edge && look.edge.color) || DESIGN_DEFAULTS.edge.color;
+  return out;
+}
+/* how a slider's value is written beside it */
+const ratioLabel = a => { let best = null; for (let q = 1; q <= 16; q++) { const p = Math.round(a * q); if (p < 1) continue; const e = Math.abs(a - p / q); if (!best || e < best.e - 1e-9) best = { p, q, e }; } return best && best.e < .0025 ? `${best.p} : ${best.q}` : a.toFixed(3); };
+const FMT = {
+  n1: v => v.toFixed(1), n2: v => v.toFixed(2), opt: v => v ? v.toFixed(1) : '—', pct: v => Math.round(v * 100) + '%', zoom: v => v.toFixed(2) + '×',
+  mul: v => v.toFixed(1) + '×', deg: v => Math.round(v) + '°', move: v => (v > 0 ? '+' : '') + Math.round(v) + '%', ratio: ratioLabel,
+  corner: v => v ? (Math.round(v * 1000) / 10) + '%' : 'square',
+};
+const hex6 = c => { const m = /^#([0-9a-f])([0-9a-f])([0-9a-f])$/i.exec(c || ''); return m ? '#' + m[1] + m[1] + m[2] + m[2] + m[3] + m[3] : (/^#[0-9a-f]{6}$/i.test(c || '') ? c : '#000000'); };
+const colorName = c => isMetal(c) ? METALS[c.slice(6)][0] : c;
+const dzSl = (path, label, min, max, step, val, fmt = 'n1') => `<label class="dz-row"><span class="dz-l">${label}</span><input type="range" data-dz="${path}" min="${min}" max="${max}" step="${step}" value="${val}"><output data-out="${path}" data-fmt="${fmt}">${FMT[fmt](+val)}</output></label>`;
+const dzCh = (path, opts, val) => `<div class="dz-chips">${opts.map(([v, l, t]) => `<button class="chip${String(v) === String(val) ? ' on' : ''}" data-dz="${path}" data-v="${esc(String(v))}"${t ? ` title="${esc(t)}"` : ''}>${l}</button>`).join('')}</div>`;
+const dzTg = (path, label, val) => `<label class="toggle"><input type="checkbox" data-dz="${path}"${val ? ' checked' : ''}> ${label}</label>`;
+const dzCo = (path, label, val, list) => {
+  const own = !list.includes(val);
+  return `<div class="dz-row dz-co"><span class="dz-l">${label}</span><div class="dz-sw">${list.map(c => `<button class="dz-swatch${c === val ? ' on' : ''}${isMetal(c) ? ' metal' : ''}" data-dz="${path}" data-v="${c}" style="background:${paintOf(c)}" title="${esc(colorName(c))}" aria-label="${esc(colorName(c))}"></button>`).join('')}<label class="dz-pick${own ? ' on' : ''}" title="Any colour you like"><input type="color" data-dz="${path}" value="${hex6(solidOf(val))}" aria-label="${esc(label)} — any colour"><span style="background:${own ? cleanColor(val) : ''}"></span></label></div></div>`;
+};
+/* drag to move a picture in its frame, pinch (or scroll) to zoom it */
+function framer(el, getIm, live, done, wheel = true) {
+  const pts = new Map(); let st = null, pinch = null;
+  const ref = () => { const img = el.querySelector('img.art,img.bk-art'), box = img && (img.closest('.f-win') || img.closest('.back') || img.closest('.face')); return (box || el).getBoundingClientRect(); };
+  el.addEventListener('pointerdown', e => {
+    const im = getIm(); if (!im || e.button > 0) return;
+    el.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: +im.scale || 1 }; st = null; }
+    else { const r = ref(); st = { x: e.clientX, y: e.clientY, ix: +im.x || 0, iy: +im.y || 0, w: r.width || 1, h: r.height || 1 }; el.classList.add('dragging'); }
+  });
+  el.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const im = getIm(); if (!im) return;
+    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; im.scale = Math.round(clamp(pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, .2, 5) * 100) / 100; live(); return; }
+    if (!st) return;
+    im.x = Math.round((st.ix + (e.clientX - st.x) / st.w * 100) * 10) / 10; im.y = Math.round((st.iy + (e.clientY - st.y) / st.h * 100) * 10) / 10; live();
+  });
+  const end = e => { if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { st = null; el.classList.remove('dragging'); done(); } };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+  if (wheel) el.addEventListener('wheel', e => { const im = getIm(); if (!im) return; e.preventDefault(); im.scale = Math.round(clamp((+im.scale || 1) * Math.exp(-e.deltaY * .0015), .2, 5) * 100) / 100; live(); clearTimeout(el._wt); el._wt = setTimeout(done, 300); }, { passive: false });
+}
+function rrect(g, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2)); g.beginPath();
+  if (g.roundRect) { g.roundRect(x, y, w, h, r); return; }
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+
 const Studio = {
-  id: store.get('studioDeck', null), bound: false, _st: 0, _pending: null,
+  id: store.get('studioDeck', null), bound: false, _st: 0, _pending: null, tab: store.get('studioTab', 'cards'), dzI: 0,
   deck() { return this.id ? Decks.get(this.id) : null; },
   editable(d = this.deck()) { return Decks.isEditable(d); },
   select(id) {
+    if ((id || null) !== this.id) { this.dzI = 0; this.dzUndo = null; }
     this.id = id || null; store.set('studioDeck', this.id);
     if (currentView === 'studio') history.replaceState(null, '', this.id ? '#/studio/' + encodeURIComponent(this.id) : '#/studio');
     this.renderSide(); this.renderMain(); const v = $('#view-studio'); if (v) v.scrollTop = 0;
@@ -4605,11 +5046,10 @@ const Studio = {
   },
   renderMain() {
     const main = $('#stMain'); if (!main) return;
-    const d = this.deck();
+    const d = this.deck(); this.dzStop();
     if (!d) { main.innerHTML = this.emptyHTML(this.id && Decks.ready ? 'That deck isn’t here — it may have been deleted.' : ''); return; }
-    const ed = this.editable(d), repoOnly = !ed && d.source === 'repo';
-    const wasOpen = $('#stSettings') ? $('#stSettings').open : false;
-    main.innerHTML = `<div class="studio-head">
+    const ed = this.editable(d), repoOnly = !ed && d.source === 'repo', tab = ed ? this.tab : 'cards';
+    main.innerHTML = `<div class="studio-head" data-for="${esc(d.id)}">
         <div style="flex:1;min-width:240px">
           ${ed ? `<input class="name-input" id="stName" value="${esc(d.name)}" maxlength="80" aria-label="Deck name" spellcheck="false">` : `<div class="name-input" style="border:0">${esc(d.name)}</div>`}
           <div class="studio-badges"><span class="badge">${esc(deckTypeLabel(d))}</span><span class="badge gold" id="stCount"></span><span class="save-state" id="stState"></span></div>
@@ -4622,27 +5062,30 @@ const Studio = {
           <button class="icon-btn" data-a="more" aria-label="More options" title="More options">${ic('<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>')}</button>
         </div>
       </div>
-      ${ed ? this.settingsHTML(d, wasOpen) : (d.description ? `<div class="md serif-i" style="color:var(--ink-2);font-size:18px;max-width:780px;margin:4px 0 18px">${md(d.description)}</div>` : '')}
-      ${ed ? `<div class="dropbar" id="stDrop">${ICON.upload}<span class="serif-i" id="stDropText">${TOUCH ? 'Add pictures to make cards' : 'Drop images here to add cards'}${d.type === 'tarot' ? ' — tarot files are matched by name' : ''}</span><button class="btn small" data-a="pick">Choose images</button><button class="btn small ghost" data-a="addcard">${ICON.plus} Blank card</button></div>` : ''}
-      <div class="card-grid" id="stGrid"></div>`;
-    this.renderGrid(); this.paint();
+      ${ed ? `<div class="tabs st-tabs" role="tablist" aria-label="Deck">${[['cards', 'Cards'], ['design', 'Card design'], ['about', 'About the deck']].map(([k, l]) => `<button role="tab" data-stab="${k}" aria-selected="${tab === k}"${tab === k ? ' class="on"' : ''}>${l}</button>`).join('')}</div>`
+        : (d.description ? `<div class="md serif-i" style="color:var(--ink-2);font-size:18px;max-width:780px;margin:4px 0 18px">${md(d.description)}</div>` : '')}
+      <div id="stBody">${tab === 'design' ? this.designHTML(d) : tab === 'about' ? this.aboutHTML(d) : this.cardsHTML(d, ed)}</div>`;
+    const cnt = $('#stCount'); if (cnt) cnt.textContent = `${d.cards.length} card${d.cards.length === 1 ? '' : 's'}`;
+    if (tab === 'cards') this.renderGrid(); else if (tab === 'design') this.dzStart(d);
+    this.paint();
   },
-  settingsHTML(d, open) {
-    const known = SHAPES.some(([v]) => Math.abs(d.aspect - v) < .002);
-    const shapes = (known ? '' : `<option value="${d.aspect}" selected>Custom — ${d.aspect}</option>`) + SHAPES.map(([v, l]) => `<option value="${v}"${Math.abs(d.aspect - v) < .002 ? ' selected' : ''}>${l}</option>`).join('');
-    return `<details class="settings" id="stSettings"${open ? ' open' : ''}><summary>Deck settings · card back · guidebook introduction</summary><div class="settings-grid">
-      <div class="field" style="grid-column:1/-1"><label>About this deck — the first page of its guidebook</label><textarea class="input" data-s="description" rows="3" placeholder="What is this deck? Who made it, and how would you like it to be read?">${esc(d.description || '')}</textarea></div>
-      <div class="field"><label>Made by</label><input class="input" data-s="author" value="${esc(d.author || '')}" placeholder="Your name, the artists…"></div>
-      <div class="field"><label>Kind of deck</label><select class="input" data-s="type">${[['oracle', 'Oracle'], ['tarot', 'Tarot'], ['seed', 'Seed deck — teachings and their art']].map(([v, l]) => `<option value="${v}"${d.type === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
-      <div class="field"><label>Card shape</label><select class="input" data-s="aspect">${shapes}</select></div>
-      <div class="field"><label>Rounded corners</label><input type="range" data-s="radius" min="0" max=".12" step=".005" value="${d.radius ?? .05}" style="margin-top:12px"></div>
-      <div class="field"><label>Border</label><select class="input" data-s="border">${BORDERS.map(([v, l]) => `<option value="${v}"${(d.border || 'none') === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
-      <div class="field" style="gap:12px;justify-content:center"><label class="toggle"><input type="checkbox" data-s="showTitles"${d.showTitles !== false ? ' checked' : ''}> Names on the cards</label><label class="toggle"><input type="checkbox" data-s="reversals"${d.reversals ? ' checked' : ''}> Cards may appear reversed</label></div>
-      <div class="field" style="grid-column:1/-1"><label>Card back</label><div class="back-picker" id="stBacks">${this.backsHTML(d)}</div></div>
-    </div></details>`;
+  cardsHTML(d, ed) {
+    return `${ed ? `<div class="dropbar" id="stDrop">${ICON.upload}<span class="serif-i" id="stDropText">${TOUCH ? 'Add pictures to make cards' : 'Drop images here to add cards'}${d.type === 'tarot' ? ' — tarot files are matched by name' : ''}</span><button class="btn small" data-a="pick">Choose images</button><button class="btn small ghost" data-a="addcard">${ICON.plus} Blank card</button></div>` : ''}
+      <div class="card-grid" id="stGrid"></div>`;
+  },
+  aboutHTML(d) {
+    return `<div class="st-about">
+      <div class="field"><label>About this deck — the first page of its guidebook</label><textarea class="input" data-s="description" rows="5" placeholder="What is this deck? Who made it, and how would you like it to be read?">${esc(d.description || '')}</textarea></div>
+      <div class="grid2">
+        <div class="field"><label>Made by</label><input class="input" data-s="author" value="${esc(d.author || '')}" placeholder="Your name, the artists…"></div>
+        <div class="field"><label>Kind of deck</label><select class="input" data-s="type">${[['oracle', 'Oracle'], ['tarot', 'Tarot'], ['seed', 'Seed deck — teachings and their art']].map(([v, l]) => `<option value="${v}"${d.type === v ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+      </div>
+      <label class="toggle"><input type="checkbox" data-s="reversals"${d.reversals ? ' checked' : ''}> Cards may appear reversed</label>
+      <p class="hint-text" style="margin-top:16px">How the cards look — their shape and corners, border, words, foil and backs — is made in Card design.</p><button class="btn small" data-stab="design" style="margin-top:6px">${ICON.sparkle} Open Card design</button>
+    </div>`;
   },
   backsHTML(d) {
-    const custom = d.back && d.back.image;
+    const custom = hasImg(d.back && d.back.image);
     return Art.backStyles().map(b => `<button class="back-opt${!custom && d.back.style === b.id ? ' on' : ''}" data-back="${b.id}" title="${esc(b.name)}" style="aspect-ratio:${d.aspect}"><div class="back" ${Art.faces.attrs(Art.back(b.id, d.aspect), true)}></div></button>`).join('')
       + `<button class="back-opt${custom ? ' on' : ''}" data-back="upload" title="${custom ? 'Replace your own back image' : 'Use your own image'}" style="aspect-ratio:${d.aspect};display:grid;place-items:center;color:var(--gold)">${custom ? backHTML(d) : ICON.upload}</button>`;
   },
@@ -4655,7 +5098,7 @@ const Studio = {
   tileHTML(d, c, i, ed) {
     const needsArt = ed && !cardImage(d, c) && !d.art && d.type !== 'seed';
     return `<div class="ctile" data-i="${i}"${ed ? ' draggable="true"' : ''} tabindex="0" role="button" aria-label="${esc(c.name)}">
-      <div class="cface" style="--ar:${d.aspect};border-radius:${cardRadius(d, 132)}">${faceHTML(d, c)}${needsArt ? `<div class="empty-drop">${TOUCH ? '<b>Add art</b>tap here' : '<b>Drop art here</b>or click'}</div>` : ''}
+      <div class="cface" style="--ar:${d.aspect};border-radius:${radiusPct(d)}">${faceHTML(d, c)}${needsArt ? `<div class="empty-drop">${TOUCH ? '<b>Add art</b>tap here' : '<b>Drop art here</b>or click'}</div>` : ''}
         <div class="ct-tools"><button data-t="view" title="Hold it in 3D" aria-label="View in 3D">${ICON.eye}</button>${ed ? `<button data-t="del" title="Delete this card" aria-label="Delete card">${ICON.trash}</button>` : ''}</div>
       </div><div class="ct-name">${esc(c.name)}</div></div>`;
   },
@@ -4696,6 +5139,12 @@ const Studio = {
     const t = e.target, d = this.deck();
     const di = t.closest('.deck-item'); if (di) { this.select(di.dataset.deck); return; }
     const tm = t.closest('[data-tmpl]'); if (tm) { this.create(tm.dataset.tmpl); return; }
+    const tb = t.closest('[data-stab]'); if (tb) { this.setTab(tb.dataset.stab); return; }
+    if (d && this.editable(d)) {
+      const pk = t.closest('[data-dz][data-v]'); if (pk) { this.dzPick(d, pk); return; }
+      const dx = t.closest('[data-dzx]'); if (dx) { this.dzAction(d, dx.dataset.dzx, dx); return; }
+    }
+    const dv = t.closest('[data-dzv]'); if (dv && d) { this.dzView(d, dv.dataset.dzv); return; }
     const bk = t.closest('[data-back]'); if (bk) { this.setBack(bk.dataset.back); return; }
     const tool = t.closest('[data-t]');
     if (tool && d) { e.stopPropagation(); const i = +tool.closest('.ctile').dataset.i; if (tool.dataset.t === 'view') this.view(i); else this.deleteCard(d, i); return; }
@@ -4704,18 +5153,18 @@ const Studio = {
   },
   onInput(e) {
     const d = this.deck(), t = e.target; if (!d || !this.editable(d)) return;
+    if (t.dataset.dz && t.type !== 'checkbox') { this.dzInput(d, t); return; }
     if (t.id === 'stName') { d.name = t.value.trim() || 'Untitled deck'; const n = $('.deck-item.on .di-name'); if (n) n.textContent = d.name; this.touch(d); return; }
-    if (t.dataset.s === 'description' || t.dataset.s === 'author') { d[t.dataset.s] = t.value; this.touch(d); return; }
-    if (t.dataset.s === 'radius') { d.radius = +t.value; this.touch(d); clearTimeout(this._gt); this._gt = setTimeout(() => this.renderGrid(), 120); }
+    if (t.dataset.s === 'description' || t.dataset.s === 'author') { d[t.dataset.s] = t.value; this.touch(d); }
   },
   onChange(e) {
-    const d = this.deck(), t = e.target, k = t.dataset.s; if (!d || !k || !this.editable(d)) return;
-    if (k === 'description' || k === 'author' || k === 'radius') return;
-    let v = t.type === 'checkbox' ? t.checked : t.value; if (k === 'aspect') v = +v;
+    const d = this.deck(), t = e.target; if (!d || !this.editable(d)) return;
+    if (t.dataset.dz) { if (t.type === 'checkbox' || t.type === 'color') this.dzInput(d, t); return; }
+    const k = t.dataset.s; if (!k || k === 'description' || k === 'author') return;
+    const v = t.type === 'checkbox' ? t.checked : t.value;
     d[k] = v; this.touch(d);
     if (k === 'type') { if (v === 'seed' && !d.artMode) d.artMode = 'featured'; this.renderMain(); return; }
-    if (k === 'aspect') $('#stBacks').innerHTML = this.backsHTML(d);
-    this.renderGrid(); this.renderSide();
+    this.renderSide();
   },
   async action(a) {
     const d = this.deck();
@@ -4742,6 +5191,7 @@ const Studio = {
       d = { ...base, name: t === 'majors' ? 'My Major Arcana' : 'My Tarot Deck', type: 'tarot', aspect: .583, radius: .04, reversals: true, back: { style: 'night' }, cards };
     } else d = { ...base, name: 'My Oracle Deck' };
     d = normalizeDeck(d);
+    d.design = designFromLegacy(d); if (d.type === 'tarot') d.design.text.number = 'own'; /* a new deck begins with a design to shape */
     await Decks.save(d); this.select(d.id); Sound.soft();
     setTimeout(() => { const n = $('#stName'); if (n) { n.focus(); n.select(); } }, 80);
   },
@@ -4820,44 +5270,91 @@ const Studio = {
     const old = d.back && d.back.image;
     if (v === 'upload') {
       const [f] = await pickFiles({ multiple: false }); if (!f) return;
-      const im = await Img.fromFile(f, 1200).catch(e => { toast(e.message, 'err'); return null; }); if (!im) return;
-      d.back = { style: d.back.style || 'celestial', image: im };
-    } else d.back = { style: v };
-    if (old && old.local) Img.del(old.local);
-    this.touch(d); $('#stBacks').innerHTML = this.backsHTML(d); this.renderSide(); Sound.tap();
+      const im = await Img.fromFile(f, 1600).catch(e => { toast(e.message, 'err'); return null; }); if (!im) return;
+      d.back.image = im;
+    } else { d.back.style = v; delete d.back.image; }
+    if (old && old.local && old !== d.back.image) Img.del(old.local);
+    this.touch(d); this.afterBack(d); Sound.tap();
+  },
+  afterBack(d) {
+    const bp = $('#stBacks'); if (bp) bp.innerHTML = this.backsHTML(d);
+    if ($('#dz')) { this.dzSection(d, 'back'); this.dzRender(d, 'back.image'); this.dzSide('back'); }
+    this.renderSide();
+  },
+  /* a card's own back, when the deck lets every card have one */
+  async setCardBack(d, c, file) {
+    const im = await Img.fromFile(file, 1600).catch(e => { toast(e.message || 'That image could not be read.', 'err'); return null; }); if (!im) return null;
+    const old = c.back && c.back.image; c.back = { image: im }; if (old && old.local) Img.del(old.local);
+    this.touch(d); return im;
+  },
+  removeCardBack(d, c) { const old = c.back && c.back.image; delete c.back; if (old && old.local) Img.del(old.local); this.touch(d); },
+  cardBackCount(d) { return d.cards.filter(c => c.back && hasImg(c.back.image)).length; },
+  /* many backs at once: matched to cards by name (tarot names too) or by number, then given out in order */
+  async bulkBacks(d) {
+    const files = (await pickFiles({ multiple: true })).filter(f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|gif|avif|bmp)$/i.test(f.name)).sort((a, b) => naturalSort(a.name, b.name));
+    if (!files.length) return;
+    const strip = s => String(s).replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[_\-.+]+/g, ' ').replace(/\b(backs?|reverse|rear|verso)\b/ig, ' ');
+    const norm = s => strip(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(), bare = s => norm(s).replace(/^\d+\s*/, '').replace(/^the\s+/, '');
+    const byName = new Map(); d.cards.forEach(c => { byName.set(norm(c.name), c); byName.set(bare(c.name), c); });
+    const used = new Set(), say = s => { const el = $('#dzBulk'); if (el) el.textContent = s; };
+    let n = 0, k = 0;
+    for (const f of files) {
+      say(`Adding ${++k} of ${files.length}…`);
+      const tid = d.type === 'tarot' ? matchTarot(strip(f.name)) : null;
+      let c = (tid && d.cards.find(x => x.id === tid)) || byName.get(norm(f.name)) || byName.get(bare(f.name));
+      if (!c) { const m = norm(f.name).match(/^(\d{1,3})\b/); if (m && d.cards[+m[1] - 1]) c = d.cards[+m[1] - 1]; }
+      if (c && used.has(c)) c = null;
+      if (!c) c = d.cards.find(x => !used.has(x) && !(x.back && hasImg(x.back.image))) || d.cards.find(x => !used.has(x));
+      if (!c) break;
+      used.add(c); if (await this.setCardBack(d, c, f)) n++;
+    }
+    d.back.perCard = true; this.touch(d); say('');
+    if ($('#dz')) { this.dzSection(d, 'back'); this.dzRender(d, 'back.perCard'); this.dzSide('back'); }
+    toast(n ? `${n} card${n > 1 ? 's have their' : ' has its'} own back now.` : 'No backs were added.', n ? 'ok' : 'err', 4200); Sound.soft();
   },
 
   /* ---------- the card editor ---------- */
   edit(i) {
     const d = this.deck(); if (!d || !this.editable(d) || !d.cards[i]) return;
-    let idx = i;
-    const m = Modal.open({ cls: 'wide', body: '', onClose: () => { this.flushSave(); this.renderGrid(); } });
+    let idx = i, side = 'front';
+    const m = Modal.open({ cls: 'wide', body: '', onClose: () => { this.flushSave(); this.renderGrid(); if ($('#dz')) this.dzRender(d, 'card'); } });
+    const imOf = c => side === 'back' ? (c.back && hasImg(c.back.image) ? c.back.image : null) : this.editIm(d, c);
+    /* the card as it will look, border and words and all, while its picture is placed */
+    const frameInner = c => {
+      const im = imOf(c), drop = what => `<div class="fe-empty${side === 'back' ? ' fe-over' : ''}">${ICON.upload}<b class="serif-i" style="font-size:19px;color:var(--ink-2);font-weight:400">${TOUCH ? 'Add ' + what : 'Drop ' + what + ' here'}</b>${TOUCH ? 'tap to choose a picture' : 'or click to choose a file'}</div>`;
+      if (side === 'back') return backHTML(d, c) + (im ? '' : drop('this card’s own back'));
+      return im ? faceHTML(d, c) : drop('an image');
+    };
+    const refresh = debounce(() => { const c = d.cards[idx], fr = $('#feFrame', m.card); if (!c || !fr || !imOf(c)) return; fr.querySelectorAll('.face,.back').forEach(x => x.remove()); fr.insertAdjacentHTML('afterbegin', frameInner(c)); this.frameApply(m.card, imOf(c)); }, 140);
     const draw = () => {
       const c = d.cards[idx]; if (!c) { m.close(); return; }
-      const seed = d.type === 'seed', tarot = d.type === 'tarot', im = this.editIm(d, c);
-      const more = ['subtitle', 'numeral', 'upright', 'reversed', 'reflection', 'affirmation', 'credit'].some(k => c[k]);
+      const per = !!(d.back && d.back.perCard); if (!per) side = 'front';
+      const seed = d.type === 'seed', tarot = d.type === 'tarot', im = imOf(c), back = side === 'back';
+      const more = ['subtitle', 'upright', 'reversed', 'reflection', 'affirmation', 'credit'].some(k => c[k]);
       const f = (k, v) => `data-f="${k}" value="${esc(v || '')}"`;
       m.body.innerHTML = `<div style="margin:-6px 0 14px;padding-right:46px"><div class="caps">${esc(d.name)} · card ${idx + 1} of ${d.cards.length}</div><h3 style="font-family:var(--font-display);font-weight:500;font-size:30px;line-height:1.1" id="edTitle">${esc(c.name || 'Untitled')}</h3></div>
       <div class="editor">
         <div class="fe">
-          <div class="fe-frame" id="feFrame" style="--ar:${d.aspect};border-radius:${cardRadius(d, 340)}">${im ? `<img id="feImg" alt="" draggable="false" ${imgAttrs(d, im, null)}>` : `<div class="fe-empty">${ICON.upload}<b class="serif-i" style="font-size:19px;color:var(--ink-2);font-weight:400">${TOUCH ? 'Add an image' : 'Drop an image here'}</b>${TOUCH ? 'tap to choose a picture' : 'or click to choose a file'}</div>`}<div class="guide" style="border-radius:inherit"></div></div>
+          ${per ? `<div class="seg fe-side" role="group" aria-label="Side of the card"><button data-ed="front"${back ? '' : ' class="on"'}>Front</button><button data-ed="back"${back ? ' class="on"' : ''}>Its own back</button></div>` : ''}
+          <div class="fe-frame${im ? '' : ' empty'}" id="feFrame" style="--ar:${d.aspect};border-radius:${radiusPct(d)}">${frameInner(c)}<div class="guide" style="border-radius:inherit"></div></div>
           ${im ? `<div class="fe-controls">
             <label class="rl"><span>Zoom</span><input type="range" id="feZoom" min=".3" max="4" step=".01"><span id="feZoomV"></span></label>
             <label class="rl"><span>Turn</span><input type="range" id="feRot" min="-180" max="180" step="1"><span id="feRotV"></span></label>
             <div class="row" style="justify-content:center;gap:6px"><button class="btn small" data-fe="fill" title="Fill the card, cropping the edges">Fill</button><button class="btn small" data-fe="fit" title="Show the whole image">Whole image</button><button class="btn small" data-fe="r90">${ICON.refresh} 90°</button><button class="btn small ghost" data-fe="reset">Reset</button></div>
-            <div class="row" style="justify-content:center;gap:6px"><button class="btn small" data-fe="replace">${ICON.image} Replace</button><button class="btn small ghost danger" data-fe="remove">${ICON.trash} Remove image</button></div>
-            <p class="hint-text" style="text-align:center">${TOUCH ? 'Drag to move · pinch to zoom' : 'Drag to move · scroll or pinch to zoom'}</p></div>` : ''}
+            <div class="row" style="justify-content:center;gap:6px"><button class="btn small" data-fe="replace">${ICON.image} Replace</button><button class="btn small ghost danger" data-fe="remove">${ICON.trash} ${back ? 'Remove this back' : 'Remove image'}</button></div>
+            <p class="hint-text" style="text-align:center">${TOUCH ? 'Drag to move · pinch to zoom' : 'Drag to move · scroll or pinch to zoom'}</p></div>`
+          : back ? `<p class="hint-text" style="text-align:center;max-width:340px">Until it has its own, this card shows the deck’s back.</p>` : ''}
         </div>
         <div class="editor-fields">
-          <div class="field"><label>Name</label><input class="input" ${f('name', c.name)} maxlength="80"></div>
+          <div class="ed-namerow"><div class="field"><label>Name</label><input class="input" ${f('name', c.name)} maxlength="80"></div><div class="field"><label>Number</label><input class="input" ${f('numeral', c.numeral)} placeholder="${tarot ? 'e.g. VII' : 'e.g. 7'}" maxlength="12"></div></div>
           <div class="field"><label>Keywords</label><input class="input" ${f('keywords', kwList(c.keywords).join(', '))} placeholder="e.g. trust, beginnings, the leap"></div>
+          <label class="toggle ed-plain"><input type="checkbox" data-fp="words"${c.plain ? '' : ' checked'}> Name and words on this card</label>
           <div class="field"><label>${seed ? 'The message — the teaching itself' : 'Meaning — what the guidebook shows'}</label><textarea class="input" data-f="meaning" rows="6" placeholder="${seed ? 'The words of the seed…' : 'What does this card say? Write freely — **bold**, *italic* and - lists work.'}">${esc(c.meaning || '')}</textarea></div>
           ${seed ? `<div class="grid2"><div class="field"><label>Planted by</label><input class="input" ${f('seed.contributor', c.seed && c.seed.contributor)}></div><div class="field"><label>Tags</label><input class="input" ${f('seed.tags', c.seed && c.seed.tags)} placeholder="e.g. patience, rest"></div></div>
             <div class="field"><label>The story behind it</label><textarea class="input" data-f="seed.story" rows="3">${esc((c.seed && c.seed.story) || '')}</textarea></div>
             ${(c.arts || []).length ? `<div class="field"><label>Artist of the shown artwork</label><input class="input" ${f('art.artist', (c.arts.find(a => a.id === c.featured) || c.arts[0]).artist)}></div>` : ''}` : ''}
           <details class="settings"${more ? ' open' : ''}><summary>More for the guidebook</summary><div class="grid2" style="padding-bottom:12px">
-            <div class="field"><label>Subtitle</label><input class="input" ${f('subtitle', c.subtitle)}></div>
-            <div class="field"><label>Number</label><input class="input" ${f('numeral', c.numeral)} placeholder="e.g. VII"></div>
+            <div class="field" style="grid-column:1/-1"><label>Subtitle</label><input class="input" ${f('subtitle', c.subtitle)}></div>
             <div class="field" style="grid-column:1/-1"><label>${tarot ? 'Upright — in the light' : 'In the light'}</label><textarea class="input" data-f="upright" rows="3">${esc(c.upright || '')}</textarea></div>
             <div class="field" style="grid-column:1/-1"><label>${tarot ? 'Reversed — in shadow' : 'The shadow side'}</label><textarea class="input" data-f="reversed" rows="3">${esc(c.reversed || '')}</textarea></div>
             <div class="field" style="grid-column:1/-1"><label>A question to sit with</label><input class="input" ${f('reflection', c.reflection)}></div>
@@ -4871,7 +5368,7 @@ const Studio = {
           <button class="btn small ghost" data-ed="left" title="Move this card earlier"${idx ? '' : ' disabled'}>‹ Move</button><button class="btn small ghost" data-ed="right" title="Move this card later"${idx < d.cards.length - 1 ? '' : ' disabled'}>Move ›</button></div>
         <div class="row" style="gap:6px"><button class="btn small ghost" data-ed="view">${ICON.eye} 3D</button><button class="btn small ghost" data-ed="book">${ICON.book} In the book</button><button class="btn small ghost danger" data-ed="del">${ICON.trash} Delete</button><button class="btn small primary" data-ed="done">Done</button></div>
       </div>`;
-      this.bindFrame(d, c, m.card, draw);
+      this.bindFrame(d, c, m.card, draw, imOf, side);
     };
     m.body.addEventListener('input', e => {
       const k = e.target.dataset.f, c = d.cards[idx]; if (!k || !c) return;
@@ -4881,11 +5378,18 @@ const Studio = {
       else if (v) c[k] = v; else delete c[k];
       if (k === 'name') { c.name = v.trim() || 'Untitled'; const h = $('#edTitle', m.card); if (h) h.textContent = c.name; }
       delete c.example; this.touch(d);
+      if (side === 'front' && ['name', 'numeral', 'keywords', 'subtitle'].includes(k)) refresh();
+    });
+    m.body.addEventListener('change', e => {
+      if (e.target.dataset.fp !== 'words') return; const c = d.cards[idx]; if (!c) return;
+      if (e.target.checked) delete c.plain; else c.plain = true;
+      this.touch(d); this.renderTile(d, c); if (side === 'front') refresh();
     });
     m.body.addEventListener('click', async e => {
       const b = e.target.closest('[data-ed],[data-fe]'); if (!b) return; const c = d.cards[idx]; if (!c) return;
-      const a = b.dataset.ed || b.dataset.fe, im = this.editIm(d, c);
-      if (a === 'prev' && idx > 0) { idx--; draw(); }
+      const a = b.dataset.ed || b.dataset.fe, im = imOf(c);
+      if (a === 'front' || a === 'back') { if (side !== a) { side = a; draw(); } }
+      else if (a === 'prev' && idx > 0) { idx--; draw(); }
       else if (a === 'next' && idx < d.cards.length - 1) { idx++; draw(); }
       else if (a === 'left' && idx > 0) { this.move(d, idx, idx - 1); idx--; draw(); }
       else if (a === 'right' && idx < d.cards.length - 1) { this.move(d, idx, idx + 1); idx++; draw(); }
@@ -4893,53 +5397,374 @@ const Studio = {
       else if (a === 'book') { await this.flushSave(); Book.open(d, c.id); }
       else if (a === 'del') { if (await this.deleteCard(d, idx)) { if (!d.cards.length) m.close(); else { idx = Math.min(idx, d.cards.length - 1); draw(); } } }
       else if (a === 'done') m.close();
-      else if (a === 'replace') { const [f] = await pickFiles({ multiple: false }); if (f && await this.setImage(d, c, f)) draw(); }
-      else if (a === 'remove') { if (await Modal.confirm('Remove this image?', 'The card stays; only its image is removed.', 'Remove', true)) { await this.removeImage(d, c); draw(); } }
+      else if (a === 'replace') { const [fl] = await pickFiles({ multiple: false }); if (fl && (side === 'back' ? await this.setCardBack(d, c, fl) : await this.setImage(d, c, fl))) draw(); }
+      else if (a === 'remove') {
+        if (side === 'back') { if (await Modal.confirm('Remove this card’s back?', 'It will show the deck’s back again.', 'Remove', true)) { this.removeCardBack(d, c); draw(); } }
+        else if (await Modal.confirm('Remove this image?', 'The card stays; only its image is removed.', 'Remove', true)) { await this.removeImage(d, c); draw(); }
+      }
       else if (im) {
         if (a === 'fill') { delete im.fit; im.x = 0; im.y = 0; im.scale = 1; }
         else if (a === 'fit') { im.fit = 'contain'; im.x = 0; im.y = 0; im.scale = 1; }
         else if (a === 'r90') { let r = (+im.rotate || 0) + 90; if (r > 180) r -= 360; im.rotate = r; }
         else if (a === 'reset') { delete im.fit; im.x = 0; im.y = 0; im.scale = 1; im.rotate = 0; }
-        this.frameApply(d, c, m.card); this.touch(d); this.renderTile(d, c);
+        this.frameApply(m.card, im); this.touch(d); this.renderTile(d, c);
       }
     });
     draw();
   },
-  frameApply(d, c, root) {
-    const im = this.editIm(d, c), img = $('#feImg', root); if (!im || !img) return;
-    img.style.cssText = frameStyle(im);
+  frameApply(root, im) {
+    if (!im) return;
+    $$('#feFrame img.art,#feFrame img.bk-art', root).forEach(img => { img.style.cssText = frameStyle(im); });
     const z = $('#feZoom', root), r = $('#feRot', root);
     if (z) { z.value = im.scale || 1; $('#feZoomV', root).textContent = (+(im.scale || 1)).toFixed(2) + '×'; }
     if (r) { r.value = im.rotate || 0; $('#feRotV', root).textContent = Math.round(+im.rotate || 0) + '°'; }
   },
-  bindFrame(d, c, root, redraw) {
+  bindFrame(d, c, root, redraw, imOf, side) {
     const frame = $('#feFrame', root); if (!frame) return;
-    const img = $('#feImg', root), apply = () => this.frameApply(d, c, root);
-    let tileT = 0; const changed = () => { apply(); this.touch(d); clearTimeout(tileT); tileT = setTimeout(() => this.renderTile(d, c), 250); };
+    const back = side === 'back', setFile = async fl => { if (fl && (back ? await this.setCardBack(d, c, fl) : await this.setImage(d, c, fl))) redraw(); };
+    let tileT = 0; const apply = () => this.frameApply(root, imOf(c));
+    const changed = () => { apply(); this.touch(d); clearTimeout(tileT); tileT = setTimeout(() => this.renderTile(d, c), 250); };
     frame.addEventListener('dragover', e => { if (Array.from(e.dataTransfer.types || []).includes('Files')) { e.preventDefault(); e.stopPropagation(); frame.classList.add('over'); } });
     frame.addEventListener('dragleave', () => frame.classList.remove('over'));
-    frame.addEventListener('drop', async e => { e.preventDefault(); e.stopPropagation(); frame.classList.remove('over'); const fl = e.dataTransfer.files[0]; if (fl && await this.setImage(d, c, fl)) redraw(); });
-    if (!img) { frame.style.cursor = 'pointer'; frame.onclick = async () => { const [fl] = await pickFiles({ multiple: false }); if (fl && await this.setImage(d, c, fl)) redraw(); }; return; }
+    frame.addEventListener('drop', e => { e.preventDefault(); e.stopPropagation(); frame.classList.remove('over'); setFile(e.dataTransfer.files[0]); });
+    if (!imOf(c)) { frame.style.cursor = 'pointer'; frame.onclick = async () => { const [fl] = await pickFiles({ multiple: false }); setFile(fl); }; return; }
     apply();
-    const pts = new Map(); let st = null, pinch = null;
-    frame.addEventListener('pointerdown', e => {
-      frame.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const im = this.editIm(d, c);
-      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: +im.scale || 1 }; st = null; }
-      else { st = { x: e.clientX, y: e.clientY, ix: +im.x || 0, iy: +im.y || 0 }; frame.classList.add('dragging'); }
-    });
-    frame.addEventListener('pointermove', e => {
-      if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
-      const im = this.editIm(d, c), r = frame.getBoundingClientRect();
-      if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; im.scale = Math.round(clamp(pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch.d, .2, 5) * 100) / 100; apply(); return; }
-      if (!st) return;
-      im.x = Math.round((st.ix + (e.clientX - st.x) / r.width * 100) * 10) / 10; im.y = Math.round((st.iy + (e.clientY - st.y) / r.height * 100) * 10) / 10; apply();
-    });
-    const end = e => { if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) { st = null; frame.classList.remove('dragging'); changed(); } };
-    frame.addEventListener('pointerup', end); frame.addEventListener('pointercancel', end);
-    frame.addEventListener('wheel', e => { e.preventDefault(); const im = this.editIm(d, c); im.scale = Math.round(clamp((+im.scale || 1) * Math.exp(-e.deltaY * .0015), .2, 5) * 100) / 100; changed(); }, { passive: false });
+    framer(frame, () => imOf(c), apply, changed);
     const z = $('#feZoom', root), rt = $('#feRot', root);
-    if (z) z.oninput = () => { this.editIm(d, c).scale = +z.value; changed(); };
-    if (rt) rt.oninput = () => { this.editIm(d, c).rotate = +rt.value; changed(); };
+    if (z) z.oninput = () => { imOf(c).scale = +z.value; changed(); };
+    if (rt) rt.oninput = () => { imOf(c).rotate = +rt.value; changed(); };
+  },
+
+  /* ---------- card design: the card in 3D beside every control, changing as they move ---------- */
+  setTab(t) {
+    if (!['cards', 'design', 'about'].includes(t)) t = 'cards';
+    if (t === this.tab && $('#stBody')) return;
+    this.tab = t; store.set('studioTab', t); this.flushSave(); this.renderMain();
+  },
+  dsOf(d) { return d.design ? design(d) : design({ design: designFromLegacy(d) }); },
+  dzCardOf(d) { const n = d.cards.length; if (!n) return SAMPLE_CARD; this.dzI = clamp(this.dzI || 0, 0, n - 1); return d.cards[this.dzI]; },
+  dzOpen() { const v = store.get('dzOpen', null); return Array.isArray(v) ? v : ['looks', 'shape', 'border', 'words']; },
+  designHTML(d) {
+    const sec = (k, title) => `<details class="settings dz-sec" data-sec="${k}"${this.dzOpen().includes(k) ? ' open' : ''}><summary>${title}</summary><div class="dz-body">${this.dzBody(d, k)}</div></details>`;
+    return `<div class="dz" id="dz">
+      <div class="dz-stage" id="dzStage">
+        <div class="dz-3d" id="dz3d" title="${TOUCH ? 'Drag to turn the card' : 'Drag to turn the card · double-click to turn it over'}"></div>
+        <div class="dz-bar">
+          <button class="icon-btn" data-dzv="prev" aria-label="Previous card" title="Previous card">${ICON.prev}</button>
+          <div class="seg dz-side" id="dzSide" role="group" aria-label="Side"><button data-dzv="front" class="on">Front</button><button data-dzv="back">Back</button></div>
+          <button class="icon-btn" data-dzv="next" aria-label="Next card" title="Next card">${ICON.next}</button>
+        </div>
+        <div class="dz-cname" id="dzName"></div>
+      </div>
+      <div class="dz-panel" id="dzPanel">
+        ${sec('looks', 'Looks — begin from a style')}${sec('shape', 'Shape, corners &amp; edge')}${sec('border', 'Border &amp; lines')}${sec('words', 'Words on the card')}
+        ${sec('finish', 'Finish &amp; holographic foil')}${sec('back', 'The back')}${sec('own', 'Made in your own software')}
+      </div>
+    </div>`;
+  },
+  dzBody(d, k) {
+    const ds = this.dsOf(d), card = this.dzCardOf(d);
+    if (k === 'looks') {
+      const base = this.dsOf(d);
+      return `<div class="dz-looks">${LOOKS.map(([id, name, look]) => `<button class="dz-look" data-dzx="look" data-k="${id}" title="${esc(name)}"><span class="dz-mini" style="aspect-ratio:${d.aspect};border-radius:${radiusPct(d)}">${faceHTML({ ...d, design: applyLook(base, look) }, card)}</span><span class="dz-lname">${esc(name)}</span></button>`).join('')}</div>
+        <div class="row dz-acts">${this.dzUndo && this.dzUndo.id === d.id ? `<button class="btn small ghost" data-dzx="undo">${ICON.reset} Undo the look</button>` : ''}</div>
+        <p class="hint-text">A look sets the border, the lettering and the finish at once. Change any part of it below.</p>`;
+    }
+    if (k === 'shape') {
+      const a = d.aspect || .6, known = SHAPES.find(([v]) => Math.abs(v - a) < .002);
+      return `${dzCh('deck.aspect', SHAPES.map(([v, l]) => [v, l.replace(' — ', ' · ')]), known ? known[0] : '')}
+        ${dzSl('deck.aspect', 'Width : height', .5, 1, .001, a, 'ratio')}
+        ${dzSl('deck.radius', 'Rounded corners', 0, .16, .002, d.radius ?? .05, 'corner')}
+        <div class="dz-l2">The edge, seen in 3D</div>
+        ${dzCh('edge.color', Object.entries(EDGES).map(([v, [n, g]]) => [v, `<i class="dz-dot" style="background:${g}"></i>${n}`]), ds.edge.color)}
+        ${dzSl('edge.stock', 'Card thickness', .4, 3, .05, ds.edge.stock, 'mul')}`;
+    }
+    if (k === 'border') {
+      const fr = ds.frame, F = FRAMES[fr.style] || FRAMES.none, band = !!F[1], lines = F[2];
+      return `${dzCh('frame.style', Object.entries(FRAMES).map(([v, [n]]) => [v, n]), fr.style)}
+        ${band ? `<div class="dz-l2">The border</div>
+          ${dzSl('frame.width', 'Width', 0, 14, .1, fr.width, 'n1')}
+          ${dzSl('frame.head', 'Room at the top', 0, 24, .1, fr.head, 'opt')}
+          ${dzSl('frame.foot', 'Room at the bottom', 0, 30, .1, fr.foot, 'opt')}
+          ${dzCo('frame.color', 'Colour', fr.color, BAND_COLORS)}
+          <div class="dz-tg">${dzTg('frame.inside', 'The picture sits inside the border', fr.inside)}${dzTg('frame.round', 'Rounded inner corners', fr.round)}</div>` : ''}
+        ${lines ? `<div class="dz-l2">${lines > 1 ? 'The lines' : 'The line'}</div>
+          ${dzSl('frame.line', 'Thickness', .15, 2.5, .05, fr.line, 'n2')}
+          ${dzSl('frame.gap', band ? 'Distance from the border' : 'Distance from the edge', band ? -4 : 0, 10, .1, fr.gap, 'n1')}
+          ${dzCo('frame.lineColor', 'Colour', fr.lineColor, LINE_COLORS)}` : ''}
+        <div class="dz-l2">In the corners</div>
+        ${dzCh('frame.corners', [['none', 'Nothing'], ['star', '✦ Stars'], ['bracket', '⌜ Brackets'], ['dot', '• Dots']], fr.corners)}
+        ${!lines && fr.corners !== 'none' ? dzCo('frame.lineColor', 'Colour', fr.lineColor, LINE_COLORS) : ''}
+        ${!lines && !band ? '<p class="hint-text">Choose a border or a line above to frame the picture.</p>' : '<p class="hint-text">Sizes are in hundredths of the card’s width. Room at the top and bottom makes a taller border for the number and the name, as on many tarot cards.</p>'}`;
+    }
+    if (k === 'words') {
+      const tx = ds.text; useFonts(Object.keys(FONTS));
+      return `<div class="dz-tg">${dzTg('text.name', 'The card’s name', tx.name)}${dzTg('text.sub', 'Its subtitle, when it has one', tx.sub !== false)}</div>
+        <div class="dz-l2">Number</div>${dzCh('text.number', [['none', 'None'], ['own', 'Their own', 'Tarot numbers, or the numbers you wrote'], ['roman', 'I · II · III', 'Roman numerals, by place in the deck'], ['arabic', '1 · 2 · 3', 'Numbers, by place in the deck']], tx.number)}
+        <div class="dz-l2">Keywords</div>${dzCh('text.keywords', [[0, 'None'], [1, 'One'], [2, 'Two'], [3, 'Three']], tx.keywords)}
+        <div class="dz-l2">Where they go</div>${dzCh('text.place', [['split', 'Number above, name below'], ['bottom', 'All below'], ['top', 'All above']], tx.place)}
+        <div class="dz-l2">Lettering</div>
+        <div class="dz-fonts">${Object.entries(FONTS).map(([v, f]) => `<button class="dz-font${v === tx.font ? ' on' : ''}" data-dz="text.font" data-v="${v}" style="font-family:${f[1]};font-weight:${f[3]}">${esc(f[0])}</button>`).join('')}</div>
+        ${dzSl('text.size', 'Size', .5, 1.8, .01, tx.size, 'pct')}
+        ${dzSl('text.spacing', 'Letter spacing', 0, .5, .01, tx.spacing, 'n2')}
+        <div class="dz-tg">${dzTg('text.caps', 'In capitals', tx.caps)}</div>
+        ${dzCo('text.color', 'Colour', tx.color, TEXT_COLORS)}
+        <div class="dz-l2">Behind the words</div>${dzCh('text.style', [['fade', 'A soft shade'], ['shadow', 'Only a shadow'], ['band', 'A band'], ['plate', 'A plate'], ['clean', 'Nothing']], tx.style)}
+        ${['fade', 'band', 'plate'].includes(tx.style) ? dzCo('text.bg', 'Its colour', tx.bg, BG_COLORS) : ''}
+        <p class="hint-text">Each card shows its own keywords — write them in its editor (Cards). There a card can also go without words, when its picture already has them.</p>`;
+    }
+    if (k === 'finish') {
+      const fi = ds.finish;
+      return `<div class="dz-l2">Surface</div>${dzCh('finish.surface', [['matte', 'Matte'], ['satin', 'Satin'], ['gloss', 'Gloss']], fi.surface)}
+        <div class="dz-l2">Foil</div>${dzCh('finish.holo', [['none', 'None'], ['rainbow', 'Rainbow holo'], ['prism', 'Prism'], ['sparkle', 'Glitter'], ['shimmer', 'Gold shimmer']], fi.holo)}
+        ${fi.holo !== 'none' ? `${dzCh('finish.where', [['card', 'The whole card'], ['art', 'The picture'], ['border', 'The border']], fi.where)}
+          ${dzSl('finish.amount', 'Strength', .05, 1, .01, fi.amount, 'pct')}
+          <div class="dz-tg">${dzTg('finish.back', 'On the back as well', fi.back)}</div>` : ''}
+        <div class="dz-l2">Card stock</div>${dzCh('finish.texture', [['none', 'Smooth'], ['linen', 'Linen'], ['grain', 'Paper grain'], ['aged', 'Aged paper']], fi.texture)}
+        <p class="hint-text">Turn the card to see the foil catch the light. For gold or holographic letters and lines, choose Gold leaf or Holo foil as their colour.</p>`;
+    }
+    if (k === 'back') {
+      const b = d.back || {}, im = hasImg(b.image) ? b.image : null, n = this.cardBackCount(d);
+      return `<div class="back-picker" id="stBacks">${this.backsHTML(d)}</div>
+        ${im ? `<div class="dz-bk">
+          <div class="dz-bframe" id="dzBFrame" style="aspect-ratio:${d.aspect};border-radius:${radiusPct(d)}">${backHTML(d)}</div>
+          <div class="dz-bctl">
+            ${dzCh('backim.fit', [['cover', 'Fill the card'], ['contain', 'The whole picture']], im.fit === 'contain' ? 'contain' : 'cover')}
+            ${dzSl('backim.scale', 'Zoom', .3, 4, .01, im.scale || 1, 'zoom')}
+            ${dzSl('backim.rotate', 'Turn', -180, 180, 1, im.rotate || 0, 'deg')}
+            ${dzSl('backim.x', 'Left · right', -60, 60, .1, im.x || 0, 'move')}
+            ${dzSl('backim.y', 'Up · down', -60, 60, .1, im.y || 0, 'move')}
+            <div class="row dz-acts"><button class="btn small" data-dzx="bk90">${ICON.refresh} 90°</button><button class="btn small ghost" data-dzx="bkreset">Reset</button><button class="btn small" data-back="upload">${ICON.image} Replace</button><button class="btn small ghost danger" data-dzx="bkremove">${ICON.trash} Remove</button></div>
+          </div></div>
+          <p class="hint-text">${TOUCH ? 'Drag the small back to move the picture, pinch it to zoom.' : 'Drag the small back to move the picture.'}</p>
+          ${dzCo('back.bg', 'Behind the picture', b.bg || '#151027', BACK_BG)}
+          <div class="dz-tg">${dzTg('back.mirror', 'Reversible — the top half turned and repeated below', !!b.mirror)}</div>
+          <p class="hint-text">A back that looks the same both ways up keeps it secret which way a card lies, so reversals stay a surprise.</p>` : '<p class="hint-text">Choose a painted back, or bring your own picture with the last button.</p>'}
+        <div class="dz-l2">A back for each card</div>
+        <div class="dz-tg">${dzTg('back.perCard', 'Cards may have their own backs', !!b.perCard)}</div>
+        ${b.perCard ? `<p class="hint-text">Give a card its own back in its editor (Cards → the card → Its own back), or add many at once: files are matched to cards by name or number, then given out in order. Cards without one show the deck’s back. ${n ? `${n} of ${d.cards.length} have their own.` : ''}</p>
+          <div class="row dz-acts"><button class="btn small" data-dzx="bulkbacks">${ICON.upload} Add backs to many cards</button><span class="hint-text" id="dzBulk"></span></div>
+          <p class="hint-text dz-warn">Lying face down, cards with backs of their own can be told apart — lovely for a collector’s deck, less so for a blind draw.</p>` : ''}`;
+    }
+    if (k === 'own') {
+      const a = d.aspect || .6, win = artWindow(d), fit = (w, h) => { const s = 1600 / Math.max(w, h); return `${Math.round(w * s)} × ${Math.round(h * s)}`; };
+      const cardPx = fit(a, 1), artPx = fit(win.w * a, win.h);
+      return `<p class="dz-p">Paint or design your cards in any app you love — Procreate, Photoshop, Affinity, Krita, Canva — and bring the pictures here.</p>
+        <ul class="dz-list">
+          <li><b>Only the picture</b> — the Studio adds the border and the words. Make it <b>${artPx} px</b>, the window inside this border.</li>
+          <li><b>The whole card</b> — your file already has its border and name. Make it <b>${cardPx} px</b>, then set the border to None and switch the words off.</li>
+          <li><b>A back</b> — ${cardPx} px. If it looks the same both ways up, reversals stay secret.</li>
+        </ul>
+        <div class="row dz-acts"><button class="btn small" data-dzx="tpl" data-k="art">${ICON.download} Template · the picture</button><button class="btn small" data-dzx="tpl" data-k="card">${ICON.download} Template · whole card</button><button class="btn small ghost" data-dzx="tpl" data-k="back">${ICON.download} Template · back</button></div>
+        <p class="hint-text">Bigger files are welcome — they are made lighter (1600 px on the long side) as they come in. Name the files like the cards, “07 The Chariot.png”: tarot decks are matched by name. Keep faces and important things inside the dashed line.</p>`;
+    }
+    return '';
+  },
+  dzSection(d, k, later) {
+    const run = () => { const el = $(`#dzPanel details[data-sec="${k}"] .dz-body`); if (!el) return; el.innerHTML = this.dzBody(d, k); if (k === 'back') this.bindBackFramer(d); };
+    if (!later) { run(); return; }
+    this._secT = this._secT || {}; clearTimeout(this._secT[k]); this._secT[k] = setTimeout(run, 260);
+  },
+  dzSet(d, path, v) {
+    const [sec, key] = path.split('.');
+    if (sec === 'deck') { d[key] = v; return; }
+    if (sec === 'back') { if (v === false || v === '') delete d.back[key]; else d.back[key] = v; return; }
+    if (sec === 'backim') { const im = d.back.image; if (!im) return; if (key === 'fit') { if (v === 'contain') im.fit = 'contain'; else delete im.fit; } else im[key] = v; return; }
+    if (!d.design) d.design = designFromLegacy(d);
+    (d.design[sec] = d.design[sec] || {})[key] = v;
+    if (path === 'text.name') d.showTitles = !!v;
+  },
+  dzGet(d, path) {
+    const [sec, key] = path.split('.');
+    if (sec === 'deck') return d[key];
+    if (sec === 'back') return key === 'bg' ? d.back.bg || '#151027' : d.back[key];
+    if (sec === 'backim') { const im = d.back.image; if (!im) return undefined; return key === 'fit' ? (im.fit === 'contain' ? 'contain' : 'cover') : (im[key] ?? (key === 'scale' ? 1 : 0)); }
+    return this.dsOf(d)[sec][key];
+  },
+  dzInput(d, el) {
+    const v = el.type === 'checkbox' ? el.checked : el.type === 'range' ? +el.value : el.value;
+    this.dzSet(d, el.dataset.dz, v); this.dzSync(d, el.dataset.dz, el); this.dzChanged(d, el.dataset.dz);
+  },
+  dzPick(d, el) {
+    const raw = el.dataset.v, v = /^-?\d*\.?\d+$/.test(raw) ? +raw : raw;
+    this.dzSet(d, el.dataset.dz, v); this.dzSync(d, el.dataset.dz, el); this.dzChanged(d, el.dataset.dz);
+  },
+  /* every control that shows this value shows it now */
+  dzSync(d, path, from) {
+    const root = $('#dzPanel'); if (!root) return; const v = this.dzGet(d, path);
+    $$(`[data-dz="${path}"]`, root).forEach(el => {
+      if (el.dataset.v != null) el.classList.toggle('on', typeof v === 'number' ? Math.abs(+el.dataset.v - v) < .0015 : el.dataset.v === String(v));
+      else if (el.type === 'range') { if (el !== from) el.value = v; }
+      else if (el.type === 'checkbox') el.checked = !!v;
+      else if (el.type === 'color') {
+        if (el !== from) el.value = hex6(solidOf(v));
+        const pick = el.closest('.dz-pick'), own = !$$(`.dz-swatch[data-dz="${path}"]`, root).some(s => s.dataset.v === v);
+        if (pick) { pick.classList.toggle('on', own); pick.querySelector('span').style.background = own ? cleanColor(v) : ''; }
+      }
+    });
+    const out = $(`output[data-out="${path}"]`, root); if (out && typeof v === 'number') out.textContent = FMT[out.dataset.fmt || 'n1'](v);
+  },
+  dzChanged(d, path) {
+    this.touch(d);
+    const again = { 'frame.style': 'border', 'frame.corners': 'border', 'text.style': 'words', 'finish.holo': 'finish', 'back.perCard': 'back' }[path];
+    if (again) this.dzSection(d, again);
+    if (/^deck\./.test(path)) { this.dzSection(d, 'looks', true); this.dzSection(d, 'back', true); this.dzSection(d, 'own', true); }
+    else if (/^frame\./.test(path)) this.dzSection(d, 'own', true);
+    if (/^(frame|text|finish)\./.test(path) && path !== 'finish.back' && path !== 'finish.surface') this.dzSection(d, 'looks', true);
+    const toBack = /^back/.test(path) || path === 'finish.back', toFront = /^(frame|text)\./.test(path) || /^finish\.(holo|where|amount)$/.test(path);
+    if (toBack) this.dzSide('back'); else if (toFront) this.dzSide('front');
+    this.dzRender(d, path);
+    clearTimeout(this._sideT); this._sideT = setTimeout(() => this.renderSide(), 600);
+  },
+  /* the 3D card again, as the deck now is */
+  dzRender(d, path = '') {
+    const host = $('#dz3d'); if (!host) return;
+    const card = $('#dzCard');
+    if (!card || path === 'deck.aspect' || path === 'edge.stock' || path === 'build') { this.dzBuild(d); this.dzFramerBack(d, path); return; }
+    const c = this.dzCardOf(d), w = card.offsetWidth || parseFloat(card.style.width) || 300;
+    card.style.setProperty('--cr', cardRadius(d, w));
+    const e = edgePaint(d); if (e) card.style.setProperty('--edge', e); else card.style.removeProperty('--edge');
+    this.gloss = glossOf(d);
+    if (!/^(edge\.|finish\.surface)/.test(path)) {
+      if (!/^back/.test(path) || path === 'back.perCard') $('#dzFront').innerHTML = faceHTML(d, c) + '<div class="v3d-sheen"></div>';
+      $('#dzBack').innerHTML = backHTML(d, c) + '<div class="v3d-sheen"></div>';
+    }
+    this.dzFramerBack(d, path); this.dzNameUp(d);
+  },
+  dzFramerBack(d, path) { const bf = $('#dzBFrame'); if (bf && !bf.classList.contains('dragging') && (/^back|^deck\./.test(path) || path === 'finish.back' || path === 'finish.texture')) bf.innerHTML = backHTML(d); },
+  dzBuild(d) {
+    const host = $('#dz3d'); if (!host) return;
+    const c = this.dzCardOf(d), a = d.aspect || .6, ph = innerWidth <= 980;
+    const avW = Math.max(150, (host.clientWidth || 320) - (ph ? 36 : 60)), avH = ph ? clamp(innerHeight * .32, 180, 330) : clamp(innerHeight - 320, 280, 540);
+    let h = avH, w = h * a; if (w > avW) { w = avW; h = w / a; }
+    w = Math.round(w); h = Math.round(h);
+    const t = stockOf(d, w), e = edgePaint(d);
+    host.style.height = Math.round(h + (ph ? 34 : 64)) + 'px';
+    host.innerHTML = `<div class="dz-pos"><div class="v3d-card" id="dzCard" style="width:${w}px;height:${h}px;--cr:${cardRadius(d, w)};--t:${t.toFixed(2)}px${e ? `;--edge:${e}` : ''}">${sliceHTML(t)}
+      <div class="v3d-face v3d-back" id="dzBack">${backHTML(d, c)}<div class="v3d-sheen"></div></div>
+      <div class="v3d-face v3d-front" id="dzFront">${faceHTML(d, c)}<div class="v3d-sheen"></div></div></div><div class="v3d-shadow"></div></div>`;
+    this.gloss = glossOf(d); this.dzNameUp(d);
+  },
+  dzNameUp(d) {
+    const el = $('#dzName'); if (!el) return; const n = d.cards.length, c = this.dzCardOf(d);
+    el.innerHTML = n ? `${esc(c.name)} <small>${this.dzI + 1} of ${n}</small>` : 'A sample card — add your own in Cards';
+  },
+  dzStart(d) {
+    const s = this.pv = this.pv || { rx: 0, ry: 0, vx: 0, vy: 0, tx: 0, ty: 0, drag: false, idle: 0, acc: 0, last: 0 };
+    Object.assign(s, { ry: -26, rx: 8, ty: 0, tx: 0, vx: 0, vy: 0, idle: 0, drag: false });
+    this.dzBuild(d); this.bindPreview(); this.bindBackFramer(d); this.dzSideBtns();
+    $$('#dzPanel details.dz-sec').forEach(el => el.addEventListener('toggle', () => store.set('dzOpen', $$('#dzPanel details.dz-sec').filter(x => x.open).map(x => x.dataset.sec))));
+    this.dzOn = true; cancelAnimationFrame(this.dzRaf); s.last = performance.now(); this.dzRaf = requestAnimationFrame(t => this.dzLoop(t));
+    if (!this._dzResize) { this._dzResize = debounce(() => { const dd = this.deck(); if (dd && $('#dz3d')) this.dzBuild(dd); }, 200); addEventListener('resize', this._dzResize); }
+  },
+  dzStop() { this.dzOn = false; cancelAnimationFrame(this.dzRaf); },
+  dzLoop(now) {
+    const card = $('#dzCard'); if (!this.dzOn || !card) { this.dzOn = false; return; }
+    const s = this.pv, dt = Math.min(100, now - s.last); s.last = now; s.acc += dt;
+    while (s.acc >= 16.67) { s.acc -= 16.67; if (!s.drag) { s.vy = (s.vy + (s.ty - s.ry) * .055) * .8; s.ry += s.vy; s.vx = (s.vx + (s.tx - s.rx) * .055) * .8; s.rx += s.vx; s.idle += 16.67; } }
+    const amp = reducedMotion() || s.drag ? 0 : clamp((s.idle - 900) / 1800, 0, 1);
+    const ry = s.ry + Math.sin(now / 1700) * 16 * amp, rx = s.rx + Math.cos(now / 2300) * 6 * amp;
+    card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    const rad = ry * Math.PI / 180, sx = 50 + Math.sin(rad) * 55 + rx * .6, op = clamp((.16 + Math.abs(Math.sin(rad)) * 1.3 + Math.abs(rx) / 70) * (this.gloss || 1), 0, .95);
+    card.querySelectorAll('.v3d-sheen').forEach(sh => { sh.style.transform = `translateX(${(-sx * 1.8 / 2.8).toFixed(2)}%)`; sh.style.opacity = op.toFixed(2); });
+    card.style.setProperty('--hx', clamp(50 + Math.sin(rad) * 90, 0, 100).toFixed(1) + '%');
+    card.style.setProperty('--hy', clamp(50 - rx * 3.2, 0, 100).toFixed(1) + '%');
+    const sh = card.nextElementSibling; if (sh) sh.style.transform = `rotateX(80deg) scaleX(${(.55 + .45 * Math.abs(Math.cos(rad))).toFixed(3)})`;
+    this.dzRaf = requestAnimationFrame(t => this.dzLoop(t));
+  },
+  bindPreview() {
+    const st = $('#dz3d'); if (!st) return; const s = this.pv; let start = null, lastTap = 0;
+    st.addEventListener('pointerdown', e => { if (e.button > 0) return; st.setPointerCapture(e.pointerId); start = { x: e.clientX, y: e.clientY, ry: s.ry, rx: s.rx, moved: false }; s.drag = true; s.idle = 0; s.vx = s.vy = 0; st.classList.add('dragging'); });
+    st.addEventListener('pointermove', e => { if (!start) return; const dx = e.clientX - start.x, dy = e.clientY - start.y; if (Math.abs(dx) + Math.abs(dy) > 5) start.moved = true; s.ry = start.ry + dx * .55; s.rx = clamp(start.rx - dy * .35, -45, 45); });
+    const end = () => {
+      if (!start) return; const moved = start.moved; start = null; s.drag = false; s.idle = 0; st.classList.remove('dragging');
+      s.ty = Math.round(s.ry / 180) * 180; s.tx = 0; this.dzSideBtns();
+      if (!moved) { const now = performance.now(); if (now - lastTap < 340) { this.dzFlip(); lastTap = 0; } else lastTap = now; }
+    };
+    st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
+  },
+  dzShowingBack() { const s = this.pv; return !!s && Math.abs(((s.ty % 360) + 360) % 360 - 180) < 90; },
+  dzFlip() { const s = this.pv; if (!s) return; s.ty = Math.round(s.ry / 180) * 180 + 180; s.idle = 0; this.dzSideBtns(); Sound.flip(); },
+  dzSide(side) { const s = this.pv; if (!s || s.drag) return; if ((side === 'back') !== this.dzShowingBack()) { s.ty += 180; } s.idle = Math.min(s.idle, 300); this.dzSideBtns(); },
+  dzSideBtns() { const back = this.dzShowingBack(); $$('#dzSide button').forEach(b => b.classList.toggle('on', (b.dataset.dzv === 'back') === back)); },
+  dzView(d, v) {
+    if (v === 'front' || v === 'back') { if ((v === 'back') !== this.dzShowingBack()) this.dzFlip(); return; }
+    const n = d.cards.length; if (n < 2) return;
+    this.dzI = ((this.dzI || 0) + (v === 'next' ? 1 : -1) + n) % n; Sound.slide();
+    this.dzRender(d, 'card'); this.dzSection(d, 'looks', true);
+  },
+  /* the small flat back in the Back section: drag the picture where it should be */
+  bindBackFramer(d) {
+    const bf = $('#dzBFrame'); if (!bf) return;
+    const live = () => { const im = d.back.image; if (!im) return; $$('img.bk-art', bf).forEach(i => { i.style.cssText = frameStyle(im); }); $$('#dzBack img.bk-art').forEach(i => { i.style.cssText = frameStyle(im); }); ['x', 'y', 'scale'].forEach(k => this.dzSync(d, 'backim.' + k)); };
+    framer(bf, () => d.back.image, () => { live(); this.dzSide('back'); }, () => { this.touch(d); this.dzRender(d, 'backim.x'); }, false);
+  },
+  async dzAction(d, a, el) {
+    if (a === 'look') {
+      const look = (LOOKS.find(x => x[0] === el.dataset.k) || [])[2]; if (!look) return;
+      this.dzUndo = { id: d.id, design: d.design ? JSON.parse(JSON.stringify(d.design)) : null };
+      d.design = applyLook(this.dsOf(d), look); d.showTitles = d.design.text.name;
+      this.touch(d); ['looks', 'border', 'words', 'finish', 'shape', 'own'].forEach(k => this.dzSection(d, k)); this.dzSide('front'); this.dzRender(d, 'build'); this.renderSide(); Sound.soft(); return;
+    }
+    if (a === 'undo' && this.dzUndo && this.dzUndo.id === d.id) {
+      if (this.dzUndo.design) d.design = this.dzUndo.design; else delete d.design;
+      this.dzUndo = null; this.touch(d); ['looks', 'border', 'words', 'finish', 'shape', 'own'].forEach(k => this.dzSection(d, k)); this.dzRender(d, 'build'); this.renderSide(); return;
+    }
+    const im = d.back && d.back.image;
+    if ((a === 'bk90' || a === 'bkreset') && im) {
+      if (a === 'bk90') { let r = (+im.rotate || 0) + 90; if (r > 180) r -= 360; im.rotate = r; } else { delete im.fit; im.x = 0; im.y = 0; im.scale = 1; im.rotate = 0; }
+      this.touch(d); this.dzSection(d, 'back'); this.dzRender(d, 'backim.rotate'); this.dzSide('back'); return;
+    }
+    if (a === 'bkremove' && im) {
+      if (!await Modal.confirm('Remove your back picture?', 'The deck goes back to a painted back.', 'Remove', true)) return;
+      delete d.back.image; if (im.local) Img.del(im.local); this.touch(d); this.afterBack(d); return;
+    }
+    if (a === 'bulkbacks') { this.bulkBacks(d); return; }
+    if (a === 'tpl') this.dzTemplate(d, el.dataset.k);
+  },
+  /* a template to paint on elsewhere: the card's true shape, where the border and the words will lie, a safe line */
+  async dzTemplate(d, kind) {
+    const a = d.aspect || .6, c = this.dzCardOf(d), W = 1000, H = Math.round(W / a);
+    const probe = document.createElement('div');
+    probe.style.cssText = `position:fixed;left:-12000px;top:0;width:${W}px;height:${H}px;overflow:hidden;border-radius:${radiusPct(d)}`;
+    probe.innerHTML = faceHTML(d, c); document.body.append(probe);
+    try { await document.fonts.ready; } catch (e) { }
+    await nextFrame();
+    const base = probe.getBoundingClientRect(), rel = el => { const r = el.getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }; };
+    const winEl = probe.querySelector('.f-win'), win = winEl ? rel(winEl) : { x: 0, y: 0, w: W, h: H };
+    const words = $$('.ftx-num,.ftx-main', probe).map(el => ({ ...rel(el), num: el.classList.contains('ftx-num') }));
+    const lines = $$('.fr-line', probe).map(rel), ring = $('.fr-ring', probe), hasBand = !!winEl || !!ring;
+    probe.remove();
+    const ds = this.dsOf(d), B = frameBox(d, ds), R = (d.radius ?? .05) * W;
+    const reg = kind === 'art' ? win : { x: 0, y: 0, w: W, h: H }, k = 1600 / Math.max(reg.w, reg.h), CW = Math.round(reg.w * k), CH = Math.round(reg.h * k);
+    const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH; const g = cv.getContext('2d');
+    g.scale(k, k); g.translate(-reg.x, -reg.y);
+    const font = (px, w = 600) => `${w} ${px}px "Cormorant Garamond", Georgia, serif`;
+    const label = (txt, x, y, color = '#6b5a8e', px = 22, align = 'center') => { g.font = font(px); g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle'; g.fillText(txt, x, y); };
+    g.fillStyle = '#d8d6de'; g.fillRect(reg.x, reg.y, reg.w, reg.h);
+    if (kind === 'art') { const wr = winEl ? Math.max(0, R - B.W * 10) : R; rrect(g, win.x, win.y, win.w, win.h, ds.frame.round || !winEl ? wr : 0); g.fillStyle = '#ffffff'; g.fill(); }
+    else { rrect(g, 0, 0, W, H, R); g.fillStyle = '#ffffff'; g.fill(); }
+    if (kind !== 'back') {
+      if (kind === 'card' && hasBand) { /* where this design's border would lie, for reference */
+        g.save(); rrect(g, 0, 0, W, H, R); g.clip(); g.fillStyle = 'rgba(214,173,96,.22)'; g.fillRect(0, 0, W, H);
+        g.globalCompositeOperation = 'destination-out'; rrect(g, win.x, win.y, win.w, win.h, Math.max(0, R - B.W * 10)); g.fill(); g.restore();
+      }
+      g.strokeStyle = 'rgba(214,173,96,.9)'; g.lineWidth = 2; lines.forEach(l => { g.strokeRect(l.x, l.y, l.w, l.h); });
+      if (kind === 'art' && !winEl && hasBand && ring) label('the border lies over the edges', reg.x + reg.w / 2, reg.y + 30, '#a07a2e', 20);
+      words.forEach(z => {
+        g.fillStyle = 'rgba(232,140,160,.28)'; rrect(g, z.x - 8, z.y - 6, z.w + 16, z.h + 12, 10); g.fill();
+        label(z.num ? 'number' : 'name' + (ds.text.keywords ? ' & keywords' : ''), z.x + z.w / 2, z.y + z.h / 2, '#b34766', 22);
+      });
+    }
+    const m = (kind === 'art' ? .045 : .05) * reg.w;
+    g.setLineDash([14, 10]); g.strokeStyle = '#3a7bd5'; g.lineWidth = 2.5; rrect(g, reg.x + m, reg.y + m, reg.w - 2 * m, reg.h - 2 * m, Math.max(0, R - m)); g.stroke(); g.setLineDash([]);
+    if (kind === 'back' && d.back && d.back.mirror) { g.setLineDash([6, 8]); g.strokeStyle = '#b34766'; g.beginPath(); g.moveTo(0, H / 2); g.lineTo(W, H / 2); g.stroke(); g.setLineDash([]); label('reversible: only the top half is used, turned and repeated below', W / 2, H / 2 + 26, '#b34766', 20); }
+    if (kind !== 'art') { g.strokeStyle = '#d0368a'; g.lineWidth = 3; rrect(g, 1.5, 1.5, W - 3, H - 3, R); g.stroke(); label('the card’s edge', W / 2, 22, '#d0368a', 19); }
+    label({ art: 'your picture', card: 'the whole card', back: 'the back' }[kind], reg.x + reg.w / 2, reg.y + reg.h * .42, 'rgba(107,90,142,.55)', 54, 'center');
+    label('keep faces and important things inside the dashed line', reg.x + reg.w / 2, reg.y + reg.h * .42 + 52, '#3a7bd5', 21);
+    label(`${d.name} · ${CW} × ${CH} px · Seed Oracle`, reg.x + reg.w / 2, reg.y + reg.h - m / 2, '#8a8197', 18);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    if (blob) { downloadBlob(blob, `${slugify(d.name)}-${kind}-template.png`); toast('The template is downloading — paint, then drop your files in Cards.', 'ok', 4200); }
   },
 
   /* ---------- export, import, publish, delete ---------- */
@@ -5024,8 +5849,8 @@ Views.studio = {
     el.innerHTML = '<div class="studio"><aside class="studio-side" id="stSide" aria-label="Decks"></aside><div class="studio-main" id="stMain"></div></div>';
     Studio.bind(el); Studio.renderSide(); Studio.renderMain();
   },
-  onDecks() { Studio.renderSide(); if (!$('#stGrid') && Studio.deck()) Studio.renderMain(); else Studio.paint(); },
-  leave() { Studio.flushSave(); },
+  onDecks() { Studio.renderSide(); const d = Studio.deck(), h = $('#stMain .studio-head'); if (d && (!h || h.dataset.for !== d.id)) Studio.renderMain(); else Studio.paint(); },
+  leave() { Studio.dzStop(); Studio.flushSave(); },
 };
 
 /* =====================================================================
@@ -5333,7 +6158,7 @@ const GH = {
     const id = deck.id, dir = `decks/${id}/`, d = JSON.parse(JSON.stringify(deck));
     ['published', 'pristine', 'source', 'builtin'].forEach(k => delete d[k]);
     const entries = [], keep = new Set(), map = new Map(), jobs = [];
-    eachImage(d, (im, holder, card) => jobs.push({ im, label: card ? 'img/' + slugify(card.name || 'card', 32) + (holder !== card ? '-art' : '') : 'back' }));
+    eachImage(d, (im, holder, card) => jobs.push({ im, label: card ? 'img/' + slugify(card.name || 'card', 32) + (holder === card ? '' : holder === card.back ? '-back' : '-art') : 'back' }));
     const uploads = jobs.filter(j => j.im.local).length; let n = 0;
     for (const { im, label } of jobs) {
       if (im.local) {
