@@ -66,11 +66,11 @@ The whole app is one file, `index.html`. It runs in the browser, hosts on GitHub
 **Make**
 - **The Studio.** Make your own decks. Each deck has three tabs.
   - **Cards.** Drop images onto cards, then drag and zoom to position them. Write the meaning that appears in the book. A card whose picture already carries its name can switch the printed words off.
-  - **Card design.** The card turns in 3D beside the controls and changes as you move them. Drag it to turn it; double-click or tap **Back** to see its back.
+  - **Card design.** The card turns in 3D beside the controls and changes as you move them. Drag it to turn it; double-click or tap **Back** to see its back. The panels keep their place and size while you slide, so nothing jumps under your hand.
     - *Looks:* ten ready styles to begin from, such as Classic tarot, Black & gold, Gilded, Rose gold, Art deco and Holo foil.
-    - *Shape:* the proportions, the rounded corners, and the colour and thickness of the card's edge in 3D.
+    - *Shape:* the proportions, the rounded corners, and the colour and thickness of the card's edge in 3D. The edge shows only as the card turns: a card that faces you has clean corners, with no light line around them.
     - *Border:* its width; extra room at the top and bottom for a number and a name; its colour, including gold, silver and rose-gold leaf; one or two fine lines; stars, brackets or dots in the corners.
-    - *Words:* the name, a number (the card's own, I · II · III, or 1 · 2 · 3) and up to three keywords, in fifteen letterings. Set their size, spacing and colour, and a shade, band or plate behind them.
+    - *Words:* the name, a number (the card's own, I · II · III, or 1 · 2 · 3) and up to three keywords, in fifteen letterings. The number sits in the middle, or in the top left or top right corner as on a playing card. Set their size, spacing and colour, and a shade, band or plate behind them.
     - *Finish:* matte, satin or gloss. Holographic foil (rainbow, prism, glitter or gold shimmer) on the whole card, the picture or the border. Linen, paper-grain or aged card stock.
     - *The back:* a painted back or your own picture. Fill the card or show the whole picture, then zoom, turn and move it, and choose the colour behind it. A reversible back repeats its top half upside down, so a back never gives away which way a card lies.
     - *Backs per card:* switch this on and each card can have its own back. Add them one card at a time, or drop many files at once: they are matched to cards by name or number.
@@ -201,7 +201,7 @@ To back up, use **Settings → Your data → Download a full backup**. It is one
 - The deck `type` is one of `oracle`, `tarot` or `seed`.
 - Image paths are relative to the deck's folder.
 - Tarot-style decks can also use `upright`, `reversed`, `subtitle` and `numeral` on a card.
-- `design` (optional) holds the look made in **Card design**, in four parts: `frame`, `text`, `finish` and `edge`. A deck without one is drawn as before.
+- `design` (optional) holds the look made in **Card design**, in four parts: `frame`, `text`, `finish` and `edge`. A deck without one is drawn as before. `text.numPos` is `"center"`, `"left"` or `"right"`: where the number sits.
 - The back can hold an `image` of its own (`fit: "contain"` shows the whole picture; `rotate` turns it), a `bg` colour behind it, and `mirror: true` for a reversible back.
 - With `"back": { "perCard": true }`, a card can carry its own `"back": { "image": { … } }`. A card with `"plain": true` shows no printed words.
 

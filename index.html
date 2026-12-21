@@ -953,7 +953,7 @@ html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;text-
 /* iOS: 100vh is taller than the screen while the toolbars show, which cut off the foot of tall dialogs */
 .modal-card{max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px)}
 /* 3D card: the sheen is one wide layer that slides, instead of a gradient repainted every frame */
-.v3d-sheen{inset:0 auto 0 0;width:280%;border-radius:0;mix-blend-mode:normal;will-change:transform,opacity;background:linear-gradient(112deg,transparent 22%,rgba(255,244,214,.06) 36%,rgba(255,246,222,.42) 48%,rgba(255,255,255,.12) 53%,transparent 66%)}
+.v3d-sheen{inset:0 auto 0 0;width:280%;border-radius:0;mix-blend-mode:normal;background:linear-gradient(112deg,transparent 22%,rgba(255,244,214,.06) 36%,rgba(255,246,222,.42) 48%,rgba(255,255,255,.12) 53%,transparent 66%)}
 /* paintings arrive as bitmaps: the paper colour shows for the moment before */
 img.art[data-art]{background-size:cover}
 
@@ -1156,6 +1156,19 @@ html,body{overscroll-behavior:none}
 .ftx-kw{font-size:calc(4.1cqw * var(--ts));letter-spacing:calc(var(--tl) * .6);font-weight:400;opacity:.9;max-width:100%;line-height:1.15}
 .ftx-sub{font-size:calc(4.9cqw * var(--ts));font-style:italic;font-weight:400;letter-spacing:.02em;opacity:.9}
 .ftw.caps .ftx-name,.ftw.caps .ftx-num,.ftw.caps .ftx-kw{text-transform:uppercase}
+/* the number in a top corner, as on a playing card: inside the lines, or at the side of the room at the top */
+.ftx-cn{position:absolute;white-space:nowrap;line-height:1}
+.ftx-cn .ftx-num{font-size:calc(5.8cqw * var(--ts))}
+.ftz .ftx-cn{top:50%;transform:translateY(-50%)}
+.ftz .ftx-cn.left{left:3.2cqw}.ftz .ftx-cn.right{right:3.2cqw}
+.ftz.top.nc{padding:0 15cqw}
+.ftx.nc .ftx-g.top{padding-left:15cqw;padding-right:15cqw}
+.ftx-shadow .ftx>.ftx-cn,.ftx-fade .ftx>.ftx-cn{text-shadow:0 .25cqw .9cqw rgba(0,0,0,.85),0 0 2.6cqw rgba(0,0,0,.5)}
+.ftx-fade .ftx>.ftx-cn{background:radial-gradient(closest-side,var(--tbh),transparent);padding:1.8cqw 2.6cqw;margin:-1.8cqw -2.6cqw}
+.ftx-band .ftx>.ftx-cn{background:var(--tb);border:var(--tlw) solid var(--tlc);border-radius:1.2cqw;padding:1.2cqw 2.2cqw 1.4cqw;min-width:9cqw;text-align:center}
+.ftw.mt.ftx-shadow .ftx>.ftx-cn,.ftw.mt.ftx-fade .ftx>.ftx-cn{filter:drop-shadow(0 .3cqw .6cqw rgba(0,0,0,.7))}
+.ftx>.ftx-cn.tab{background:var(--nb);background-size:250% 250%;background-position:var(--hx,35%) var(--hy,35%);border-radius:1.4cqw;padding:1.4cqw 2.4cqw 1.6cqw;min-width:9.5cqw;text-align:center;box-shadow:0 .4cqw 1.4cqw rgba(0,0,0,.38)}
+.ftx>.ftx-cn.tab.ln{border:var(--tlw) solid var(--tlc)}
 .ftx-shadow .ftx-g,.ftx-fade .ftx-g{text-shadow:0 .25cqw .9cqw rgba(0,0,0,.85),0 0 2.6cqw rgba(0,0,0,.5)}
 .ftx-fade .ftx-g.bot{background:linear-gradient(to top,var(--tbf),var(--tbh) 55%,transparent);padding-top:13cqw}
 .ftx-fade .ftx-g.top{background:linear-gradient(to bottom,var(--tbf),var(--tbh) 55%,transparent);padding-bottom:11cqw}
@@ -1202,7 +1215,7 @@ html,body{overscroll-behavior:none}
 .dz-body{padding:2px 0 16px;display:flex;flex-direction:column;gap:10px}
 .dz-l2{font-family:var(--font-hand);font-size:20.5px;color:var(--gold-3);margin-top:6px;line-height:1}
 .dz-row{display:grid;grid-template-columns:minmax(110px,150px) minmax(0,1fr) 58px;align-items:center;gap:12px;font-family:var(--font-hand);font-size:19px;line-height:1.05;color:var(--muted)}
-.dz-row output{text-align:right;color:var(--ink-2);font-family:var(--font-hand);font-size:18px;white-space:nowrap}
+.dz-row output{text-align:right;color:var(--ink-2);font-family:var(--font-hand);font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dz-co{grid-template-columns:minmax(110px,150px) minmax(0,1fr)}
 .dz-chips{display:flex;flex-wrap:wrap;gap:6px 4px}
 .dz-chips .chip{padding:6px 16px 7px;font-size:18.5px}
@@ -1221,13 +1234,15 @@ html,body{overscroll-behavior:none}
 .dz-font.on{border-color:var(--gold);color:var(--gold-3);background:rgba(226,185,100,.1)}
 .dz-looks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .dz-look{border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink-2)}
-.dz-mini{position:relative;display:block;width:100%;overflow:hidden;box-shadow:0 6px 16px rgba(5,4,18,.5);transition:transform .25s var(--ease)}
+.dz-mini{position:relative;display:block;width:100%;aspect-ratio:.6;transition:transform .25s var(--ease)}
+.dz-mcard{position:absolute;overflow:hidden;box-shadow:0 6px 16px rgba(5,4,18,.5)}
 @media (hover:hover){.dz-look:hover .dz-mini{transform:translateY(-3px)}}
 .dz-lname{font-family:var(--font-hand);font-size:17.5px;line-height:1;text-align:center}
 .dz-acts{gap:8px;flex-wrap:wrap;align-items:center}
 .dz-acts:empty{display:none}
 .dz-bk{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:start}
-.dz-bframe{position:relative;width:110px;overflow:hidden;touch-action:none;cursor:grab;box-shadow:0 8px 20px rgba(5,4,18,.5)}
+.dz-bslot{position:relative;width:110px;aspect-ratio:.6}
+.dz-bframe{position:absolute;overflow:hidden;touch-action:none;cursor:grab;box-shadow:0 8px 20px rgba(5,4,18,.5)}
 .dz-bframe.dragging{cursor:grabbing}
 .dz-bctl{display:flex;flex-direction:column;gap:8px;min-width:0}
 .dz-bctl .dz-row{grid-template-columns:minmax(80px,110px) minmax(0,1fr) 52px}
@@ -1235,6 +1250,8 @@ html,body{overscroll-behavior:none}
 .dz-p{color:var(--ink-2);font-size:17px;line-height:1.45}
 .dz-list{margin:0 0 4px 20px;color:var(--ink-2);font-size:16.5px;line-height:1.5}
 .dz-list li{margin:4px 0}
+.dz-list b{white-space:nowrap}
+.dz-px{display:inline-block;min-width:8.6em;font-variant-numeric:tabular-nums}
 .ed-namerow{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:0 14px}
 .ed-plain{margin:-2px 0 14px}
 .fe-side{align-self:center}
@@ -1252,7 +1269,7 @@ html,body{overscroll-behavior:none}
   .dz-row{grid-template-columns:minmax(84px,106px) minmax(0,1fr) 48px;gap:8px;font-size:18px}
   .dz-co{grid-template-columns:minmax(84px,106px) minmax(0,1fr)}
   .dz-bk{grid-template-columns:84px minmax(0,1fr);gap:12px}
-  .dz-bframe{width:84px}
+  .dz-bslot{width:84px}
   .dz-bctl .dz-row{grid-template-columns:minmax(64px,84px) minmax(0,1fr) 46px}
   .dz-looks{gap:9px}
   .dz-lname{font-size:15px}
@@ -2949,7 +2966,7 @@ const EDGES = {
 };
 const DESIGN_DEFAULTS = {
   frame: { style: 'none', width: 4, head: 0, foot: 0, color: '#f3ecdf', line: .5, lineColor: 'metal:gold', gap: 1.4, inside: true, round: true, corners: 'none' },
-  text: { name: true, number: 'none', keywords: 0, sub: true, place: 'split', style: 'fade', font: 'cormorant', size: 1, color: '#fbf2dc', bg: '#120e22', caps: true, spacing: .12 },
+  text: { name: true, number: 'none', numPos: 'center', keywords: 0, sub: true, place: 'split', style: 'fade', font: 'cormorant', size: 1, color: '#fbf2dc', bg: '#120e22', caps: true, spacing: .12 },
   finish: { surface: 'satin', holo: 'none', where: 'card', amount: .5, back: false, texture: 'none' },
   edge: { color: 'gold', stock: 1 },
 };
@@ -3008,7 +3025,7 @@ function frameBox(deck, ds) {
 }
 const cq = v => (Math.round(v * 100) / 100) + 'cqw';
 /* the frame over a card: the band (when it lies over the picture), fine lines, corner marks */
-function frameHTML(deck, ds) {
+function frameHTML(deck, ds, numAt) {
   const fr = ds.frame, B = frameBox(deck, ds), { F, W, R } = B; let h = '';
   if (B.band && !fr.inside && (W || B.top || B.bot)) h += `<div class="fr-ring" style="border-width:${cq(B.top)} ${cq(W)} ${cq(B.bot)};border-radius:${fr.round ? cq(R) : 0};--bp:${paintOf(fr.color)}"></div>`;
   const L = Math.max(.15, +fr.line || .5), gap = +fr.gap || 0;
@@ -3021,9 +3038,16 @@ function frameHTML(deck, ds) {
     const off = Math.max(0, lastIn) + 1.6, size = fr.corners === 'bracket' ? 7 : fr.corners === 'dot' ? 1.7 : 5.2;
     const st = `--cs:${cq(size)};--cl:${cq(L)};--cp:${paintOf(fr.lineColor)};--cc:${solidOf(fr.lineColor)}`;
     const pos = { tl: `left:${cq(W + off)};top:${cq(B.top + off)}`, tr: `right:${cq(W + off)};top:${cq(B.top + off)}`, bl: `left:${cq(W + off)};bottom:${cq(B.bot + off)}`, br: `right:${cq(W + off)};bottom:${cq(B.bot + off)}` };
-    h += Object.entries(pos).map(([p, s]) => `<div class="fr-c fr-${esc(fr.corners)} ${p}" style="${st};${s}"></div>`).join('');
+    h += Object.entries(pos).filter(([p]) => p !== numAt).map(([p, s]) => `<div class="fr-c fr-${esc(fr.corners)} ${p}" style="${st};${s}"></div>`).join(''); /* the number takes its corner's place */
   }
   return h;
+}
+/* the corner a card's number takes inside the frame's lines: 'tl' or 'tr'; '' when it is centred, sits in the
+   border's room at the top, or the card has no number */
+function numCorner(deck, card, ds) {
+  const tx = ds.text; if (tx.numPos !== 'left' && tx.numPos !== 'right') return '';
+  const B = frameBox(deck, ds); if (B.top > B.W + .01 || !cardNumber(deck, card, tx.number)) return '';
+  return tx.numPos === 'left' ? 'tl' : 'tr';
 }
 /* the words on a card: its number, its name, a few keywords — inside the frame's lines,
    or set in the taller border above and below when the frame has room there */
@@ -3035,15 +3059,19 @@ function wordsHTML(deck, card, ds) {
   if (!num && !name && !kws.length) return '';
   const f = fontOf(tx.font), metal = isMetal(tx.color);
   const main = name || kws.length ? `<div class="ftx-main">${name}${sub}${kws.length ? `<div class="ftx-kw">${kws.map(esc).join(' · ')}</div>` : ''}</div>` : '';
-  const numEl = num ? `<div class="ftx-num">${esc(num)}</div>` : '';
+  const side = num && (tx.numPos === 'left' || tx.numPos === 'right') ? tx.numPos : ''; /* the number in a top corner */
+  const numEl = num && !side ? `<div class="ftx-num">${esc(num)}</div>` : '';
   const top = tx.place === 'top' ? numEl + main : tx.place === 'split' ? numEl : '', bot = tx.place === 'top' ? '' : tx.place === 'split' ? main : numEl + main;
   const zt = B.top > B.W + .01, zb = B.bot > B.W + .01, L = Math.max(.15, +fr.line || .5), gap = +fr.gap || 0;
   const li = B.F[2] ? Math.max(0, gap + (B.F[2] - 1) * (Math.max(.8, gap) + L) + L) : 0; /* inside the innermost line */
-  const zone = (pos, inner, h) => `<div class="ftz ${pos}" style="left:${cq(B.W)};right:${cq(B.W)};height:${cq(h)}">${inner}</div>`;
+  const ir = fr.round ? Math.max(0, B.R - B.W - li) : 0; /* how round the corner inside the lines is: a rounder one sets the number further in */
+  const tab = !zt && tx.style === 'clean' && B.band && B.W > 0; /* nothing behind the words: in the corner the number gets a small tab in the border's colour */
+  const cnum = side ? `<div class="ftx-cn ${side}${tab ? ' tab' + (B.F[2] ? ' ln' : '') : ''}" style="${zt ? '' : `top:${cq(2.4 + ir * .3)};${side}:${cq(3 + ir * .3)};`}${tab ? `--nb:${paintOf(fr.color)}` : ''}"><div class="ftx-num">${esc(num)}</div></div>` : '';
+  const zone = (pos, inner, h) => `<div class="ftz ${pos}${pos === 'top' && cnum ? ' nc' : ''}" style="left:${cq(B.W)};right:${cq(B.W)};height:${cq(h)}">${inner}</div>`;
   const grp = (pos, inner) => inner ? `<div class="ftx-g ${pos}">${inner}</div>` : '<i></i>';
-  const inner = `<div class="ftx" style="inset:${cq(B.top + li)} ${cq(B.W + li)} ${cq(B.bot + li)};border-radius:${fr.round ? cq(Math.max(0, B.R - B.W - li)) : 0}">${grp('top', zt ? '' : top)}${grp('bot', zb ? '' : bot)}</div>`;
+  const inner = `<div class="ftx${cnum && !zt ? ' nc' : ''}" style="inset:${cq(B.top + li)} ${cq(B.W + li)} ${cq(B.bot + li)};border-radius:${cq(ir)}">${grp('top', zt ? '' : top)}${grp('bot', zb ? '' : bot)}${zt ? '' : cnum}</div>`;
   const st = `--tf:${f[1]};--tw:${f[3]};--ts:${clamp(+tx.size || 1, .4, 2.4)};--tc:${metal ? 'transparent' : cleanColor(tx.color)};--tp:${paintOf(tx.color)};--tb:${cleanColor(tx.bg)};--tbf:${hexA(tx.bg, .84)};--tbh:${hexA(tx.bg, .42)};--tl:${clamp(+tx.spacing || 0, -.05, .6)}em;--tlc:${solidOf(fr.lineColor)};--tlw:${cq(Math.max(.25, L))}`;
-  return `<div class="ftw ftx-${esc(tx.style)}${tx.caps && !SCRIPT_FONTS.has(tx.font) ? ' caps' : ''}${metal ? ' mt' : ''}" style="${st}">${zt && top ? zone('top', top, B.top) : ''}${inner}${zb && bot ? zone('bot', bot, B.bot) : ''}</div>`;
+  return `<div class="ftw ftx-${esc(tx.style)}${tx.caps && !SCRIPT_FONTS.has(tx.font) ? ' caps' : ''}${metal ? ' mt' : ''}" style="${st}">${zt && (top || cnum) ? zone('top', top + cnum, B.top) : ''}${inner}${zb && bot ? zone('bot', bot, B.bot) : ''}</div>`;
 }
 /* foil that moves with the light, and the feel of the card stock */
 function finishHTML(deck, ds, back) {
@@ -3065,9 +3093,9 @@ function designFaceHTML(deck, card, o) {
   else img = `<img class="art" alt="" draggable="false" ${Art.faces.attrs(paintedURL(deck, card, o.artIdx))}>`;
   const win = B.band && fr.inside && (B.W || B.top || B.bot);
   const art = win ? `<div class="f-win" style="inset:${cq(B.top)} ${cq(B.W)} ${cq(B.bot)};border-radius:${fr.round ? cq(Math.max(0, B.R - B.W)) : 0}">${img}</div>` : img;
-  const words = o.title === false || card.plain ? '' : wordsHTML(deck, card, ds);
+  const words = o.title === false || card.plain ? '' : wordsHTML(deck, card, ds), numAt = words ? numCorner(deck, card, ds) : '';
   const bg = win ? ` style="background:${paintOf(fr.color)};background-size:250% 250%;background-position:var(--hx,35%) var(--hy,35%)"` : '';
-  return `<div class="face d2${im ? ' user' : ''}"${bg}>${art}${frameHTML(deck, ds)}${words}${finishHTML(deck, ds, false)}</div>`;
+  return `<div class="face d2${im ? ' user' : ''}"${bg}>${art}${frameHTML(deck, ds, numAt)}${words}${finishHTML(deck, ds, false)}</div>`;
 }
 /* the window a card's picture sits in, as fractions of the card: where art made elsewhere should go */
 function artWindow(deck) {
@@ -3117,7 +3145,37 @@ const edgePaint = deck => { if (!deck.design) return ''; const e = EDGES[design(
 const stockOf = (deck, w) => Math.max(2, w * .012) * (deck.design ? clamp(+design(deck).edge.stock || 1, .4, 3) : 1);
 const glossOf = deck => deck.design ? ({ matte: .35, satin: .8, gloss: 1.2 })[design(deck).finish.surface] || .8 : 1;
 /* the layers of the edge, all inside the card: none lies level with a face, so none shows round it */
-function sliceHTML(t, n = LITE ? 3 : 7) { return Array.from({ length: n }, (_, k) => `<div class="v3d-slice" style="transform:translateZ(${(-t / 2 + t * (k + .5) / n).toFixed(2)}px)"></div>`).join(''); }
+function sliceHTML(t, n = LITE ? 3 : 7) { return Array.from({ length: n }, (_, k) => `<div class="v3d-slice" style="transform:translateZ(${(-t / 2 + t * (k + .5) / n).toFixed(2)}px) scale(var(--esx,1),var(--esy,1))"></div>`).join(''); }
+/* The edge of a card in 3D is a stack of slices between its faces. Nearly face on, an edge narrower than a pixel or two
+   cannot read as an edge: it only lights the face's soft rim as a fine bright line, worst round the corners. So the
+   slices on each side hold back by as much as that side's edge stands out, and a little more, and give way again as the
+   card turns far enough for the edge to show as a band. Called every frame with the card's turn. */
+/* The glint that slides over a turning card. It is painted with the face, not as a layer of its own: a separate layer
+   inside the face made the browser draw the face through an extra picture, and that lit a fine bright rim round the
+   card's rounded corners and bottom. It moves in small steps, so the face is drawn again only when the glint has
+   moved enough to see. */
+function glintTo(card, sx, op) {
+  const t = (Math.round(-sx * 1.8 / 2.8 / .2) * .2).toFixed(1), o = (Math.round(op * 50) / 50).toFixed(2), k = t + '|' + o;
+  card.querySelectorAll('.v3d-sheen').forEach(sh => { if (sh._gl === k) return; sh._gl = k; sh.style.transform = `translateX(${t}%)`; sh.style.opacity = o; });
+}
+function edgeFit(card, ry, rx, rz, dim, zoom = 1) {
+  if (!card || !dim) return;
+  const R = Math.PI / 180, sa = Math.sin(ry * R), ca = Math.cos(ry * R), sb = Math.sin(rx * R), cb = Math.cos(rx * R), sc = Math.sin(rz * R), cc = Math.cos(rz * R);
+  /* where the card's own axes point on the screen after rotateX rotateY rotateZ */
+  const P = (x, y, z) => { const X = x * ca + z * sa, Z = -x * sa + z * ca; return [X, y * cb - Z * sb]; };
+  const ax = P(cc, sc, 0), ay = P(-sc, cc, 0), az = P(0, 0, 1);
+  const cross = (u, v) => Math.abs(u[0] * v[1] - u[1] * v[0]), len = u => Math.max(1e-4, Math.hypot(u[0], u[1]));
+  const shut = Math.max(1.6, 2.4 / ((window.devicePixelRatio || 1) * zoom)); /* how far behind the face's rim the slices stay hidden */
+  const hold = (band, fore) => { /* band: how far this side's edge stands out, in the card's px; fore: how much of an inset reaches the screen */
+    const k = clamp((band - 1.2) / 1, 0, 1), s = k * k * (3 - 2 * k), open = band - fore;
+    const show = -shut + (open + shut) * s; /* how much of the edge may be seen: none until it is wide enough, then all of it */
+    return Math.max(0, (band - show) / Math.max(.2, fore) - 1); /* past the slices' own 1px */
+  };
+  const kx = hold(dim.t * cross(az, ay) / len(ay), cross(ax, ay) / len(ay)), ky = hold(dim.t * cross(az, ax) / len(ax), cross(ay, ax) / len(ax));
+  card.style.setProperty('--esx', (1 - 2 * kx / Math.max(40, dim.w - 2)).toFixed(4));
+  card.style.setProperty('--esy', (1 - 2 * ky / Math.max(40, dim.h - 2)).toFixed(4));
+}
+
 /* corners as a share of the card's width and height, so they are right at any size */
 const radiusPct = deck => { const r = (deck.radius ?? .05) * 100; return `${r.toFixed(2)}% / ${(r * (deck.aspect || .6)).toFixed(2)}%`; };
 const cardNameFull = (c, rev) => esc(c.name) + (rev ? ' <small>reversed</small>' : '');
@@ -4531,7 +4589,7 @@ const Viewer = {
       <div class="vi-name">${cardNameFull(it.card, it.rev)}</div>
       ${kws.length ? `<div class="vi-kw">${kws.map(esc).join(' · ')}</div>` : ''}`;
     const { w, h } = this.size(), t = stockOf(d, w), cr = cardRadius(d, w), edge = edgePaint(d);
-    this.gloss = glossOf(d);
+    this.gloss = glossOf(d); this.dim = { w, h, t };
     $('#vPos').innerHTML = `<div class="v3d-card" id="vCard" style="width:${w}px;height:${h}px;--cr:${cr};--t:${t.toFixed(2)}px${edge ? `;--edge:${edge}` : ''}">${sliceHTML(t)}
       <div class="v3d-face v3d-back">${backHTML(d, it.card)}<div class="v3d-sheen"></div></div>
       <div class="v3d-face v3d-front${it.rev && !this.up ? ' rev' : ''}">${faceHTML(d, it.card, { artIdx: it.artIdx })}<div class="v3d-sheen"></div></div>
@@ -4592,8 +4650,9 @@ const Viewer = {
     if (card) {
       card.style.transform = `scale(${s.z.toFixed(3)}) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)${s.rz ? ` rotateZ(${s.rz.toFixed(2)}deg)` : ''}`;
       const rad = ry * Math.PI / 180, sx = 50 + Math.sin(rad) * 55 + rx * .6, op = clamp((.16 + Math.abs(Math.sin(rad)) * 1.3 + Math.abs(rx) / 70) * (this.gloss || 1), 0, .95);
-      card.querySelectorAll('.v3d-sheen').forEach(sh => { sh.style.transform = `translateX(${(-sx * 1.8 / 2.8).toFixed(2)}%)`; sh.style.opacity = op.toFixed(2); });
+      glintTo(card, sx, op);
       card.style.setProperty('--hx', clamp(50 + Math.sin(rad) * 90, 0, 100).toFixed(1) + '%'); card.style.setProperty('--hy', clamp(50 - rx * 3.2, 0, 100).toFixed(1) + '%');
+      edgeFit(card, ry, rx, s.rz || 0, this.dim, s.z);
       const sh = card.nextElementSibling; if (sh) sh.style.transform = `rotateX(80deg) scaleX(${(.55 + .45 * Math.abs(Math.cos(rad))).toFixed(3)})`;
     }
     this.raf = requestAnimationFrame(t => this.loop(t));
@@ -4941,6 +5000,17 @@ function applyLook(ds, look) {
   out.edge.color = (look.edge && look.edge.color) || DESIGN_DEFAULTS.edge.color;
   return out;
 }
+/* a box of the deck's shape, fitted and centred in a slot of shape S, so the slot keeps its size whatever the deck's shape */
+const fitBox = (a, S = .6, v = .5) => { a = a || .6; const w = a <= S ? a / S * 100 : 100, h = a <= S ? 100 : S / a * 100; return `left:${((100 - w) / 2).toFixed(2)}%;top:${((100 - h) * v).toFixed(2)}%;width:${w.toFixed(2)}%;height:${h.toFixed(2)}%`; };
+const shapeBox = (d, v) => `${fitBox(d.aspect, .6, v)};border-radius:${radiusPct(d)}`; /* v: 0 top, .5 middle, 1 bottom */
+/* new content for a box without a blink: built aside, its pictures decoded, then put in at once */
+function swapIn(el, html, after) {
+  const tok = el._swap = (el._swap || 0) + 1, box = document.createElement('div'); box.innerHTML = html;
+  const done = () => { if (el._swap !== tok || !el.isConnected) return; el.replaceChildren(...box.childNodes); if (after) after(); };
+  const imgs = [...box.querySelectorAll('img[src]')];
+  if (!imgs.length) { done(); return; }
+  Promise.race([Promise.all(imgs.map(i => i.decode().catch(() => { }))), new Promise(r => setTimeout(r, 450))]).then(done);
+}
 /* how a slider's value is written beside it */
 const ratioLabel = a => { let best = null; for (let q = 1; q <= 16; q++) { const p = Math.round(a * q); if (p < 1) continue; const e = Math.abs(a - p / q); if (!best || e < best.e - 1e-9) best = { p, q, e }; } return best && best.e < .0025 ? `${best.p} : ${best.q}` : a.toFixed(3); };
 const FMT = {
@@ -5023,7 +5093,7 @@ const Studio = {
     const side = $('#stSide'); if (!side) return;
     const local = [...Decks.local.values()].sort((a, b) => (b.updated || 0) - (a.updated || 0));
     const repoOnly = [...Decks.repo.values()].filter(r => !Decks.local.has(r.meta.id));
-    const item = (d, meta) => `<div class="deck-item${d.id === this.id ? ' on' : ''}" data-deck="${esc(d.id)}" role="button" tabindex="0"><span class="mini-back" style="aspect-ratio:${d.aspect}">${backHTML(d)}</span><div style="min-width:0"><div class="di-name">${esc(d.name)}</div><div class="di-meta">${meta}</div></div></div>`;
+    const item = (d, meta) => `<div class="deck-item${d.id === this.id ? ' on' : ''}" data-deck="${esc(d.id)}" role="button" tabindex="0"><span class="mini-back">${backHTML(d)}</span><div style="min-width:0"><div class="di-name">${esc(d.name)}</div><div class="di-meta">${meta}</div></div></div>`;
     side.innerHTML = `<button class="btn primary" style="width:100%" data-a="new">${ICON.plus} New deck</button>
       <h4>Your decks</h4><div class="deck-list">${local.length ? local.map(d => item(d, `${d.cards.length} cards · ${deckTypeLabel(d)}${d.published ? ' · ☁' : ''}`)).join('') : '<p class="hint-text" style="padding:0 8px">None yet — begin one above.</p>'}</div>
       ${repoOnly.length ? `<h4>On GitHub</h4><div class="deck-list">${repoOnly.map(r => r.deck ? item(r.deck, `${r.deck.cards.length} cards · GitHub`) : `<div class="deck-item" data-deck="${esc(r.meta.id)}"><span class="mini-back"></span><div><div class="di-name">${esc(r.meta.name || r.meta.id)}</div><div class="di-meta">loading…</div></div></div>`).join('')}</div>` : ''}
@@ -5086,8 +5156,8 @@ const Studio = {
   },
   backsHTML(d) {
     const custom = hasImg(d.back && d.back.image);
-    return Art.backStyles().map(b => `<button class="back-opt${!custom && d.back.style === b.id ? ' on' : ''}" data-back="${b.id}" title="${esc(b.name)}" style="aspect-ratio:${d.aspect}"><div class="back" ${Art.faces.attrs(Art.back(b.id, d.aspect), true)}></div></button>`).join('')
-      + `<button class="back-opt${custom ? ' on' : ''}" data-back="upload" title="${custom ? 'Replace your own back image' : 'Use your own image'}" style="aspect-ratio:${d.aspect};display:grid;place-items:center;color:var(--gold)">${custom ? backHTML(d) : ICON.upload}</button>`;
+    return Art.backStyles().map(b => `<button class="back-opt${!custom && d.back.style === b.id ? ' on' : ''}" data-back="${b.id}" title="${esc(b.name)}"><div class="back" ${Art.faces.attrs(Art.back(b.id, .6), true)}></div></button>`).join('')
+      + `<button class="back-opt${custom ? ' on' : ''}" data-back="upload" title="${custom ? 'Replace your own back image' : 'Use your own image'}" style="display:grid;place-items:center;color:var(--gold)">${custom ? backHTML(d) : ICON.upload}</button>`;
   },
   renderGrid() {
     const d = this.deck(), g = $('#stGrid'); if (!d || !g) return;
@@ -5466,7 +5536,7 @@ const Studio = {
     const ds = this.dsOf(d), card = this.dzCardOf(d);
     if (k === 'looks') {
       const base = this.dsOf(d);
-      return `<div class="dz-looks">${LOOKS.map(([id, name, look]) => `<button class="dz-look" data-dzx="look" data-k="${id}" title="${esc(name)}"><span class="dz-mini" style="aspect-ratio:${d.aspect};border-radius:${radiusPct(d)}">${faceHTML({ ...d, design: applyLook(base, look) }, card)}</span><span class="dz-lname">${esc(name)}</span></button>`).join('')}</div>
+      return `<div class="dz-looks">${LOOKS.map(([id, name, look]) => `<button class="dz-look" data-dzx="look" data-k="${id}" title="${esc(name)}"><span class="dz-mini"><span class="dz-mcard" style="${shapeBox(d, 1)}">${faceHTML({ ...d, design: applyLook(base, look) }, card)}</span></span><span class="dz-lname">${esc(name)}</span></button>`).join('')}</div>
         <div class="row dz-acts">${this.dzUndo && this.dzUndo.id === d.id ? `<button class="btn small ghost" data-dzx="undo">${ICON.reset} Undo the look</button>` : ''}</div>
         <p class="hint-text">A look sets the border, the lettering and the finish at once. Change any part of it below.</p>`;
     }
@@ -5501,6 +5571,7 @@ const Studio = {
       const tx = ds.text; useFonts(Object.keys(FONTS));
       return `<div class="dz-tg">${dzTg('text.name', 'The card’s name', tx.name)}${dzTg('text.sub', 'Its subtitle, when it has one', tx.sub !== false)}</div>
         <div class="dz-l2">Number</div>${dzCh('text.number', [['none', 'None'], ['own', 'Their own', 'Tarot numbers, or the numbers you wrote'], ['roman', 'I · II · III', 'Roman numerals, by place in the deck'], ['arabic', '1 · 2 · 3', 'Numbers, by place in the deck']], tx.number)}
+        <div class="dz-l2">Where the number sits</div>${dzCh('text.numPos', [['center', 'Centred'], ['left', '⌜ Top left', 'In the top left corner, as on a playing card'], ['right', 'Top right ⌝', 'In the top right corner']], tx.numPos || 'center')}
         <div class="dz-l2">Keywords</div>${dzCh('text.keywords', [[0, 'None'], [1, 'One'], [2, 'Two'], [3, 'Three']], tx.keywords)}
         <div class="dz-l2">Where they go</div>${dzCh('text.place', [['split', 'Number above, name below'], ['bottom', 'All below'], ['top', 'All above']], tx.place)}
         <div class="dz-l2">Lettering</div>
@@ -5527,7 +5598,7 @@ const Studio = {
       const b = d.back || {}, im = hasImg(b.image) ? b.image : null, n = this.cardBackCount(d);
       return `<div class="back-picker" id="stBacks">${this.backsHTML(d)}</div>
         ${im ? `<div class="dz-bk">
-          <div class="dz-bframe" id="dzBFrame" style="aspect-ratio:${d.aspect};border-radius:${radiusPct(d)}">${backHTML(d)}</div>
+          <div class="dz-bslot"><div class="dz-bframe" id="dzBFrame" style="${shapeBox(d, 0)}">${backHTML(d)}</div></div>
           <div class="dz-bctl">
             ${dzCh('backim.fit', [['cover', 'Fill the card'], ['contain', 'The whole picture']], im.fit === 'contain' ? 'contain' : 'cover')}
             ${dzSl('backim.scale', 'Zoom', .3, 4, .01, im.scale || 1, 'zoom')}
@@ -5551,9 +5622,9 @@ const Studio = {
       const cardPx = fit(a, 1), artPx = fit(win.w * a, win.h);
       return `<p class="dz-p">Paint or design your cards in any app you love — Procreate, Photoshop, Affinity, Krita, Canva — and bring the pictures here.</p>
         <ul class="dz-list">
-          <li><b>Only the picture</b> — the Studio adds the border and the words. Make it <b>${artPx} px</b>, the window inside this border.</li>
-          <li><b>The whole card</b> — your file already has its border and name. Make it <b>${cardPx} px</b>, then set the border to None and switch the words off.</li>
-          <li><b>A back</b> — ${cardPx} px. If it looks the same both ways up, reversals stay secret.</li>
+          <li><b>Only the picture</b> — the Studio adds the border and the words. The window inside this border is <b class="dz-px">${artPx} px</b></li>
+          <li><b>The whole card</b> — your file already has its border and name: set the border to None and switch the words off. The card is <b class="dz-px">${cardPx} px</b></li>
+          <li><b>A back</b> — if it looks the same both ways up, reversals stay secret. A back is <b class="dz-px">${cardPx} px</b></li>
         </ul>
         <div class="row dz-acts"><button class="btn small" data-dzx="tpl" data-k="art">${ICON.download} Template · the picture</button><button class="btn small" data-dzx="tpl" data-k="card">${ICON.download} Template · whole card</button><button class="btn small ghost" data-dzx="tpl" data-k="back">${ICON.download} Template · back</button></div>
         <p class="hint-text">Bigger files are welcome — they are made lighter (1600 px on the long side) as they come in. Name the files like the cards, “07 The Chariot.png”: tarot decks are matched by name. Keep faces and important things inside the dashed line.</p>`;
@@ -5561,7 +5632,7 @@ const Studio = {
     return '';
   },
   dzSection(d, k, later) {
-    const run = () => { const el = $(`#dzPanel details[data-sec="${k}"] .dz-body`); if (!el) return; el.innerHTML = this.dzBody(d, k); if (k === 'back') this.bindBackFramer(d); };
+    const run = () => { const el = $(`#dzPanel details[data-sec="${k}"] .dz-body`); if (!el) return; swapIn(el, this.dzBody(d, k), () => { if (k === 'back') this.bindBackFramer(d); }); };
     if (!later) { run(); return; }
     this._secT = this._secT || {}; clearTimeout(this._secT[k]); this._secT[k] = setTimeout(run, 260);
   },
@@ -5608,13 +5679,15 @@ const Studio = {
     this.touch(d);
     const again = { 'frame.style': 'border', 'frame.corners': 'border', 'text.style': 'words', 'finish.holo': 'finish', 'back.perCard': 'back' }[path];
     if (again) this.dzSection(d, again);
-    if (/^deck\./.test(path)) { this.dzSection(d, 'looks', true); this.dzSection(d, 'back', true); this.dzSection(d, 'own', true); }
-    else if (/^frame\./.test(path)) this.dzSection(d, 'own', true);
-    if (/^(frame|text|finish)\./.test(path) && path !== 'finish.back' && path !== 'finish.surface') this.dzSection(d, 'looks', true);
+    const shape = path === 'deck.aspect' || path === 'deck.radius';
+    if (shape) { $$('#dzPanel .dz-mcard').forEach(el => { el.style.cssText = shapeBox(d, 1); }); const bf = $('#dzBFrame'); if (bf) bf.style.cssText = shapeBox(d, 0); } /* the small cards take the new shape at once, in slots that keep their size */
+    /* a look brings its own frame, finish and lettering: the small cards change only with the shape and with which words a card shows */
+    if (shape || /^text\.(name|number|numPos|keywords|sub)$/.test(path)) this.dzSection(d, 'looks', true);
+    if (shape || /^frame\./.test(path)) this.dzSection(d, 'own', true);
     const toBack = /^back/.test(path) || path === 'finish.back', toFront = /^(frame|text)\./.test(path) || /^finish\.(holo|where|amount)$/.test(path);
     if (toBack) this.dzSide('back'); else if (toFront) this.dzSide('front');
     this.dzRender(d, path);
-    clearTimeout(this._sideT); this._sideT = setTimeout(() => this.renderSide(), 600);
+    if (/^(back|backim|finish)\./.test(path)) { clearTimeout(this._sideT); this._sideT = setTimeout(() => this.renderSide(), 600); } /* the deck's small back in the list */
   },
   /* the 3D card again, as the deck now is */
   dzRender(d, path = '') {
@@ -5639,11 +5712,11 @@ const Studio = {
     let h = avH, w = h * a; if (w > avW) { w = avW; h = w / a; }
     w = Math.round(w); h = Math.round(h);
     const t = stockOf(d, w), e = edgePaint(d);
-    host.style.height = Math.round(h + (ph ? 34 : 64)) + 'px';
+    host.style.height = Math.round(avH + (ph ? 34 : 64)) + 'px'; /* the same for every shape: nothing below moves */
     host.innerHTML = `<div class="dz-pos"><div class="v3d-card" id="dzCard" style="width:${w}px;height:${h}px;--cr:${cardRadius(d, w)};--t:${t.toFixed(2)}px${e ? `;--edge:${e}` : ''}">${sliceHTML(t)}
       <div class="v3d-face v3d-back" id="dzBack">${backHTML(d, c)}<div class="v3d-sheen"></div></div>
       <div class="v3d-face v3d-front" id="dzFront">${faceHTML(d, c)}<div class="v3d-sheen"></div></div></div><div class="v3d-shadow"></div></div>`;
-    this.gloss = glossOf(d); this.dzNameUp(d);
+    this.gloss = glossOf(d); this.dzDim = { w, h, t }; this.dzNameUp(d);
   },
   dzNameUp(d) {
     const el = $('#dzName'); if (!el) return; const n = d.cards.length, c = this.dzCardOf(d);
@@ -5664,9 +5737,9 @@ const Studio = {
     while (s.acc >= 16.67) { s.acc -= 16.67; if (!s.drag) { s.vy = (s.vy + (s.ty - s.ry) * .055) * .8; s.ry += s.vy; s.vx = (s.vx + (s.tx - s.rx) * .055) * .8; s.rx += s.vx; s.idle += 16.67; } }
     const amp = reducedMotion() || s.drag ? 0 : clamp((s.idle - 900) / 1800, 0, 1);
     const ry = s.ry + Math.sin(now / 1700) * 16 * amp, rx = s.rx + Math.cos(now / 2300) * 6 * amp;
-    card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    card.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`; edgeFit(card, ry, rx, 0, this.dzDim);
     const rad = ry * Math.PI / 180, sx = 50 + Math.sin(rad) * 55 + rx * .6, op = clamp((.16 + Math.abs(Math.sin(rad)) * 1.3 + Math.abs(rx) / 70) * (this.gloss || 1), 0, .95);
-    card.querySelectorAll('.v3d-sheen').forEach(sh => { sh.style.transform = `translateX(${(-sx * 1.8 / 2.8).toFixed(2)}%)`; sh.style.opacity = op.toFixed(2); });
+    glintTo(card, sx, op);
     card.style.setProperty('--hx', clamp(50 + Math.sin(rad) * 90, 0, 100).toFixed(1) + '%');
     card.style.setProperty('--hy', clamp(50 - rx * 3.2, 0, 100).toFixed(1) + '%');
     const sh = card.nextElementSibling; if (sh) sh.style.transform = `rotateX(80deg) scaleX(${(.55 + .45 * Math.abs(Math.cos(rad))).toFixed(3)})`;
